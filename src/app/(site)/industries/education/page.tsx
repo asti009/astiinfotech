@@ -80,7 +80,6 @@ const EducationPage = () => {
       description="Smart solutions for schools, colleges, and educational institutions to enhance safety and learning experiences."
       longDescription="Educational institutions need to balance student safety, parent engagement, and operational efficiency. Our solutions provide end-to-end coverage from student transport safety to virtual learning platforms, helping schools focus on what matters most - education."
       icon="mdi:school"
-      color="from-blue-500 to-blue-600"
       challenges={challenges}
       solutions={solutions}
       stats={stats}

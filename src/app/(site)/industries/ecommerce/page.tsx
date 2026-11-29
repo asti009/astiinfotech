@@ -80,7 +80,6 @@ const EcommercePage = () => {
       description="Innovative solutions for online retailers to enhance customer experience and boost conversions."
       longDescription="E-commerce businesses need to stand out in a crowded market by delivering exceptional customer experiences. Our solutions help online retailers bridge the gap between physical and digital shopping, build trust, and optimize operations from customer support to last-mile delivery."
       icon="mdi:cart"
-      color="from-purple-500 to-purple-600"
       challenges={challenges}
       solutions={solutions}
       stats={stats}

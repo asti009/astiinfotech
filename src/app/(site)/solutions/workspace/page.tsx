@@ -63,7 +63,6 @@ const WorkspacePage = () => {
       description="360-degree workspace management solution for future-ready workplaces. Optimize resources, enhance productivity & collaboration."
       longDescription="Our Workspace Management Solution is designed for the modern hybrid workplace. It provides complete control over desk booking, meeting rooms, visitor management, and space utilization, helping organizations create efficient, collaborative, and employee-friendly work environments."
       icon="mdi:office-building"
-      color="from-teal-500 to-teal-600"
       features={features}
       benefits={benefits}
       useCases={useCases}

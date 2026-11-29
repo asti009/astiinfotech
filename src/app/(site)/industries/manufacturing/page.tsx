@@ -80,7 +80,6 @@ const ManufacturingPage = () => {
       description="Smart factory solutions for manufacturers to improve productivity, safety, and workforce management."
       longDescription="Manufacturing companies face complex challenges in workforce management, logistics, and facility operations. Our solutions help manufacturers track field teams, automate employee transport, optimize facilities, and ensure safety compliance - all contributing to improved productivity and reduced operational costs."
       icon="mdi:factory"
-      color="from-cyan-500 to-cyan-600"
       challenges={challenges}
       solutions={solutions}
       stats={stats}

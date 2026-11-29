@@ -80,7 +80,6 @@ const LogisticsPage = () => {
       description="Fleet management and tracking solutions for logistics companies to optimize operations and reduce costs."
       longDescription="The logistics industry operates on thin margins where efficiency is everything. Our solutions provide complete visibility into fleet operations, optimize fuel consumption, improve driver safety, and streamline employee transport - helping logistics companies deliver more with less."
       icon="mdi:truck-fast"
-      color="from-orange-500 to-orange-600"
       challenges={challenges}
       solutions={solutions}
       stats={stats}

@@ -80,7 +80,6 @@ const BankingFinancePage = () => {
       description="Secure and compliant solutions for banks, NBFCs, and financial institutions to streamline operations."
       longDescription="Financial institutions face intense pressure to digitize operations while maintaining security and compliance. Our solutions enable banks and NBFCs to onboard customers remotely, automate support, manage field operations, and optimize branches - all while meeting stringent regulatory requirements."
       icon="mdi:bank"
-      color="from-green-500 to-green-600"
       challenges={challenges}
       solutions={solutions}
       stats={stats}

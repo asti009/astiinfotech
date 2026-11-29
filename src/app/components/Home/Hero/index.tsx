@@ -28,7 +28,7 @@ const Hero: React.FC = () => {
     setIsSignInOpen(false);
   };
   return (
-    <section className="overflow-x-hidden bg-grey dark:bg-darklight relative h-full lg:py-9.375! pt-24! pb-0!">
+    <section className="overflow-x-hidden bg-grey dark:bg-darklight relative h-full pt-32 lg:pt-40 pb-16">
       <div className="container mx-auto lg:max-w-xl md:max-w-screen-md">
         <div className="grid-cols-12 grid z-1 items-center relative">
           <div className="lg:col-span-6 col-span-12 px-4">

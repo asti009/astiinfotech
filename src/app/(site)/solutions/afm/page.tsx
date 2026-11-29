@@ -63,7 +63,6 @@ const AfmPage = () => {
       description="Seamless employee transport management at your fingertips. Safety, routing, rostering, analytics and more."
       longDescription="AFM is a comprehensive Employee Transport Solution (ETS) designed to streamline and automate corporate transportation. With AI-powered routing, real-time tracking, and robust safety features, AFM ensures your employees reach their destinations safely and on time while significantly reducing operational costs."
       icon="mdi:bus-clock"
-      color="from-green-500 to-green-600"
       features={features}
       benefits={benefits}
       useCases={useCases}

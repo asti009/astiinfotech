@@ -63,7 +63,6 @@ const VideoKycPage = () => {
       description="RBI-compliant digitized customer onboarding in minutes. AI-driven face detection & liveness checks with real-time document verification."
       longDescription="Video KYC is a cutting-edge customer identification solution that enables financial institutions to onboard customers remotely in a secure and compliant manner. With AI-powered face recognition, liveness detection, and real-time document verification, Video KYC reduces onboarding time from days to minutes while ensuring complete regulatory compliance."
       icon="mdi:face-recognition"
-      color="from-orange-500 to-orange-600"
       features={features}
       benefits={benefits}
       useCases={useCases}

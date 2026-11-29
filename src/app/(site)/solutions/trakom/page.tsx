@@ -63,7 +63,6 @@ const TrakomPage = () => {
       description="End-to-end student security with a single App, for worry-free school commute and seamless parent-school communication."
       longDescription="TRAKOM is a comprehensive school security solution that ensures the safety of students during their commute. With real-time tracking, RFID integration, and instant parent notifications, TRAKOM provides complete peace of mind to parents while enabling schools to manage their transport operations efficiently."
       icon="mdi:school"
-      color="from-purple-500 to-purple-600"
       features={features}
       benefits={benefits}
       useCases={useCases}

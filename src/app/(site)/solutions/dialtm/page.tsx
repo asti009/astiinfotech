@@ -63,7 +63,6 @@ const DialtmPage = () => {
       description="Video collaboration tool for seamless online communication. Customizable, easily integrated with existing ERPs."
       longDescription="DialTM is a powerful video conferencing solution designed for businesses that need more than just video calls. With co-browsing capabilities, document verification, and seamless ERP integration, DialTM transforms how businesses conduct virtual meetings, exhibitions, and customer interactions."
       icon="mdi:video-box"
-      color="from-cyan-500 to-cyan-600"
       features={features}
       benefits={benefits}
       useCases={useCases}

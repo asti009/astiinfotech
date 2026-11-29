@@ -80,7 +80,6 @@ const HealthcarePage = () => {
       description="Digital solutions for hospitals, clinics, and healthcare providers to improve patient care and operational efficiency."
       longDescription="The healthcare industry faces unique challenges in patient care, compliance, and operational efficiency. Our AI-powered solutions help healthcare providers deliver better patient experiences, streamline operations, and maintain regulatory compliance while reducing costs and improving outcomes."
       icon="mdi:hospital-building"
-      color="from-red-500 to-red-600"
       challenges={challenges}
       solutions={solutions}
       stats={stats}

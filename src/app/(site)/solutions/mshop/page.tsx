@@ -63,7 +63,6 @@ const MshopPage = () => {
       description="Live video shopping experience through video calls between buyers and sellers. Revolutionizing e-commerce with personalized experience."
       longDescription="mShop brings the in-store shopping experience online through live video calls between buyers and sellers. By enabling real-time product demonstrations, personalized recommendations, and instant purchasing, mShop transforms e-commerce from a transactional experience to a relationship-building opportunity."
       icon="mdi:shopping"
-      color="from-pink-500 to-pink-600"
       features={features}
       benefits={benefits}
       useCases={useCases}

@@ -63,7 +63,6 @@ const AiAssistPage = () => {
       description="Always-on, AI-powered support that scales with your growth. Learns from every interaction and resolves issues instantly."
       longDescription="AI Assist is an intelligent customer support solution powered by advanced artificial intelligence. It provides instant, accurate responses to customer queries 24/7, learns from every interaction to improve over time, and seamlessly hands off complex issues to human agents when needed. Scale your support operations without scaling your team."
       icon="mdi:robot"
-      color="from-red-500 to-red-600"
       features={features}
       benefits={benefits}
       useCases={useCases}

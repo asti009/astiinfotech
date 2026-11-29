@@ -63,7 +63,6 @@ const ImprintPage = () => {
       description="AI-powered field force performance monitoring solution for enhanced efficiency and visibility of field teams."
       longDescription="IMPRINT is a comprehensive field force management solution that leverages artificial intelligence to monitor, track, and optimize the performance of your field workforce. From real-time location tracking to detailed performance analytics, IMPRINT provides complete visibility into your field operations, helping you make data-driven decisions and improve overall efficiency."
       icon="mdi:account-group"
-      color="from-blue-500 to-blue-600"
       features={features}
       benefits={benefits}
       useCases={useCases}

@@ -63,7 +63,6 @@ const VtmsPage = () => {
       description="Enhanced fleet efficiency & visibility with multiple tracking metrics. Fleet optimization, maintenance, fuel analytics, and compliance."
       longDescription="VTMS is a comprehensive fleet management solution that provides complete visibility and control over your vehicle operations. From real-time tracking to predictive maintenance, fuel analytics to compliance management, VTMS helps you optimize your fleet operations, reduce costs, and ensure regulatory compliance."
       icon="mdi:truck-delivery"
-      color="from-indigo-500 to-indigo-600"
       features={features}
       benefits={benefits}
       useCases={useCases}
