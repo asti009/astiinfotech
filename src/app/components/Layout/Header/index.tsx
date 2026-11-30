@@ -90,180 +90,192 @@ const Header: React.FC = () => {
 
   return (
     <header
-      className={`fixed top-0 py-1 z-50 w-full bg-transparent transition-all ${sticky ? "shadow-lg bg-white dark:bg-darklight" : "shadow-none"
-        }`}
+      className={`fixed top-0 z-50 w-full transition-all duration-300 ${
+        sticky 
+          ? "bg-white/95 dark:bg-darklight/95 backdrop-blur-md shadow-sm border-b border-gray-100 dark:border-gray-800" 
+          : "bg-transparent"
+      }`}
     >
-      <div
-        className={`container mx-auto lg:max-w-xl md:max-w-screen-md flex items-center justify-between  xl:gap-15 gap-10 duration-300 px-4 ${sticky ? "py-3" : "py-6"
+      <div className="container mx-auto px-4 lg:px-6">
+        <div
+          className={`flex items-center justify-between transition-all duration-300 ${
+            sticky ? "h-16 lg:h-18" : "h-20 lg:h-24"
           }`}
-      >
-        <Logo />
-        <ul className="hidden xl:flex flex-grow items-center justify-center gap-10 ">
-          {headerData.map((item, index) => (
-            <HeaderLink key={index} item={item} />
-          ))}
-        </ul>
-        <div className="flex items-center gap-4">
-          <button
-            aria-label="Toggle theme"
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            className="flex items-center justify-center text-body-color duration-300 hover:cursor-pointer hover:text-primary dark:text-white bg-white rounded-full dark:bg-darklight p-2 outline-none"
-          >
-            <Icon
-              icon="solar:sun-2-bold"
-              width="24"
-              height="24"
-              className="hidden dark:block"
-            />
-            <Icon
-              icon="solar:moon-bold"
-              width="24"
-              height="24"
-              className="dark:hidden block"
-            />
-          </button>
-          {user?.user || session?.user ? (
-            <>
-              <div className="relative group flex items-center justify-center">
-                <Image
-                  src="/images/profile.png"
-                  alt="Image"
-                  width={35}
-                  height={35}
-                  quality={100}
-                  className="rounded-full cursor-pointer"
-                />
-                <p
-                  className="absolute w-fit text-sm font-medium text-center z-10 invisible group-hover:visible transition-opacity duration-200 bg-primary text-white py-1 px-3 min-w-28 rounded-md shadow-2xl top-full left-1/2 transform -translate-x-1/2 mt-3"
+        >
+          {/* Logo */}
+          <div className="flex-shrink-0">
+            <Logo />
+          </div>
+
+          {/* Desktop Navigation */}
+          <nav className="hidden xl:flex items-center justify-center flex-1 px-8">
+            <ul className="flex items-center gap-8">
+              {headerData.map((item, index) => (
+                <HeaderLink key={index} item={item} />
+              ))}
+            </ul>
+          </nav>
+
+          {/* Right Section - Actions */}
+          <div className="flex items-center gap-3">
+            {/* Theme Toggle */}
+            <button
+              aria-label="Toggle theme"
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              className="flex items-center justify-center w-10 h-10 rounded-full text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-primary hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-200"
+            >
+              <Icon
+                icon="solar:sun-bold"
+                className="w-5 h-5 hidden dark:block"
+              />
+              <Icon
+                icon="solar:moon-bold"
+                className="w-5 h-5 dark:hidden block"
+              />
+            </button>
+
+            {/* User Section */}
+            {user?.user || session?.user ? (
+              <div className="flex items-center gap-3">
+                <div className="relative group">
+                  <Image
+                    src="/images/profile.png"
+                    alt="User profile"
+                    width={36}
+                    height={36}
+                    quality={100}
+                    className="rounded-full cursor-pointer ring-2 ring-transparent hover:ring-primary/30 transition-all duration-200"
+                  />
+                  <div className="absolute invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-all duration-200 bg-gray-900 dark:bg-gray-700 text-white text-xs font-medium py-1.5 px-3 rounded-lg shadow-lg top-full left-1/2 -translate-x-1/2 mt-2 whitespace-nowrap">
+                    {user?.user || session?.user?.name}
+                    <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-gray-900 dark:bg-gray-700 rotate-45"></div>
+                  </div>
+                </div>
+                <button
+                  onClick={() => handleSignOut()}
+                  className="hidden lg:flex items-center gap-2 bg-primary hover:bg-primary/90 text-white text-sm font-medium px-4 py-2.5 rounded-lg transition-all duration-200 shadow-sm hover:shadow-md"
                 >
-                  {user?.user || session?.user?.name}
-                </p>
+                  <Icon icon="solar:logout-2-outline" className="w-4 h-4" />
+                  Sign Out
+                </button>
               </div>
-              <button
-                onClick={() => handleSignOut()}
-                className='hidden lg:block bg-primary text-sm hover:bg-orange-600 text-white px-4 py-3.5 border border-primary duration-500 leading-none rounded-md font-medium text-nowrap cursor-pointer'
-              >
-                Sign Out
-              </button>
-            </>
-          ) : (
-            <>
-              {/* <Link
-                href="/signin"
-                className="hidden xl:block bg-transparent border border-primary text-primary px-4 py-2 rounded-md outline-none hover:bg-primary hover:text-white duration-500 text-base font-semibold"
-              >
-                Sign In
-              </Link> */}
-              {isSignInOpen && (
-                <div
-                  ref={signInRef}
-                  className="fixed top-0 left-0 w-full h-full bg-black/50 flex items-center justify-center z-50"
-                >
-                  <div className="relative mx-auto w-full max-w-md overflow-hidden rounded-md bg-white px-8 py-14 text-center dark:bg-darkmode">
-                    <button
-                      onClick={() => setIsSignInOpen(false)}
-                      className="w-5 h-5 absolute top-0 right-0 mr-8 mt-8 text-black/50 dark:text-white/50"
-                      aria-label="Close Sign In Modal"
-                    >
-                      <Icon icon="ph:x-circle" width="24" height="24" />
-                    </button>
-                    <Signin />
+            ) : (
+              <>
+                {isSignInOpen && (
+                  <div
+                    ref={signInRef}
+                    className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50"
+                  >
+                    <div className="relative mx-auto w-full max-w-md overflow-hidden rounded-2xl bg-white dark:bg-darkmode px-8 py-10 shadow-2xl">
+                      <button
+                        onClick={() => setIsSignInOpen(false)}
+                        className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200"
+                        aria-label="Close Sign In Modal"
+                      >
+                        <Icon icon="solar:close-circle-linear" className="w-6 h-6" />
+                      </button>
+                      <Signin />
+                    </div>
                   </div>
-                </div>
-              )}
-              <Link
-                href="/contact"
-                className="hidden xl:block bg-primary text-white px-4 py-2 rounded-md outline-none hover:bg-orange-600 border border-primary duration-500 text-base font-semibold"
-              >
-                Contact Us
-              </Link>
-              {isSignUpOpen && (
-                <div
-                  ref={signUpRef}
-                  className="fixed top-0 left-0 w-full h-full bg-black/50 flex items-center justify-center z-50"
+                )}
+
+                {/* Contact Button */}
+                <Link
+                  href="/contact"
+                  className="hidden xl:flex items-center gap-2 bg-primary hover:bg-primary/90 text-white text-sm font-medium px-5 py-2.5 rounded-lg transition-all duration-200 shadow-sm hover:shadow-md"
                 >
-                  <div className="relative mx-auto w-full max-w-md overflow-hidden rounded-md bg-white px-8 py-14 text-center dark:bg-darkmode">
-                    <button
-                      onClick={() => setIsSignUpOpen(false)}
-                      className="w-5 h-5 absolute top-0 right-0 mr-8 mt-8 text-black/50 dark:text-white/50"
-                      aria-label="Close Sign Up Modal"
-                    >
-                      <Icon icon="ph:x-circle" width="24" height="24" />
-                    </button>
-                    <SignUp />
+                  Contact Us
+                  <Icon icon="solar:arrow-right-linear" className="w-4 h-4" />
+                </Link>
+
+                {isSignUpOpen && (
+                  <div
+                    ref={signUpRef}
+                    className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50"
+                  >
+                    <div className="relative mx-auto w-full max-w-md overflow-hidden rounded-2xl bg-white dark:bg-darkmode px-8 py-10 shadow-2xl">
+                      <button
+                        onClick={() => setIsSignUpOpen(false)}
+                        className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200"
+                        aria-label="Close Sign Up Modal"
+                      >
+                        <Icon icon="solar:close-circle-linear" className="w-6 h-6" />
+                      </button>
+                      <SignUp />
+                    </div>
                   </div>
-                </div>
-              )}
-            </>
-          )}
-          <button
-            onClick={() => setNavbarOpen(!navbarOpen)}
-            className="block xl:hidden p-2 rounded-md"
-            aria-label="Toggle mobile menu"
-          >
-            <span className="block w-6 h-0.5 bg-primary dark:bg-primary"></span>
-            <span className="block w-6 h-0.5 bg-primary dark:bg-primary mt-1.5"></span>
-            <span className="block w-6 h-0.5 bg-primary dark:bg-primary mt-1.5"></span>
-          </button>
+                )}
+              </>
+            )}
+
+            {/* Mobile Menu Toggle */}
+            <button
+              onClick={() => setNavbarOpen(!navbarOpen)}
+              className="xl:hidden flex flex-col items-center justify-center w-10 h-10 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200"
+              aria-label="Toggle mobile menu"
+            >
+              <span className={`block w-5 h-0.5 bg-gray-700 dark:bg-gray-200 transition-all duration-300 ${navbarOpen ? 'rotate-45 translate-y-1.5' : ''}`}></span>
+              <span className={`block w-5 h-0.5 bg-gray-700 dark:bg-gray-200 my-1 transition-all duration-300 ${navbarOpen ? 'opacity-0' : ''}`}></span>
+              <span className={`block w-5 h-0.5 bg-gray-700 dark:bg-gray-200 transition-all duration-300 ${navbarOpen ? '-rotate-45 -translate-y-1.5' : ''}`}></span>
+            </button>
+          </div>
         </div>
       </div>
-      {navbarOpen && (
-        <div className="fixed top-0 left-0 w-full h-full bg-black/50 z-40" />
-      )}
+
+      {/* Mobile Menu Overlay */}
+      <div 
+        className={`xl:hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-40 transition-opacity duration-300 ${
+          navbarOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
+        }`}
+        onClick={() => setNavbarOpen(false)}
+      />
+
+      {/* Mobile Menu Drawer */}
       <div
         ref={mobileMenuRef}
-        className={`xl:hidden fixed top-0 right-0 h-full w-full bg-white dark:bg-darklight shadow-lg transform transition-transform duration-300 max-w-xs ${navbarOpen ? "translate-x-0" : "translate-x-full"
-          } z-50`}
+        className={`xl:hidden fixed top-0 right-0 h-full w-full max-w-sm bg-white dark:bg-darklight shadow-2xl transform transition-transform duration-300 ease-out z-50 ${
+          navbarOpen ? "translate-x-0" : "translate-x-full"
+        }`}
       >
-        <div className="flex items-center justify-between p-4">
+        {/* Mobile Header */}
+        <div className="flex items-center justify-between p-4 border-b border-gray-100 dark:border-gray-800">
           <Logo />
           <button
             onClick={() => setNavbarOpen(false)}
+            className="w-10 h-10 flex items-center justify-center rounded-lg text-gray-500 hover:text-gray-700 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-gray-200 dark:hover:bg-gray-800 transition-colors duration-200"
             aria-label="Close mobile menu"
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              className="dark:text-midnight_text"
-            >
-              <path
-                fill="none"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M6 18L18 6M6 6l12 12"
-              />
-            </svg>
+            <Icon icon="solar:close-circle-linear" className="w-6 h-6" />
           </button>
         </div>
-        <nav className="flex flex-col items-start p-4">
+
+        {/* Mobile Navigation */}
+        <nav className="flex flex-col p-4 overflow-y-auto max-h-[calc(100vh-180px)]">
           {headerData.map((item, index) => (
-            <MobileHeaderLink key={index} item={item} />
+            <MobileHeaderLink key={index} item={item} onClose={() => setNavbarOpen(false)} />
           ))}
-          <div className="mt-4 flex gap-4 w-full">
+        </nav>
+
+        {/* Mobile Actions */}
+        <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-100 dark:border-gray-800 bg-white dark:bg-darklight">
+          <div className="flex gap-3">
             <Link
               href="/signin"
-              className="bg-transparent border border-primary text-primary px-4 py-2 rounded-md hover:bg-orange-600 hover:text-white"
-              onClick={() => {
-                setNavbarOpen(false);
-              }}
+              className="flex-1 flex items-center justify-center gap-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 font-medium py-3 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-200"
+              onClick={() => setNavbarOpen(false)}
             >
+              <Icon icon="solar:login-2-outline" className="w-5 h-5" />
               Sign In
             </Link>
             <Link
-              href="/signup"
-              className="bg-primary text-white px-4 py-2 rounded-md hover:bg-orange-600"
-              onClick={() => {
-                setNavbarOpen(false);
-              }}
+              href="/contact"
+              className="flex-1 flex items-center justify-center gap-2 bg-primary text-white font-medium py-3 rounded-lg hover:bg-primary/90 transition-colors duration-200"
+              onClick={() => setNavbarOpen(false)}
             >
-              Sign Up
+              Contact Us
             </Link>
           </div>
-        </nav>
+        </div>
       </div>
     </header>
   );
