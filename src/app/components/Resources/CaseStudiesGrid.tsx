@@ -87,13 +87,13 @@ const caseStudies: CaseStudy[] = [
 
 const CaseStudiesGrid: React.FC = () => {
   return (
-    <section className="py-16 md:py-24 bg-white dark:bg-darkmode">
+    <section className="py-16 md:py-24 bg-white">
       <div className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-black dark:text-white mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-black mb-4">
             Client Success Stories
           </h2>
-          <p className="text-lg text-black/60 dark:text-white/60 max-w-2xl mx-auto">
+          <p className="text-lg text-black/60 max-w-2xl mx-auto">
             Discover how businesses across industries have transformed their operations with our solutions.
           </p>
         </div>
@@ -106,7 +106,7 @@ const CaseStudiesGrid: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               viewport={{ once: true }}
-              className="bg-grey dark:bg-darklight rounded-xl p-6 hover:shadow-xl transition-all duration-300 border border-transparent hover:border-primary/20"
+              className="bg-grey rounded-xl p-6 hover:shadow-xl transition-all duration-300 border border-transparent hover:border-primary/20"
             >
               <div className={`w-14 h-14 rounded-xl bg-gradient-to-r ${study.color} flex items-center justify-center mb-4`}>
                 <Icon icon={study.icon} className="text-white text-2xl" />
@@ -116,25 +116,25 @@ const CaseStudiesGrid: React.FC = () => {
                 {study.industry}
               </span>
               
-              <h3 className="text-lg font-bold text-black dark:text-white mt-3 mb-1">
+              <h3 className="text-lg font-bold text-black mt-3 mb-1">
                 {study.title}
               </h3>
               <p className="text-sm text-primary font-medium mb-3">
                 {study.client}
               </p>
               
-              <p className="text-black/60 dark:text-white/60 text-sm mb-4">
+              <p className="text-black/60 text-sm mb-4">
                 {study.challenge}
               </p>
               
-              <div className="border-t border-gray-200 dark:border-gray-700 pt-4 mt-4">
-                <p className="text-xs text-black/50 dark:text-white/50 mb-2">Solution Used</p>
-                <p className="text-sm font-medium text-black dark:text-white mb-3">{study.solution}</p>
+              <div className="border-t border-gray-200 pt-4 mt-4">
+                <p className="text-xs text-black/50 mb-2">Solution Used</p>
+                <p className="text-sm font-medium text-black mb-3">{study.solution}</p>
                 
-                <p className="text-xs text-black/50 dark:text-white/50 mb-2">Key Results</p>
+                <p className="text-xs text-black/50 mb-2">Key Results</p>
                 <ul className="space-y-1">
                   {study.results.map((result, idx) => (
-                    <li key={idx} className="flex items-center gap-2 text-sm text-black/70 dark:text-white/70">
+                    <li key={idx} className="flex items-center gap-2 text-sm text-black/70">
                       <Icon icon="mdi:check-circle" className="text-green-500 flex-shrink-0" />
                       {result}
                     </li>
@@ -153,10 +153,10 @@ const CaseStudiesGrid: React.FC = () => {
           viewport={{ once: true }}
           className="mt-16 text-center"
         >
-          <h3 className="text-2xl font-bold text-black dark:text-white mb-4">
+          <h3 className="text-2xl font-bold text-black mb-4">
             Ready to Write Your Success Story?
           </h3>
-          <p className="text-black/60 dark:text-white/60 mb-6 max-w-xl mx-auto">
+          <p className="text-black/60 mb-6 max-w-xl mx-auto">
             Connect with our team to discover how our solutions can transform your business.
           </p>
           <Link

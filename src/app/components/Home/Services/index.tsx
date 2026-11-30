@@ -30,17 +30,17 @@ const Services = () => {
     transition: { duration: 1, delay: 0.4 },
   };
   return (
-    <section className="dark:bg-darkmode   bg-cover bg-center bg-no-repeat overflow-hidden">
+    <section className="bg-white bg-cover bg-center bg-no-repeat overflow-hidden">
       <div
         ref={ref}
         className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4"
       >
         <motion.div {...TopAnimation} className="mb-17">
-          <p className="text-black/50 dark:text-white/50 text-lg lg:text-start text-center">
+          <p className="text-black/50 text-lg lg:text-start text-center">
             Services We Provide
           </p>
           <div className="flex lg:flex-row flex-col lg:gap-0 gap-10 justify-between items-center mt-5">
-            <h2 className="font-semibold md:text-6xl sm:text-40 text-3xl text-black dark:text-white lg:text-start text-center">
+            <h2 className="font-semibold md:text-6xl sm:text-40 text-3xl text-black lg:text-start text-center">
               Innovative Apps for <br /> Your Business Needs
             </h2>
             <Link

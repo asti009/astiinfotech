@@ -31,7 +31,7 @@ const BlogCard = ({ blog }: { blog: Blog }) => {
                     <h3>
                         <Link
                             href={`/blog/${slug}`}
-                            className="mb-4 inline-block font-semibold text-dark text-black hover:text-primary dark:text-white dark:hover:text-primary text-[22px] leading-tight"
+                            className="mb-4 inline-block font-semibold text-dark text-black hover:text-primary text-[22px] leading-tight"
                         >
                             {title}
                         </Link>

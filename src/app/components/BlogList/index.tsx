@@ -27,12 +27,12 @@ const BlogList = ({ blog }: { blog: Blog }) => {
         <h3>
           <Link
             href={`/blogs/${slug}`}
-            className="mb-4 inline-block font-semibold text-dark group-hover:text-primary dark:text-white dark:group-hover:text-primary text-xl"
+            className="mb-4 inline-block font-semibold text-dark group-hover:text-primary text-xl"
           >
             {title}
           </Link>
         </h3>
-        <span className="text-xs font-semibold leading-loose text-black/50 dark:text-white/50">
+        <span className="text-xs font-semibold leading-loose text-black/50">
           {format(new Date(date), "dd MMM yyyy")}
         </span>
       </div>

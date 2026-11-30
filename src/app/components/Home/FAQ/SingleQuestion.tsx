@@ -16,8 +16,8 @@ const SingleQuestion = ({ question, answer }: Questiontypes) => {
             <Disclosure as="div" className="mb-4">
                 {({ open }) => (
                     <div>
-                        <DisclosureButton className="group flex w-full items-center justify-between text-start cursor-pointer bg-Smoke dark:bg-darkmode px-1.875 py-1.563 rounded-t-xl">
-                            <span className="text-lg text-black dark:text-white">
+                        <DisclosureButton className="group flex w-full items-center justify-between text-start cursor-pointer bg-Smoke px-1.875 py-1.563 rounded-t-xl">
+                            <span className="text-lg text-black">
                                 {question}
                             </span>
                             {open ? (
@@ -25,20 +25,20 @@ const SingleQuestion = ({ question, answer }: Questiontypes) => {
                                     icon="tabler:minus"
                                     width="20"
                                     height="20"
-                                    className="font-semibold text-black dark:text-white sm:block hidden"
+                                    className="font-semibold text-black sm:block hidden"
                                 />
                             ) : (
                                 <Icon
                                     icon="tabler:plus"
                                     width="20"
                                     height="20"
-                                    className="font-semibold text-black dark:text-white sm:block hidden"
+                                    className="font-semibold text-black sm:block hidden"
                                 />
                             )}
                         </DisclosureButton>
                         <DisclosurePanel
                             transition
-                            className="text-lg font-medium bg-Smoke dark:bg-darkmode text-black/50 dark:text-white/50 px-1.875 pb-1.563 origin-top transition duration-200 ease-out data-[closed]:-translate-y-6"
+                            className="text-lg font-medium bg-Smoke text-black/50 px-1.875 pb-1.563 origin-top transition duration-200 ease-out data-[closed]:-translate-y-6"
                         >
                             {answer}
                         </DisclosurePanel>

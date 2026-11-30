@@ -17,13 +17,14 @@ export default function Home() {
   return (
     <main>
       <Hero />
+      <Partners />
       <Services />
       <Features />
       <ProductDoc />
       {/* <Plan /> */}
       <FAQ />
       <Info />
-      <Partners />
+      
     </main>
   );
 }

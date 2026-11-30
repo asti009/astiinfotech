@@ -68,7 +68,7 @@ const ContactForm = () => {
       });
   };
   return (
-    <section className="dark:bg-darkmode pb-24 !pt-0">
+    <section className="bg-white pb-24 !pt-0">
       <div className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4">
         <div className="grid md:grid-cols-12 grid-cols-1 gap-8">
           <div className="col-span-6 md:pt-12 pt-0 relative">
@@ -88,7 +88,7 @@ const ContactForm = () => {
                     name='name'
                     value={formData.name}
                     onChange={handleChange}
-                    className="w-full text-base px-4 rounded-md py-2.5 border-border border-solid dark:border-darkborder dark:text-white dark:bg-transparent border transition-all duration-500 focus:border-primary dark:focus:border-primary focus:outline-0"
+                    className="w-full text-base px-4 rounded-md py-2.5 border-border border-solid border transition-all duration-500 focus:border-primary focus:outline-0"
                   />
                 </div>
                 <div className="mx-0 my-2.5 flex-1">
@@ -104,7 +104,7 @@ const ContactForm = () => {
                     name='projectname'
                     value={formData.projectname}
                     onChange={handleChange}
-                    className="w-full text-base px-4 py-2.5 rounded-md border-border dark:border-darkborder border-solid dark:text-white  dark:bg-transparent border transition-all duration-500 focus:border-primary dark:focus:border-primary focus:outline-0"
+                    className="w-full text-base px-4 py-2.5 rounded-md border-border border-solid border transition-all duration-500 focus:border-primary focus:outline-0"
                   />
                 </div>
               </div>
@@ -122,7 +122,7 @@ const ContactForm = () => {
                     name='email'
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full text-base px-4 py-2.5 rounded-md border-border dark:border-darkborder border-solid dark:text-white  dark:bg-transparent border transition-all duration-500 focus:border-primary dark:focus:border-primary focus:outline-0"
+                    className="w-full text-base px-4 py-2.5 rounded-md border-border border-solid border transition-all duration-500 focus:border-primary focus:outline-0"
                   />
                 </div>
                 <div className="mx-0 my-2.5 flex-1">
@@ -135,7 +135,7 @@ const ContactForm = () => {
                   <select name="Project"
                     id="Project"
                     value={formData.Project}
-                    onChange={handleChange} className="w-full text-base px-4 py-2.5 rounded-md border-border dark:text-white border-solid dark:bg-transparent border transition-all duration-500 focus:border-primary dark:focus:border-primary dark:border-darkborder focus:outline-0">
+                    onChange={handleChange} className="w-full text-base px-4 py-2.5 rounded-md border-border border-solid border transition-all duration-500 focus:border-primary focus:outline-0">
                     <option value="">Choose the type of app</option>
                     <option value="EdTech App">
                       EdTech App
@@ -166,7 +166,7 @@ const ContactForm = () => {
                   name='Message'
                   value={formData.Message}
                   onChange={handleChange}
-                  className='border border-border px-4 py-2 focus:outline-hidden bg-white dark:bg-darkmode dark:border-border_color rounded-md dark:focus:border-primary focus:border-primary'
+                  className='border border-border px-4 py-2 focus:outline-hidden bg-white rounded-md focus:border-primary'
                   placeholder='Anything else you wanna communicate'>
                 </textarea>
               </div>

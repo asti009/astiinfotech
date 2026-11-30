@@ -12,10 +12,10 @@ export const PackageStructure = () => {
   ];
   return (
     <div id="structure" className="md:scroll-m-[130px] scroll-m-28">
-      <h3 className=" text-black text-2xl font-semibold mt-8 dark:text-white">
+      <h3 className=" text-black text-2xl font-semibold mt-8">
         Pacakge Structure
       </h3>
-      <div className="rounded-md p-6 pt-3 border border-border dark:border-darkborder mt-6">
+      <div className="rounded-md p-6 pt-3 border border-border mt-6">
         <div className="flex items-center gap-4">
           <h5 className="text-base font-medium mt-3 mb-1">
             astiinfotech  
@@ -24,10 +24,10 @@ export const PackageStructure = () => {
         <ul className="ps-0 md:ps-5 list-unstyled">
           <li className="py-2">
             <div className="flex items-center gap-3">
-              <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+              <p className="text-xl text-black">
                 |—
               </p>
-              <span className="font-medium text-midnight_text dark:text-white dark:text-opacity-50">
+              <span className="font-medium text-midnight_text">
                 <Icon
                   icon="tabler:folder"
                   className="text-primary text-base inline-block me-2"
@@ -39,7 +39,7 @@ export const PackageStructure = () => {
               <div className="flex flex-col justify-between gap-2 mt-2">
                 {Counts.slice(0, 32).map((item) => {
                   return (
-                    <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                    <p className="text-xl text-black">
                       |
                     </p>
                   );
@@ -52,10 +52,10 @@ export const PackageStructure = () => {
                       <ul className="ps-0 md:ps-5 list-unstyled">
                         <li className="py-2">
                           <div className="flex items-center gap-3">
-                            <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                            <p className="text-xl text-black">
                               |—
                             </p>
-                            <span className="font-medium text-midnight_text dark:text-white dark:text-opacity-50">
+                            <span className="font-medium text-midnight_text">
                               <Icon
                                 icon="tabler:folder"
                                 className="text-primary text-base inline-block me-2"
@@ -66,10 +66,10 @@ export const PackageStructure = () => {
                         </li>
                         <li className="py-2">
                           <div className="flex items-center gap-3">
-                            <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                            <p className="text-xl text-black">
                               |—
                             </p>
-                            <span className="font-medium text-midnight_text dark:text-white dark:text-opacity-50">
+                            <span className="font-medium text-midnight_text">
                               <Icon
                                 icon="tabler:folder"
                                 className="text-primary text-base inline-block me-2"
@@ -80,10 +80,10 @@ export const PackageStructure = () => {
                         </li>
                         <li className="py-2">
                           <div className="flex items-center gap-3">
-                            <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                            <p className="text-xl text-black">
                               |—
                             </p>
-                            <span className="font-medium text-midnight_text dark:text-white dark:text-opacity-50">
+                            <span className="font-medium text-midnight_text">
                               <Icon
                                 icon="tabler:folder"
                                 className="text-primary text-base inline-block me-2"
@@ -95,7 +95,7 @@ export const PackageStructure = () => {
                             <div className="flex flex-col justify-between gap-2 mt-2">
                               {Counts.slice(0, 26).map((item) => {
                                 return (
-                                  <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                                  <p className="text-xl text-black">
                                     |
                                   </p>
                                 );
@@ -104,10 +104,10 @@ export const PackageStructure = () => {
                             <ul className="ps-5 md:ps-12 list-unstyled">
                               <li className="py-2">
                                 <div className="flex items-center gap-3">
-                                  <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                                  <p className="text-xl text-black">
                                     |—
                                   </p>
-                                  <span className="font-medium text-midnight_text dark:text-white dark:text-opacity-50">
+                                  <span className="font-medium text-midnight_text">
                                     <Icon
                                       icon="tabler:folder"
                                       className="text-primary text-base inline-block me-2"
@@ -119,7 +119,7 @@ export const PackageStructure = () => {
                                   <div className="flex flex-col justify-between gap-2 mt-2">
                                     {Counts.slice(0, 20).map((item) => {
                                       return (
-                                        <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                                        <p className="text-xl text-black">
                                           |
                                         </p>
                                       );
@@ -128,17 +128,17 @@ export const PackageStructure = () => {
                                   <ul className="ps-5 md:ps-12 list-unstyled red">
                                     <li className="py-2">
                                       <div className="flex items-center gap-3">
-                                        <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                                        <p className="text-xl text-black">
                                           |—
                                         </p>
-                                        <span className="font-medium text-midnight_text dark:text-white dark:text-opacity-50">
+                                        <span className="font-medium text-midnight_text">
                                           <Icon
                                             icon="tabler:folder"
                                             className="text-primary text-base inline-block me-2"
                                           />
                                           (site)
                                         </span>{" "}
-                                        <span className="fs-9 text-midnight_text dark:text-white dark:text-opacity-50 ms-4">
+                                        <span className="fs-9 text-midnight_text ms-4">
                                           (Contains all the pages)
                                         </span>
                                       </div>
@@ -149,7 +149,7 @@ export const PackageStructure = () => {
                                               return (
                                                 <p
                                                   key={index}
-                                                  className="text-xl text-black dark:text-white dark:text-opacity-50"
+                                                  className="text-xl text-black"
                                                 >
                                                   |
                                                 </p>
@@ -161,10 +161,10 @@ export const PackageStructure = () => {
                                         <ul className="ps-5 md:ps-12 list-unstyled">
                                           <li className="py-2">
                                             <div className="flex items-center gap-3">
-                                              <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                                              <p className="text-xl text-black">
                                                 |—
                                               </p>
-                                              <span className="font-medium text-midnight_text dark:text-white dark:text-opacity-50">
+                                              <span className="font-medium text-midnight_text">
                                                 <Icon
                                                   icon="tabler:folder"
                                                   className="text-primary text-base inline-block me-2"
@@ -177,7 +177,7 @@ export const PackageStructure = () => {
                                                 {Counts.slice(0, 2).map(
                                                   (item) => {
                                                     return (
-                                                      <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                                                      <p className="text-xl text-black">
                                                         |
                                                       </p>
                                                     );
@@ -187,14 +187,14 @@ export const PackageStructure = () => {
                                               <ul className="ps-5 md:ps-12 list-unstyled">
                                                 <li className="py-2">
                                                   <div className="flex items-center gap-8">
-                                                    <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                                                    <p className="text-xl text-black">
                                                       |
                                                     </p>
                                                     <div className="flex items-center gap-3">
-                                                      <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                                                      <p className="text-xl text-black">
                                                         |—
                                                       </p>
-                                                      <span className="font-medium text-midnight_text dark:text-white dark:text-opacity-50">
+                                                      <span className="font-medium text-midnight_text">
                                                         <Icon
                                                           icon="tabler:folder"
                                                           className="text-primary text-base inline-block me-2"
@@ -206,14 +206,14 @@ export const PackageStructure = () => {
                                                 </li>
                                                 <li className="py-2">
                                                   <div className="flex items-center gap-8">
-                                                    <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                                                    <p className="text-xl text-black">
                                                       |
                                                     </p>
                                                     <div className="flex items-center gap-3">
-                                                      <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                                                      <p className="text-xl text-black">
                                                         |—
                                                       </p>
-                                                      <span className="font-medium text-midnight_text dark:text-white dark:text-opacity-50">
+                                                      <span className="font-medium text-midnight_text">
                                                         <Icon
                                                           icon="tabler:folder"
                                                           className="text-primary text-base inline-block me-2"
@@ -228,10 +228,10 @@ export const PackageStructure = () => {
                                           </li>
                                           <li className="py-2">
                                             <div className="flex items-center gap-3">
-                                              <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                                              <p className="text-xl text-black">
                                                 |—
                                               </p>
-                                              <span className="font-medium text-midnight_text dark:text-white dark:text-opacity-50">
+                                              <span className="font-medium text-midnight_text">
                                                 <Icon
                                                   icon="tabler:folder"
                                                   className="text-primary text-base inline-block me-2"
@@ -242,10 +242,10 @@ export const PackageStructure = () => {
                                           </li>
                                           <li className="py-2">
                                             <div className="flex items-center gap-3">
-                                              <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                                              <p className="text-xl text-black">
                                                 |—
                                               </p>
-                                              <span className="font-medium text-midnight_text dark:text-white dark:text-opacity-50">
+                                              <span className="font-medium text-midnight_text">
                                                 <Icon
                                                   icon="tabler:folder"
                                                   className="text-primary text-base inline-block me-2"
@@ -256,10 +256,10 @@ export const PackageStructure = () => {
                                           </li>
                                           <li className="py-2">
                                             <div className="flex items-center gap-3">
-                                              <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                                              <p className="text-xl text-black">
                                                 |—
                                               </p>
-                                              <span className="font-medium text-midnight_text dark:text-white dark:text-opacity-50">
+                                              <span className="font-medium text-midnight_text">
                                                 <Icon
                                                   icon="tabler:folder"
                                                   className="text-primary text-base inline-block me-2"
@@ -270,10 +270,10 @@ export const PackageStructure = () => {
                                           </li>
                                           <li className="py-2">
                                             <div className="flex items-center gap-3">
-                                              <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                                              <p className="text-xl text-black">
                                                 |—
                                               </p>
-                                              <span className="font-medium text-midnight_text dark:text-white dark:text-opacity-50">
+                                              <span className="font-medium text-midnight_text">
                                                 <Icon
                                                   icon="tabler:folder"
                                                   className="text-primary text-base inline-block me-2"
@@ -285,10 +285,10 @@ export const PackageStructure = () => {
 
                                           <li className="py-2">
                                             <div className="flex items-center gap-3">
-                                              <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                                              <p className="text-xl text-black">
                                                 |—
                                               </p>
-                                              <span className="font-medium text-midnight_text dark:text-white dark:text-opacity-50">
+                                              <span className="font-medium text-midnight_text">
                                                 <Icon
                                                   icon="tabler:folder"
                                                   className="text-primary text-base inline-block me-2"
@@ -299,10 +299,10 @@ export const PackageStructure = () => {
                                           </li>
                                           <li className="py-2">
                                             <div className="flex items-center gap-3">
-                                              <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                                              <p className="text-xl text-black">
                                                 |—
                                               </p>
-                                              <span className="font-medium text-midnight_text dark:text-white dark:text-opacity-50">
+                                              <span className="font-medium text-midnight_text">
                                                 <Icon
                                                   icon="tabler:folder"
                                                   className="text-primary text-base inline-block me-2"
@@ -316,27 +316,27 @@ export const PackageStructure = () => {
                                     </li>
                                     <li className="py-2">
                                       <div className="flex items-center flex-wrap gap-3">
-                                        <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                                        <p className="text-xl text-black">
                                           |—
                                         </p>
-                                        <span className="font-medium text-midnight_text dark:text-white dark:text-opacity-50">
+                                        <span className="font-medium text-midnight_text">
                                           <Icon
                                             icon="tabler:folder"
                                             className="text-primary text-base inline-block me-2"
                                           />
                                           components
                                         </span>{" "}
-                                        <span className="fs-9 text-midnight_text ms-4 dark:text-white dark:text-opacity-50">
+                                        <span className="fs-9 text-midnight_text ms-4">
                                           (All the Components of this template.)
                                         </span>
                                       </div>
                                     </li>
                                     <li className="py-2">
                                       <div className="flex items-center gap-3">
-                                        <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                                        <p className="text-xl text-black">
                                           |—
                                         </p>
-                                        <span className="font-medium text-midnight_text dark:text-white dark:text-opacity-50">
+                                        <span className="font-medium text-midnight_text">
                                           <Icon
                                             icon="tabler:folder"
                                             className="text-primary text-base inline-block me-2"
@@ -347,10 +347,10 @@ export const PackageStructure = () => {
                                     </li>
                                     <li className="py-2">
                                       <div className="flex items-center gap-3">
-                                        <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                                        <p className="text-xl text-black">
                                           |—
                                         </p>
-                                        <span className="font-medium text-midnight_text dark:text-white dark:text-opacity-50">
+                                        <span className="font-medium text-midnight_text">
                                           <Icon
                                             icon="tabler:folder"
                                             className="text-primary text-base inline-block me-2"
@@ -362,7 +362,7 @@ export const PackageStructure = () => {
                                         <div className="flex flex-col justify-between gap-2 mt-2">
                                           {Counts.slice(0, 2).map((item) => {
                                             return (
-                                              <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                                              <p className="text-xl text-black">
                                                 |
                                               </p>
                                             );
@@ -372,10 +372,10 @@ export const PackageStructure = () => {
                                           <li className="py-2">
                                             <div className="flex items-center gap-8">
                                               <div className="flex items-center gap-3">
-                                                <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                                                <p className="text-xl text-black">
                                                   |—
                                                 </p>
-                                                <span className="font-medium text-midnight_text dark:text-white dark:text-opacity-50">
+                                                <span className="font-medium text-midnight_text">
                                                   <Icon
                                                     icon="tabler:folder"
                                                     className="text-primary text-base inline-block me-2"
@@ -388,10 +388,10 @@ export const PackageStructure = () => {
                                           <li className="py-2">
                                             <div className="flex items-center gap-8">
                                               <div className="flex items-center gap-3">
-                                                <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                                                <p className="text-xl text-black">
                                                   |—
                                                 </p>
-                                                <span className="font-medium text-midnight_text dark:text-white dark:text-opacity-50">
+                                                <span className="font-medium text-midnight_text">
                                                   <Icon
                                                     icon="tabler:folder"
                                                     className="text-primary text-base inline-block me-2"
@@ -406,40 +406,40 @@ export const PackageStructure = () => {
                                     </li>
                                     <li className="py-2">
                                       <div className="flex items-center gap-3">
-                                        <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                                        <p className="text-xl text-black">
                                           |—
                                         </p>
-                                        <span className="font-medium text-midnight_text dark:text-white dark:text-opacity-50">
+                                        <span className="font-medium text-midnight_text">
                                           global.css
                                         </span>
                                       </div>
                                     </li>
                                     <li className="py-2">
                                       <div className="flex items-center gap-3">
-                                        <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                                        <p className="text-xl text-black">
                                           |—
                                         </p>
-                                        <span className="font-medium text-midnight_text dark:text-white dark:text-opacity-50">
+                                        <span className="font-medium text-midnight_text">
                                           layout.tsx
                                         </span>
                                       </div>
                                     </li>
                                     <li className="py-2">
                                       <div className="flex items-center gap-3">
-                                        <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                                        <p className="text-xl text-black">
                                           |—
                                         </p>
-                                        <span className="font-medium text-midnight_text dark:text-white dark:text-opacity-50">
+                                        <span className="font-medium text-midnight_text">
                                           not-found.tsx
                                         </span>
                                       </div>
                                     </li>
                                     <li className="py-2">
                                       <div className="flex items-center gap-3">
-                                        <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                                        <p className="text-xl text-black">
                                           |—
                                         </p>
-                                        <span className="font-medium text-midnight_text dark:text-white dark:text-opacity-50">
+                                        <span className="font-medium text-midnight_text">
                                           page.tsx
                                         </span>
                                       </div>
@@ -450,10 +450,10 @@ export const PackageStructure = () => {
 
                               <li className="py-2">
                                 <div className="flex items-center gap-3">
-                                  <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                                  <p className="text-xl text-black">
                                     |—
                                   </p>
-                                  <span className="font-medium text-midnight_text dark:text-white dark:text-opacity-50">
+                                  <span className="font-medium text-midnight_text">
                                     <Icon
                                       icon="tabler:folder"
                                       className="text-primary text-base inline-block me-2"
@@ -465,7 +465,7 @@ export const PackageStructure = () => {
                                   <div className="flex flex-col justify-between gap-2 mt-2">
                                     {Counts.slice(0, 1).map((item) => {
                                       return (
-                                        <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                                        <p className="text-xl text-black">
                                           |
                                         </p>
                                       );
@@ -475,10 +475,10 @@ export const PackageStructure = () => {
                                     <li className="py-2">
                                       <div className="flex items-center gap-8">
                                         <div className="flex items-center gap-3">
-                                          <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                                          <p className="text-xl text-black">
                                             |—
                                           </p>
-                                          <span className="font-medium text-midnight_text dark:text-white dark:text-opacity-50 flex items-center flex-wrap">
+                                          <span className="font-medium text-midnight_text flex items-center flex-wrap">
                                             <Icon
                                               icon="tabler:folder"
                                               className="text-primary text-base inline-block me-2"
@@ -495,10 +495,10 @@ export const PackageStructure = () => {
                               </li>
                               <li className="py-2">
                                 <div className="flex items-center gap-3">
-                                  <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                                  <p className="text-xl text-black">
                                     |—
                                   </p>
-                                  <span className="font-medium text-midnight_text dark:text-white dark:text-opacity-50">
+                                  <span className="font-medium text-midnight_text">
                                     <Icon
                                       icon="tabler:folder"
                                       className="text-primary text-base inline-block me-2"
@@ -512,10 +512,10 @@ export const PackageStructure = () => {
                         </li>
                         <li className="py-2">
                           <div className="flex items-center gap-3">
-                            <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                            <p className="text-xl text-black">
                               |—
                             </p>
-                            <span className="font-medium text-midnight_text dark:text-white dark:text-opacity-50">
+                            <span className="font-medium text-midnight_text">
                               <i className="ti ti-file me-2 text-primary font-bold" />
                               next.config.mjs
                             </span>
@@ -523,10 +523,10 @@ export const PackageStructure = () => {
                         </li>
                         <li className="py-2">
                           <div className="flex items-center gap-3">
-                            <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                            <p className="text-xl text-black">
                               |—
                             </p>
-                            <span className="font-medium text-midnight_text dark:text-white dark:text-opacity-50">
+                            <span className="font-medium text-midnight_text">
                               <i className="ti ti-file me-2 text-primary font-bold" />
                               postcss.config.mjs
                             </span>
@@ -534,10 +534,10 @@ export const PackageStructure = () => {
                         </li>
                         <li className="py-2">
                           <div className="flex items-center gap-3">
-                            <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                            <p className="text-xl text-black">
                               |—
                             </p>
-                            <span className="font-medium text-midnight_text dark:text-white dark:text-opacity-50">
+                            <span className="font-medium text-midnight_text">
                               <i className="ti ti-file me-2 text-primary font-bold" />
                               package.json
                             </span>
@@ -545,10 +545,10 @@ export const PackageStructure = () => {
                         </li>
                         <li className="py-2">
                           <div className="flex items-center gap-3">
-                            <p className="text-xl text-black dark:text-white dark:text-opacity-50">
+                            <p className="text-xl text-black">
                               |—
                             </p>
-                            <span className="font-medium text-midnight_text dark:text-white dark:text-opacity-50">
+                            <span className="font-medium text-midnight_text">
                               <i className="ti ti-file me-2 text-primary font-bold" />
                               tsconfig.json
                             </span>

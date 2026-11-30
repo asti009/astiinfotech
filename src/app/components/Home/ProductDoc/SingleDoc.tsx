@@ -22,7 +22,7 @@ const SingleDoc = ({ icon, title, text }: Doctype) => {
                         />
                     </span>
                 </div>
-                <h3 className="py-4 text-24 font-semibold text-white dark:text-white">
+                <h3 className="py-4 text-24 font-semibold text-white">
                     {title}
                 </h3>
                 <p className="text-lg font-medium text-white/50">{text}</p>

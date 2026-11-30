@@ -12,7 +12,7 @@ const SingleService = ({ service }: { service: ServiceType }) => {
     const { icon, title, description, slug } = service;
     return (
         <div className="xl:col-span-4 md:col-span-6 col-span-12" >
-            <div className="shadow-card-shadow p-10 h-full bg-white dark:bg-darklight flex flex-col justify-between">
+            <div className="shadow-card-shadow p-10 h-full bg-white flex flex-col justify-between">
                 <div className="flex flex-col gap-6">
                     <div className="flex items-center gap-6">
                         <div className="rounded-full bg-cream flex justify-center p-3 items-center relative overflow-hidden before:content-[''] before:absolute before:w-full before:h-full before:bg-darkcream before:rounded-full before:top-5 before:-left-6 ">
@@ -25,11 +25,11 @@ const SingleService = ({ service }: { service: ServiceType }) => {
                                 />
                             </span>
                         </div>
-                        <h3 className="text-22 font-semibold text-black dark:text-white">
+                        <h3 className="text-22 font-semibold text-black">
                             {title}
                         </h3>
                     </div>
-                    <p className="text-base font-medium text-black/50 dark:text-white/50">
+                    <p className="text-base font-medium text-black/50">
                         {description}
                     </p>
                 </div>

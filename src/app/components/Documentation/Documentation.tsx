@@ -7,8 +7,8 @@ import { QuickStart } from "./QuickStart"
 
 export const Documentation = () => {
     return (
-        <div className="dark:bg-darkmode" >
-            <div className="container mx-auto lg:max-w-screen-xl md:max-w-screen-md p-6 pt-32 lg:pt-40">
+        <div className="bg-white" >
+            <div className="container mx-auto lg:max-w-screen-xl md:max-w-screen-md p-6 pt-36 lg:pt-44">
                 <div className="grid grid-cols-12 gap-6">
                     <div className="lg:col-span-3 col-span-12 lg:block hidden">
                         <DocNavigation />

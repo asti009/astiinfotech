@@ -75,19 +75,19 @@ export default async function Post({ params }: any) {
 
   return (
     <>
-      <section className="relative dark:bg-darkmode pt-7.5! pb-8!">
-        <div className="container lg:max-w-xl md:max-w-screen-md  mx-auto px-4">
+      <section className="relative bg-white pt-7.5! pb-8!">
+        <div className="container lg:max-w-xl md:max-w-screen-md mx-auto px-4">
           <div className="grid md:grid-cols-12 grid-cols-1 items-center">
             <div className="col-span-8">
               <div className="flex flex-col sm:flex-row">
-                <span className="text-base text-midnight_text font-medium dark:text-white pr-7 border-r border-solid border-lightborder  dark:border-darkborder w-fit">
+                <span className="text-base text-midnight_text font-medium pr-7 border-r border-solid border-lightborder w-fit">
                   {format(new Date(post.date), "dd MMM yyyy")}
                 </span>
-                <span className="text-base text-midnight_text font-medium dark:text-white sm:pl-7 pl-0 w-fit">
+                <span className="text-base text-midnight_text font-medium sm:pl-7 pl-0 w-fit">
                   13 Comments
                 </span>
               </div>
-              <h2 className="text-midnight_text dark:text-white md:text-[40px] leading-tight text-4xl font-bold pt-7">
+              <h2 className="text-midnight_text md:text-[40px] leading-tight text-4xl font-bold pt-7">
                 {post.title}
               </h2>
             </div>
@@ -102,16 +102,16 @@ export default async function Post({ params }: any) {
                 quality={100}
               />
               <div className="">
-                <span className="text-xl font-bold text-midnight_text dark:text-white">
+                <span className="text-xl font-bold text-midnight_text">
                   Silicaman
                 </span>
-                <p className="text-xl text-gray dark:text-white">Author</p>
+                <p className="text-xl text-gray">Author</p>
               </div>
             </div>
           </div>
         </div>
       </section>
-      <section className="dark:bg-darkmode pt-8!">
+      <section className="bg-white pt-8!">
         <div className="container lg:max-w-xl md:max-w-screen-md mx-auto px-4">
           <div className="grid-cols-3 grid">
             <div className="z-20 mb-24 max-h-[448px] overflow-hidden rounded col-span-3">
@@ -131,9 +131,9 @@ export default async function Post({ params }: any) {
             <div className="lg:col-span-1 col-span-3">
               <div>
                 <div className="mb-8 flex flex-col">
-                  <div className="w-full py-12 px-11 bg-white dark:bg-darklight shadow-lg border-b-2 border-lightborder dark:border-darkborder rounded-t-lg">
+                  <div className="w-full py-12 px-11 bg-white shadow-lg border-b-2 border-lightborder rounded-t-lg">
                     <h2
-                      className="relative mb-5 dark:text-white text-black text-3xl font-medium"
+                      className="relative mb-5 text-black text-3xl font-medium"
                     >
                       Share
                     </h2>
@@ -206,11 +206,11 @@ export default async function Post({ params }: any) {
                       </div>
                     </div>
                   </div>
-                  <div className="w-full py-12 px-11 bg-white dark:bg-darklight shadow-lg rounded-b-lg">
+                  <div className="w-full py-12 px-11 bg-white shadow-lg rounded-b-lg">
                     <p className="text-3xl font-medium mb-4">Join our Newsletter</p>
                     <input
                       placeholder="Email address "
-                      className="p-3 dark:bg-darkmode border border-border focus:border-primary dark:border-darkborder dark:focus:border-primary rounded-md mb-2 w-full focus:outline-0"
+                      className="p-3 bg-grey border border-border focus:border-primary rounded-md mb-2 w-full focus:outline-0"
                     />
                     <button className="w-full py-4 px-9 text-lg font-medium bg-primary hover:bg-orange-600 duration-300 rounded-md text-white">
                       Subscribe

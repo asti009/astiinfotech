@@ -49,16 +49,16 @@ const UsedTech = () => {
   };
 
   return (
-    <section className="dark:bg-darkmode">
+    <section className="bg-white">
       <div className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4">
-        <h4 className="font-semibold md:text-40 text-32 text-black dark:text-white lg:text-start text-center">
+        <h4 className="font-semibold md:text-40 text-32 text-black lg:text-start text-center">
           Used <span className="text-primary">Technology</span>
         </h4>
         <div className="mt-6">
           <Slider {...settings}>
             {Technologies.map((item, index) => (
               <div key={index} className="px-3">
-                <div className="bg-grey dark:bg-darklight rounded-md py-3 flex items-center justify-center gap-8 border  dark:border-border_color">
+                <div className="bg-grey rounded-md py-3 flex items-center justify-center gap-8 border">
                   <div>
                     <Icon
                       icon={item.base}
@@ -72,7 +72,7 @@ const UsedTech = () => {
                       icon="ph:plus-bold"
                       width="28"
                       height="28"
-                      className="font-semibold dark:text-white mt-2"
+                      className="font-semibold mt-2"
                     />
                   </div>
                   <div>

@@ -49,13 +49,13 @@ const Plan = () => {
   };
 
   return (
-    <section className="relative bg-contain bg-no-repeat bg-[url('/images/plan/price-plan-background-icons.svg')] bg-center dark:bg-darkmode">
+    <section className="relative bg-contain bg-no-repeat bg-[url('/images/plan/price-plan-background-icons.svg')] bg-center">
       <div className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4">
         <div className="text-center">
-          <p className="text-lg text-black/50 dark:text-white/50 mb-1.875">
+          <p className="text-lg text-black/50 mb-1.875">
             Pricing Plan
           </p>
-          <h3 className="md:text-6xl sm:text-40 text-3xl font-semibold text-dark dark:text-white">
+          <h3 className="md:text-6xl sm:text-40 text-3xl font-semibold text-dark">
             What’s About Our
             <br /> Pricing Subscription
           </h3>
@@ -63,7 +63,7 @@ const Plan = () => {
             <div className="flex justify-center items-center gap-4">
               <label
                 htmlFor="switch"
-                className="text-lg font-semibold text-black dark:text-white"
+                className="text-lg font-semibold text-black"
               >
                 Monthly
               </label>
@@ -71,13 +71,13 @@ const Plan = () => {
                 checked={enabled}
                 id="switch"
                 onChange={setEnabled}
-                className="group inline-flex h-6 w-3.125 items-center rounded-full border border-black dark:border-white/25 transition data-[checked]:bg-lightyellow data-[checked]:border-transparent"
+                className="group inline-flex h-6 w-3.125 items-center rounded-full border border-black transition data-[checked]:bg-lightyellow data-[checked]:border-transparent"
               >
-                <span className="size-4 translate-x-1 rounded-full bg-black dark:bg-white/25 transition group-data-[checked]:translate-x-7 group-data-[checked]:bg-white" />
+                <span className="size-4 translate-x-1 rounded-full bg-black transition group-data-[checked]:translate-x-7 group-data-[checked]:bg-white" />
               </Switch>
               <label
                 htmlFor="switch"
-                className="text-lg font-semibold text-black dark:text-white"
+                className="text-lg font-semibold text-black"
               >
                 Yearly
               </label>
@@ -101,14 +101,14 @@ const Plan = () => {
       </div>
       {isModalOpen && selectedPlan && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/50">
-          <div className="bg-white dark:bg-darkmode p-6 rounded-md h-auto max-h-[800px] overflow-y-auto relative">
+          <div className="bg-white p-6 rounded-md h-auto max-h-[800px] overflow-y-auto relative">
             <div className="flex items-center mb-10">
               <div className="text-center mx-auto inline-block max-w-40">
                 <Logo />
               </div>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="w-5 h-5 absolute right-0 top-0 mr-8 mt-8 text-black/50 dark:text-white/50"
+                className="w-5 h-5 absolute right-0 top-0 mr-8 mt-8 text-black/50"
                 aria-label="Close Sign Up Modal"
               >
                 <Icon icon="ph:x-circle" width="24" height="24" />
@@ -116,8 +116,8 @@ const Plan = () => {
             </div>
 
             <div className="z-1 relative my-8 text-center">
-              <span className="-z-1 absolute left-0 top-1/2 block h-px w-full bg-stroke dark:bg-border_color"></span>
-              <span className="text-body-secondary relative z-10 inline-block bg-white px-3 text-base dark:bg-darkmode">
+              <span className="-z-1 absolute left-0 top-1/2 block h-px w-full bg-stroke"></span>
+              <span className="text-body-secondary relative z-10 inline-block bg-white px-3 text-base">
                 Checkout
               </span>
             </div>
@@ -127,14 +127,14 @@ const Plan = () => {
                 <input
                   type="email"
                   placeholder="Email"
-                  className="w-full rounded-md border border-stroke border-solid bg-transparent px-5 py-3 text-base text-dark outline-none transition placeholder:text-dark-6 focus:border-primary focus-visible:shadow-none dark:border-border_color dark:text-white dark:focus:border-primary"
+                  className="w-full rounded-md border border-stroke border-solid bg-transparent px-5 py-3 text-base text-dark outline-none transition placeholder:text-dark-6 focus:border-primary focus-visible:shadow-none"
                 />
               </div>
               <div className="mb-6">
                 <input
                   type="text"
                   placeholder="Full Name"
-                  className="w-full rounded-md border border-stroke border-solid bg-transparent px-5 py-3 text-base text-dark outline-none transition placeholder:text-dark-6 focus:border-primary focus-visible:shadow-none dark:border-border_color dark:text-white dark:focus:border-primary"
+                  className="w-full rounded-md border border-stroke border-solid bg-transparent px-5 py-3 text-base text-dark outline-none transition placeholder:text-dark-6 focus:border-primary focus-visible:shadow-none"
                 />
               </div>
 
@@ -142,21 +142,21 @@ const Plan = () => {
                 <input
                   type="text"
                   placeholder="Street Address"
-                  className="w-full rounded-md border border-stroke border-solid bg-transparent px-5 py-3 text-base text-dark outline-none transition placeholder:text-dark-6 focus:border-primary focus-visible:shadow-none dark:border-border_color dark:text-white dark:focus:border-primary"
+                  className="w-full rounded-md border border-stroke border-solid bg-transparent px-5 py-3 text-base text-dark outline-none transition placeholder:text-dark-6 focus:border-primary focus-visible:shadow-none"
                 />
               </div>
               <div className="mb-6">
                 <input
                   type="text"
                   placeholder="City"
-                  className="w-full rounded-md border border-stroke border-solid bg-transparent px-5 py-3 text-base text-dark outline-none transition placeholder:text-dark-6 focus:border-primary focus-visible:shadow-none dark:border-border_color dark:text-white dark:focus:border-primary"
+                  className="w-full rounded-md border border-stroke border-solid bg-transparent px-5 py-3 text-base text-dark outline-none transition placeholder:text-dark-6 focus:border-primary focus-visible:shadow-none"
                 />
               </div>
               <div className="mb-6">
                 <input
                   type="text"
                   placeholder="Credit Card Number"
-                  className="w-full rounded-md border border-stroke border-solid bg-transparent px-5 py-3 text-base text-dark outline-none transition placeholder:text-dark-6 focus:border-primary focus-visible:shadow-none dark:border-border_color dark:text-white dark:focus:border-primary"
+                  className="w-full rounded-md border border-stroke border-solid bg-transparent px-5 py-3 text-base text-dark outline-none transition placeholder:text-dark-6 focus:border-primary focus-visible:shadow-none"
                 />
               </div>
               <div className="flex gap-2 mb-6">
@@ -164,14 +164,14 @@ const Plan = () => {
                   <input
                     type="text"
                     placeholder="MM/YY"
-                    className="w-full rounded-md border border-stroke border-solid bg-transparent px-5 py-3 text-base text-dark outline-none transition placeholder:text-dark-6 focus:border-primary focus-visible:shadow-none dark:border-border_color dark:text-white dark:focus:border-primary"
+                    className="w-full rounded-md border border-stroke border-solid bg-transparent px-5 py-3 text-base text-dark outline-none transition placeholder:text-dark-6 focus:border-primary focus-visible:shadow-none"
                   />
                 </div>
                 <div className="w-1/2">
                   <input
                     type="text"
                     placeholder="CVV"
-                    className="w-full rounded-md border border-stroke border-solid bg-transparent px-5 py-3 text-base text-dark outline-none transition placeholder:text-dark-6 focus:border-primary focus-visible:shadow-none dark:border-border_color dark:text-white dark:focus:border-primary"
+                    className="w-full rounded-md border border-stroke border-solid bg-transparent px-5 py-3 text-base text-dark outline-none transition placeholder:text-dark-6 focus:border-primary focus-visible:shadow-none"
                   />
                 </div>
               </div>

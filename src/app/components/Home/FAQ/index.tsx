@@ -28,13 +28,13 @@ const FAQ = () => {
   }, [])
 
   return (
-    <section className="bg-grey dark:bg-darklight">
+    <section className="bg-grey">
       <div className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4">
         <div className="text-center">
-          <p className="text-black/50 dark:text-white/50 text-lg pb-1.875 ">
+          <p className="text-black/50 text-lg pb-1.875 ">
             Frequently Asked Questions
           </p>
-          <h3 className="md:text-6xl sm:text-40 text-3xl font-semibold text-black dark:text-white">
+          <h3 className="md:text-6xl sm:text-40 text-3xl font-semibold text-black">
             Want to ask something from us?
           </h3>
         </div>

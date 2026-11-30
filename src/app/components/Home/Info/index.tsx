@@ -128,7 +128,7 @@ const Info = () => {
                   value={formData.Fname}
                   onChange={handleChange}
                   id="Fname"
-                  className="px-5 py-4 rounded-md text-base dark:bg-darkmode dark:text-white outline-none border focus:border-primary focus-visible:shadow-none dark:border-border_color dark:focus:border-primary bg-white placeholder:text-black/50 dark:placeholder:text-white/50"
+                  className="px-5 py-4 rounded-md text-base outline-none border focus:border-primary focus-visible:shadow-none bg-white placeholder:text-black/50"
                   placeholder="Enter your name"
                 />
               </div>
@@ -145,7 +145,7 @@ const Info = () => {
                   id="Phone"
                   value={formData.Phone}
                   onChange={handleChange}
-                  className="px-5 py-4 rounded-md text-base dark:bg-darkmode dark:text-white outline-none border focus:border-primary focus-visible:shadow-none dark:border-border_color dark:focus:border-primary bg-white placeholder:text-black/50 dark:placeholder:text-white/50"
+                  className="px-5 py-4 rounded-md text-base outline-none border focus:border-primary focus-visible:shadow-none bg-white placeholder:text-black/50"
                   placeholder="Enter your Phone No."
                 />
               </div>
@@ -162,7 +162,7 @@ const Info = () => {
                   value={formData.Mail}
                   onChange={handleChange}
                   id="Mail"
-                  className="px-5 py-4 rounded-md text-base dark:bg-darkmode dark:text-white outline-none border focus:border-primary focus-visible:shadow-none dark:border-border_color dark:focus:border-primary bg-white placeholder:text-black/50 dark:placeholder:text-white/50"
+                  className="px-5 py-4 rounded-md text-base outline-none border focus:border-primary focus-visible:shadow-none bg-white placeholder:text-black/50"
                   placeholder="Enter your email"
                 />
               </div>
@@ -178,7 +178,7 @@ const Info = () => {
                   name='Message'
                   value={formData.Message}
                   onChange={handleChange}
-                  className='border border-border px-4 py-2 focus:outline-hidden placeholder:text-placeholder bg-white dark:bg-darkmode dark:placeholder:text-white/50 dark:border-border_color rounded-md dark:focus:border-primary focus:border-primary'
+                  className='border border-border px-4 py-2 focus:outline-hidden placeholder:text-placeholder bg-white rounded-md focus:border-primary'
                   placeholder='Anything else you wanna communicate'></textarea>
               </div>
               <div className="col-span-2">

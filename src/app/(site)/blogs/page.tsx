@@ -22,7 +22,7 @@ const Blog = () => {
         description="Discover a wealth of insightful materials meticulously crafted to provide you with a comprehensive understanding of the latest trends."
         breadcrumbLinks={breadcrumbLinks}
       />
-      <section className="flex flex-wrap justify-center dark:bg-darkmode">
+      <section className="flex flex-wrap justify-center">
         <div className="container px-4">
           <div className="grid grid-cols-12 lg:px-4 px-0 gap-7">
             {posts.map((blog, i) => (

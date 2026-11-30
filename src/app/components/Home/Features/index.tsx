@@ -18,7 +18,7 @@ const Features = () => {
     transition: { duration: 1, delay: 0.8 },
   };
   return (
-    <section className="bg-grey dark:bg-darklight overflow-x-hidden">
+    <section className="bg-grey overflow-x-hidden">
       <div
         ref={ref}
         className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4"
@@ -37,10 +37,10 @@ const Features = () => {
           </div>
           <div className="lg:col-span-6 col-span-12 px-3">
             <motion.div {...rightAnimation}>
-              <p className="dark:text-white/50 text-black/50 text-lg pb-8 mb-0">
+              <p className="text-black/50 text-lg pb-8 mb-0">
                 Why Choose Us
               </p>
-              <h3 className="md:text-6xl sm:text-40 text-3xl font-semibold text-dark dark:text-white pb-8">
+              <h3 className="md:text-6xl sm:text-40 text-3xl font-semibold text-dark pb-8">
                 Top Features That Set Us Apart
               </h3>
               <ul>
@@ -53,7 +53,7 @@ const Features = () => {
                       className="font-semibold text-success"
                     />
                   </span>
-                  <p className="text-lg text-black/50 dark:text-white/50">
+                  <p className="text-lg text-black/50">
                     Effortless User Management and Access Control
                   </p>
                 </li>
@@ -66,7 +66,7 @@ const Features = () => {
                       className="font-semibold text-success"
                     />
                   </span>
-                  <p className="text-lg dark:text-white/50 text-black/50 ">
+                  <p className="text-lg text-black/50 ">
                     Effortless Multi-Platform Deployment for Growth
                   </p>
                 </li>
@@ -79,7 +79,7 @@ const Features = () => {
                       className="font-semibold text-success"
                     />
                   </span>
-                  <p className="text-lg dark:text-white/50 text-black/50 ">
+                  <p className="text-lg text-black/50 ">
                     SEO Optimization for Higher Search Rankings
                   </p>
                 </li>
@@ -92,7 +92,7 @@ const Features = () => {
                       className="font-semibold text-success"
                     />
                   </span>
-                  <p className="text-lg dark:text-white/50 text-black/50 ">
+                  <p className="text-lg text-black/50 ">
                     Reliable 24/7 Customer Support for You
                   </p>
                 </li>

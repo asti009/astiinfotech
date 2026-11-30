@@ -1,11 +1,11 @@
 export const TypographyConfiguration = () => {
   return (
     <>
-      <h3 className=" text-black text-xl font-semibold mt-8 dark:text-white">
+      <h3 className=" text-black text-xl font-semibold mt-8">
         Typography
       </h3>
-      <div className="p-6 rounded-md border mt-4 border-border dark:border-darkborder">
-        <p className="text-base font-medium text-midnight_text dark:text-white dark:text-opacity-50">
+      <div className="p-6 rounded-md border mt-4 border-border">
+        <p className="text-base font-medium text-midnight_text">
           1. Change Font family over here :{" "}
           <span className="font-semibold text-base">src/app/layout.tsx</span>{" "}
         </p>

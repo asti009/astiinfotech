@@ -24,7 +24,7 @@ const SingleTestimonial = ({ review, image, name, post }: testimonialtype) => {
                     />
                 </div>
                 <div className="ms-4">
-                    <h5 className="text-base font-medium text-white dark:text-white mb-2">
+                    <h5 className="text-base font-medium text-white mb-2">
                         {name}
                     </h5>
                     <p className="text-white/50 text-sm">

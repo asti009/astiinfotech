@@ -1,7 +1,6 @@
 import "./globals.css";
 import Header from "@/app/components/Layout/Header";
 import Footer from "@/app/components/Layout/Footer";
-import { ThemeProvider } from "next-themes";
 import ScrollToTop from "@/app/components/ScrollToTop";
 import SessionProviderComp from "@/app/provider/nextauth/SessionProvider";
 import { AuthDialogProvider } from "../context/AuthDialogContext";
@@ -14,7 +13,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en">
       <head>
         <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
       </head>
@@ -23,16 +22,10 @@ export default function RootLayout({
         <LenisProvider>
           <AuthDialogProvider>
             <SessionProviderComp>
-              <ThemeProvider
-                attribute="class"
-                enableSystem={false}
-                defaultTheme="light"
-              >
-                <Header />
-                {children}
-                <Footer />
-                <ScrollToTop />
-              </ThemeProvider>
+              <Header />
+              {children}
+              <Footer />
+              <ScrollToTop />
             </SessionProviderComp>
           </AuthDialogProvider>
         </LenisProvider>

@@ -15,19 +15,19 @@ const Blog: React.FC = () => {
 
   return (
     <section
-      className="flex flex-wrap justify-center dark:bg-darkmode"
+      className="flex flex-wrap justify-center"
       id="blog"
     >
       <div className="container mx-auto lg:max-w-screen-xl md:max-w-screen-md">
         <div className="flex items-baseline justify-between flex-wrap">
           <h2
-            className="sm:mb-11 mb-3 text-4xl font-bold text-midnight_text dark:text-white"
+            className="sm:mb-11 mb-3 text-4xl font-bold text-midnight_text"
           >
             Latest blog & news
           </h2>
           <Link
             href="#"
-            className="flex items-center gap-3 text-base text-midnight_text dark:text-white hover:dark:text-primary font-medium hover:text-primary sm:pb-0 pb-3"
+            className="flex items-center gap-3 text-base text-midnight_text font-medium hover:text-primary sm:pb-0 pb-3"
           >
             View More
             <span>

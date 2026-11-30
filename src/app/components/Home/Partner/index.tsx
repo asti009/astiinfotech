@@ -50,10 +50,10 @@ const Partners = () => {
   };
 
   return (
-    <section className="bg-black py-10">
+    <section className="bg-grey py-2">
       <div className="container mx-auto lg:max-w-xl md:max-w-screen-md relative z-1 px-4">
         <div className="text-center">
-          <h3 className="text-white dark:text-white text-lg font-mediumc mb-10">
+          <h3 className="text-black/60 text-lg font-medium mb-10">
             Trusted by content creators across the world
           </h3>
         </div>

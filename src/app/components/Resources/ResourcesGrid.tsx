@@ -55,13 +55,13 @@ const resources: Resource[] = [
 
 const ResourcesGrid: React.FC = () => {
   return (
-    <section className="py-16 md:py-24 bg-white dark:bg-darkmode">
+    <section className="py-16 md:py-24 bg-white">
       <div className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-black dark:text-white mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-black mb-4">
             Explore Our Resources
           </h2>
-          <p className="text-lg text-black/60 dark:text-white/60 max-w-2xl mx-auto">
+          <p className="text-lg text-black/60 max-w-2xl mx-auto">
             Access valuable content to help you understand our solutions and make informed decisions.
           </p>
         </div>
@@ -76,14 +76,14 @@ const ResourcesGrid: React.FC = () => {
               viewport={{ once: true }}
             >
               <Link href={resource.href}>
-                <div className="group bg-grey dark:bg-darklight rounded-xl p-8 h-full hover:shadow-xl transition-all duration-300 border border-transparent hover:border-primary/20">
+                <div className="group bg-grey rounded-xl p-8 h-full hover:shadow-xl transition-all duration-300 border border-transparent hover:border-primary/20">
                   <div className="flex items-start gap-5">
                     <div className={`w-16 h-16 flex-shrink-0 rounded-xl bg-gradient-to-r ${resource.color} flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
                       <Icon icon={resource.icon} className="text-white text-3xl" />
                     </div>
                     <div className="flex-grow">
                       <div className="flex items-center gap-3 mb-2">
-                        <h3 className="text-xl font-bold text-black dark:text-white">
+                        <h3 className="text-xl font-bold text-black">
                           {resource.title}
                         </h3>
                         {resource.count && (
@@ -92,7 +92,7 @@ const ResourcesGrid: React.FC = () => {
                           </span>
                         )}
                       </div>
-                      <p className="text-black/60 dark:text-white/60 text-sm leading-relaxed mb-4">
+                      <p className="text-black/60 text-sm leading-relaxed mb-4">
                         {resource.description}
                       </p>
                       <div className="flex items-center text-primary font-medium text-sm group-hover:gap-2 transition-all duration-300">

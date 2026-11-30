@@ -53,38 +53,38 @@ export const Introduction = () => {
         )}
 
         <div className="flex item-center justify-between">
-          <h3 className=" text-black text-2xl mt-4 font-semibold mb-6 dark:text-white" >Pacakge Versions</h3>
+          <h3 className=" text-black text-2xl mt-4 font-semibold mb-6" >Pacakge Versions</h3>
           <button onClick={() => setDocNavbarOpen(true)} className="p-0"> <Icon icon="gg:menu-right" className="text-3xl lg:hidden block" /></button>
         </div>
 
-        <div className="w-full flex justify-between lg:gap-0 gap-6 lg:flex-nowrap flex-wrap p-6 rounded-md border border-border dark:border-darkborder">
+        <div className="w-full flex justify-between lg:gap-0 gap-6 lg:flex-nowrap flex-wrap p-6 rounded-md border border-border">
           {
             PackageVersions && PackageVersions.map((item) => {
               return (
-                <div key={item.id} className="lg:w-1/5 md:w-full text-center lg:border-b-0 border-b lg:border-e lg:last:border-e-0 last:border-b-0 border-border dark:border-darkborder">
+                <div key={item.id} className="lg:w-1/5 md:w-full text-center lg:border-b-0 border-b lg:border-e lg:last:border-e-0 last:border-b-0 border-border">
                   <Image src={item.img} alt="npm-package" className=" mx-auto w-10 h-10 " />
-                  <h5 className="text-2xl font-bold mt-3.5 dark:text-white" >{`v${item.version}`}</h5>
-                  <p className="text-base font-medium text-midnight_text dark:text-white dark:text-opacity-50">{item.packageName}</p>
+                  <h5 className="text-2xl font-bold mt-3.5" >{`v${item.version}`}</h5>
+                  <p className="text-base font-medium text-midnight_text">{item.packageName}</p>
                 </div>
               )
             })
           }
         </div>
         <div className="mt-5">
-          <p className="text-base font-medium text-midnight_text dark:text-white dark:text-opacity-50">astiinfotech Tailwind NextJs Template is built with Tailwindcss and Nextjs.</p>
-          <p className="text-base font-medium text-midnight_text dark:text-white dark:text-opacity-50">These theme is ready to use and you can totally customize as per your requirement.</p>
-          <p className="text-base font-medium text-midnight_text dark:text-white dark:text-opacity-50">For Customize, You should have knowledge of NextJs, ReactJs, Tailwind and JSX to be able to modify these template.</p>
+          <p className="text-base font-medium text-midnight_text">astiinfotech Tailwind NextJs Template is built with Tailwindcss and Nextjs.</p>
+          <p className="text-base font-medium text-midnight_text">These theme is ready to use and you can totally customize as per your requirement.</p>
+          <p className="text-base font-medium text-midnight_text">For Customize, You should have knowledge of NextJs, ReactJs, Tailwind and JSX to be able to modify these template.</p>
         </div>
 
       </div>
 
       <div
-        className={`lg:hidden block fixed top-0 right-0 h-full w-full bg-white dark:bg-dark shadow-lg transform transition-transform duration-300 max-w-xs ${docNavbarOpen ? "translate-x-0" : "translate-x-full"} z-50`}
+        className={`lg:hidden block fixed top-0 right-0 h-full w-full bg-white shadow-lg transform transition-transform duration-300 max-w-xs ${docNavbarOpen ? "translate-x-0" : "translate-x-full"} z-50`}
       >
         <div className="flex items-center justify-between p-4">
-          <h2 className="text-lg font-bold text-midnight_text dark:text-white">Docs Menu</h2>
+          <h2 className="text-lg font-bold text-midnight_text">Docs Menu</h2>
           <button onClick={() => setDocNavbarOpen(false)} aria-label="Close mobile menu">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" className="dark:text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" className="text-black">
               <path
                 fill="none"
                 stroke="currentColor"

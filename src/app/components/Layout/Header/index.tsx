@@ -8,7 +8,6 @@ import HeaderLink from "./Navigation/HeaderLink";
 import MobileHeaderLink from "./Navigation/MobileHeaderLink";
 import Signin from "@/app/components/Auth/SignIn";
 import SignUp from "@/app/components/Auth/SignUp";
-import { useTheme } from "next-themes";
 import { Icon } from "@iconify/react";
 import { signOut, useSession } from 'next-auth/react'
 import Image from "next/image";
@@ -16,7 +15,6 @@ import Image from "next/image";
 const Header: React.FC = () => {
   const { data: session } = useSession();
   const pathUrl = usePathname();
-  const { theme, setTheme } = useTheme();
   const [navbarOpen, setNavbarOpen] = useState(false);
   const [user, setUser] = useState<{ user: any } | null>(null);
   const [sticky, setSticky] = useState(false);
@@ -92,7 +90,7 @@ const Header: React.FC = () => {
     <header
       className={`fixed top-0 z-50 w-full transition-all duration-300 ${
         sticky 
-          ? "bg-white/95 dark:bg-darklight/95 backdrop-blur-md shadow-sm border-b border-gray-100 dark:border-gray-800" 
+          ? "bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100" 
           : "bg-transparent"
       }`}
     >
@@ -118,22 +116,6 @@ const Header: React.FC = () => {
 
           {/* Right Section - Actions */}
           <div className="flex items-center gap-3">
-            {/* Theme Toggle */}
-            <button
-              aria-label="Toggle theme"
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className="flex items-center justify-center w-10 h-10 rounded-full text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-primary hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-200"
-            >
-              <Icon
-                icon="solar:sun-bold"
-                className="w-5 h-5 hidden dark:block"
-              />
-              <Icon
-                icon="solar:moon-bold"
-                className="w-5 h-5 dark:hidden block"
-              />
-            </button>
-
             {/* User Section */}
             {user?.user || session?.user ? (
               <div className="flex items-center gap-3">
@@ -146,9 +128,9 @@ const Header: React.FC = () => {
                     quality={100}
                     className="rounded-full cursor-pointer ring-2 ring-transparent hover:ring-primary/30 transition-all duration-200"
                   />
-                  <div className="absolute invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-all duration-200 bg-gray-900 dark:bg-gray-700 text-white text-xs font-medium py-1.5 px-3 rounded-lg shadow-lg top-full left-1/2 -translate-x-1/2 mt-2 whitespace-nowrap">
+                  <div className="absolute invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-all duration-200 bg-gray-900 text-white text-xs font-medium py-1.5 px-3 rounded-lg shadow-lg top-full left-1/2 -translate-x-1/2 mt-2 whitespace-nowrap">
                     {user?.user || session?.user?.name}
-                    <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-gray-900 dark:bg-gray-700 rotate-45"></div>
+                    <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-gray-900 rotate-45"></div>
                   </div>
                 </div>
                 <button
@@ -166,10 +148,10 @@ const Header: React.FC = () => {
                     ref={signInRef}
                     className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50"
                   >
-                    <div className="relative mx-auto w-full max-w-md overflow-hidden rounded-2xl bg-white dark:bg-darkmode px-8 py-10 shadow-2xl">
+                    <div className="relative mx-auto w-full max-w-md overflow-hidden rounded-2xl bg-white px-8 py-10 shadow-2xl">
                       <button
                         onClick={() => setIsSignInOpen(false)}
-                        className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200"
+                        className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors duration-200"
                         aria-label="Close Sign In Modal"
                       >
                         <Icon icon="solar:close-circle-linear" className="w-6 h-6" />
@@ -193,10 +175,10 @@ const Header: React.FC = () => {
                     ref={signUpRef}
                     className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50"
                   >
-                    <div className="relative mx-auto w-full max-w-md overflow-hidden rounded-2xl bg-white dark:bg-darkmode px-8 py-10 shadow-2xl">
+                    <div className="relative mx-auto w-full max-w-md overflow-hidden rounded-2xl bg-white px-8 py-10 shadow-2xl">
                       <button
                         onClick={() => setIsSignUpOpen(false)}
-                        className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200"
+                        className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors duration-200"
                         aria-label="Close Sign Up Modal"
                       >
                         <Icon icon="solar:close-circle-linear" className="w-6 h-6" />
@@ -211,12 +193,12 @@ const Header: React.FC = () => {
             {/* Mobile Menu Toggle */}
             <button
               onClick={() => setNavbarOpen(!navbarOpen)}
-              className="xl:hidden flex flex-col items-center justify-center w-10 h-10 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200"
+              className="xl:hidden flex flex-col items-center justify-center w-10 h-10 rounded-lg hover:bg-gray-100 transition-colors duration-200"
               aria-label="Toggle mobile menu"
             >
-              <span className={`block w-5 h-0.5 bg-gray-700 dark:bg-gray-200 transition-all duration-300 ${navbarOpen ? 'rotate-45 translate-y-1.5' : ''}`}></span>
-              <span className={`block w-5 h-0.5 bg-gray-700 dark:bg-gray-200 my-1 transition-all duration-300 ${navbarOpen ? 'opacity-0' : ''}`}></span>
-              <span className={`block w-5 h-0.5 bg-gray-700 dark:bg-gray-200 transition-all duration-300 ${navbarOpen ? '-rotate-45 -translate-y-1.5' : ''}`}></span>
+              <span className={`block w-5 h-0.5 bg-gray-700 transition-all duration-300 ${navbarOpen ? 'rotate-45 translate-y-1.5' : ''}`}></span>
+              <span className={`block w-5 h-0.5 bg-gray-700 my-1 transition-all duration-300 ${navbarOpen ? 'opacity-0' : ''}`}></span>
+              <span className={`block w-5 h-0.5 bg-gray-700 transition-all duration-300 ${navbarOpen ? '-rotate-45 -translate-y-1.5' : ''}`}></span>
             </button>
           </div>
         </div>
@@ -233,16 +215,16 @@ const Header: React.FC = () => {
       {/* Mobile Menu Drawer */}
       <div
         ref={mobileMenuRef}
-        className={`xl:hidden fixed top-0 right-0 h-full w-full max-w-sm bg-white dark:bg-darklight shadow-2xl transform transition-transform duration-300 ease-out z-50 ${
+        className={`xl:hidden fixed top-0 right-0 h-full w-full max-w-sm bg-white shadow-2xl transform transition-transform duration-300 ease-out z-50 ${
           navbarOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
         {/* Mobile Header */}
-        <div className="flex items-center justify-between p-4 border-b border-gray-100 dark:border-gray-800">
+        <div className="flex items-center justify-between p-4 border-b border-gray-100">
           <Logo />
           <button
             onClick={() => setNavbarOpen(false)}
-            className="w-10 h-10 flex items-center justify-center rounded-lg text-gray-500 hover:text-gray-700 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-gray-200 dark:hover:bg-gray-800 transition-colors duration-200"
+            className="w-10 h-10 flex items-center justify-center rounded-lg text-gray-500 hover:text-gray-700 hover:bg-gray-100 transition-colors duration-200"
             aria-label="Close mobile menu"
           >
             <Icon icon="solar:close-circle-linear" className="w-6 h-6" />
@@ -257,11 +239,11 @@ const Header: React.FC = () => {
         </nav>
 
         {/* Mobile Actions */}
-        <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-100 dark:border-gray-800 bg-white dark:bg-darklight">
+        <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-100 bg-white">
           <div className="flex gap-3">
             <Link
               href="/signin"
-              className="flex-1 flex items-center justify-center gap-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 font-medium py-3 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-200"
+              className="flex-1 flex items-center justify-center gap-2 bg-gray-100 text-gray-700 font-medium py-3 rounded-lg hover:bg-gray-200 transition-colors duration-200"
               onClick={() => setNavbarOpen(false)}
             >
               <Icon icon="solar:login-2-outline" className="w-5 h-5" />

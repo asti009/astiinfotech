@@ -39,7 +39,7 @@ const IndustryDetail: React.FC<IndustryDetailProps> = ({
   return (
     <>
       {/* Hero Section */}
-      <section className="pt-32 lg:pt-40 pb-16 bg-grey dark:bg-darklight">
+      <section className="pt-36 lg:pt-44 pb-16 bg-grey">
         <div className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <motion.div
@@ -50,10 +50,10 @@ const IndustryDetail: React.FC<IndustryDetailProps> = ({
               <span className="inline-block text-primary font-semibold text-sm uppercase tracking-wider mb-4">
                 Industry Solutions
               </span>
-              <h1 className="text-4xl md:text-5xl font-bold text-black dark:text-white mb-6">
+              <h1 className="text-4xl md:text-5xl font-bold text-black mb-6">
                 {title}
               </h1>
-              <p className="text-lg text-black/70 dark:text-white/70 mb-8 leading-relaxed">
+              <p className="text-lg text-black/70 mb-8 leading-relaxed">
                 {description}
               </p>
               <Link
@@ -72,7 +72,7 @@ const IndustryDetail: React.FC<IndustryDetailProps> = ({
             >
               <div className="relative">
                 <div className="w-80 h-80 rounded-full bg-primary/10 absolute -top-10 -right-10"></div>
-                <div className="w-72 h-72 rounded-3xl bg-white dark:bg-darkmode shadow-2xl flex items-center justify-center relative z-10">
+                <div className="w-72 h-72 rounded-3xl bg-white shadow-2xl flex items-center justify-center relative z-10">
                   <Icon icon={icon} className="text-primary text-9xl" />
                 </div>
               </div>
@@ -105,7 +105,7 @@ const IndustryDetail: React.FC<IndustryDetailProps> = ({
       </section>
 
       {/* About Section */}
-      <section className="py-20 bg-white dark:bg-darkmode">
+      <section className="py-20 bg-white">
         <div className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4">
           <div className="max-w-3xl mx-auto text-center">
             <motion.span
@@ -122,7 +122,7 @@ const IndustryDetail: React.FC<IndustryDetailProps> = ({
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
               viewport={{ once: true }}
-              className="text-3xl md:text-4xl font-bold text-black dark:text-white mt-3 mb-6"
+              className="text-3xl md:text-4xl font-bold text-black mt-3 mb-6"
             >
               Transforming {title}
             </motion.h2>
@@ -131,7 +131,7 @@ const IndustryDetail: React.FC<IndustryDetailProps> = ({
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
               viewport={{ once: true }}
-              className="text-lg text-black/70 dark:text-white/70 leading-relaxed"
+              className="text-lg text-black/70 leading-relaxed"
             >
               {longDescription}
             </motion.p>
@@ -140,7 +140,7 @@ const IndustryDetail: React.FC<IndustryDetailProps> = ({
       </section>
 
       {/* Challenges Section */}
-      <section className="py-20 bg-grey dark:bg-darklight">
+      <section className="py-20 bg-grey">
         <div className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4">
           <div className="text-center mb-16">
             <motion.span
@@ -157,7 +157,7 @@ const IndustryDetail: React.FC<IndustryDetailProps> = ({
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
               viewport={{ once: true }}
-              className="text-3xl md:text-4xl font-bold text-black dark:text-white mt-3 mb-4"
+              className="text-3xl md:text-4xl font-bold text-black mt-3 mb-4"
             >
               Industry Challenges We Address
             </motion.h2>
@@ -166,7 +166,7 @@ const IndustryDetail: React.FC<IndustryDetailProps> = ({
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
               viewport={{ once: true }}
-              className="text-lg text-black/60 dark:text-white/60 max-w-2xl mx-auto"
+              className="text-lg text-black/60 max-w-2xl mx-auto"
             >
               Common pain points in {title.toLowerCase()} that our solutions help overcome
             </motion.p>
@@ -179,15 +179,15 @@ const IndustryDetail: React.FC<IndustryDetailProps> = ({
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.05 }}
                 viewport={{ once: true }}
-                className="bg-white dark:bg-darkmode rounded-2xl p-8 border border-gray-100 dark:border-gray-800"
+                className="bg-white rounded-2xl p-8 border border-gray-100"
               >
                 <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6">
                   <Icon icon={challenge.icon} className="text-primary text-2xl" />
                 </div>
-                <h3 className="text-lg font-bold text-black dark:text-white mb-3">
+                <h3 className="text-lg font-bold text-black mb-3">
                   {challenge.title}
                 </h3>
-                <p className="text-black/60 dark:text-white/60 text-sm leading-relaxed">
+                <p className="text-black/60 text-sm leading-relaxed">
                   {challenge.description}
                 </p>
               </motion.div>
@@ -197,7 +197,7 @@ const IndustryDetail: React.FC<IndustryDetailProps> = ({
       </section>
 
       {/* Solutions Section */}
-      <section className="py-20 bg-white dark:bg-darkmode">
+      <section className="py-20 bg-white">
         <div className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4">
           <div className="text-center mb-16">
             <motion.span
@@ -214,7 +214,7 @@ const IndustryDetail: React.FC<IndustryDetailProps> = ({
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
               viewport={{ once: true }}
-              className="text-3xl md:text-4xl font-bold text-black dark:text-white mt-3 mb-4"
+              className="text-3xl md:text-4xl font-bold text-black mt-3 mb-4"
             >
               Solutions for {title}
             </motion.h2>
@@ -223,7 +223,7 @@ const IndustryDetail: React.FC<IndustryDetailProps> = ({
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
               viewport={{ once: true }}
-              className="text-lg text-black/60 dark:text-white/60 max-w-2xl mx-auto"
+              className="text-lg text-black/60 max-w-2xl mx-auto"
             >
               Purpose-built products to address your specific needs
             </motion.p>
@@ -238,15 +238,15 @@ const IndustryDetail: React.FC<IndustryDetailProps> = ({
                 viewport={{ once: true }}
               >
                 <Link href={solution.href}>
-                  <div className="group flex gap-6 bg-grey dark:bg-darklight rounded-2xl p-8 border border-transparent hover:border-primary/30 hover:shadow-lg transition-all duration-300">
+                  <div className="group flex gap-6 bg-grey rounded-2xl p-8 border border-transparent hover:border-primary/30 hover:shadow-lg transition-all duration-300">
                     <div className="w-16 h-16 flex-shrink-0 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-colors duration-300">
                       <Icon icon={solution.icon} className="text-primary text-3xl group-hover:text-white transition-colors duration-300" />
                     </div>
                     <div className="flex-grow">
-                      <h3 className="text-xl font-bold text-black dark:text-white mb-2 group-hover:text-primary transition-colors">
+                      <h3 className="text-xl font-bold text-black mb-2 group-hover:text-primary transition-colors">
                         {solution.name}
                       </h3>
-                      <p className="text-black/60 dark:text-white/60 text-sm mb-4 leading-relaxed">
+                      <p className="text-black/60 text-sm mb-4 leading-relaxed">
                         {solution.description}
                       </p>
                       <span className="text-primary text-sm font-semibold flex items-center gap-2">

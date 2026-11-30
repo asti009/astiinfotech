@@ -45,7 +45,7 @@ const ServiceDetail = () => {
                 description={item.description}
                 breadcrumbLinks={breadcrumbLinks}
             />
-            <section className="dark:bg-darkmode">
+            <section className="bg-white">
                 <div className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4">
                     <div className="grid lg:grid-cols-2 items-center">
                         <div className="mx-auto">
@@ -57,19 +57,19 @@ const ServiceDetail = () => {
                             />
                         </div>
                         <div>
-                            <h3 className="font-semibold md:text-5xl text-32 text-black dark:text-white lg:text-start text-center mb-4">
+                            <h3 className="font-semibold md:text-5xl text-32 text-black lg:text-start text-center mb-4">
                                 What It <span className="text-primary">Does</span>
                             </h3>
-                            <p className="text-xl text-black/50 dark:text-white/50">
+                            <p className="text-xl text-black/50">
                                 {item.detail}
                             </p>
                         </div>
                     </div>
                 </div>
             </section>
-            <section className="bg-grey dark:bg-darklight">
+            <section className="bg-grey">
                 <div className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4">
-                    <h4 className="font-semibold md:text-40 text-32 text-black dark:text-white lg:text-start text-center">
+                    <h4 className="font-semibold md:text-40 text-32 text-black lg:text-start text-center">
                         Features
                     </h4>
                     <ul className="mt-4 text-xl">
@@ -87,8 +87,8 @@ const ServiceDetail = () => {
                                             className="font-semibold text-primary mt-2 w-4 h-4"
                                         />
                                     </div>
-                                    <p className="text-xl text-black/50 dark:text-white/50">
-                                        <span className="font-medium text-black dark:text-white">
+                                    <p className="text-xl text-black/50">
+                                        <span className="font-medium text-black">
                                             {feature.title}:
                                         </span>{" "}
                                         {feature.description}

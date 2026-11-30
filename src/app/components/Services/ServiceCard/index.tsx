@@ -26,10 +26,10 @@ const ServicesCard = () => {
   }, []);
 
   return (
-    <section className="dark:bg-darkmode bg-[url('/images/plan/price-plan-background-icons.svg')] bg-auto bg-center bg-no-repeat">
+    <section className="bg-white bg-[url('/images/plan/price-plan-background-icons.svg')] bg-auto bg-center bg-no-repeat">
       <div className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4">
         <div className="mb-17">
-          <h3 className="font-semibold lg:text-6xl sm:text-5xl text-3xl text-black dark:text-white text-center">
+          <h3 className="font-semibold lg:text-6xl sm:text-5xl text-3xl text-black text-center">
             Innovative Apps for <br /> Your Business Needs
           </h3>
         </div>

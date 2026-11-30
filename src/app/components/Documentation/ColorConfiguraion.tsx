@@ -1,12 +1,12 @@
 export const ColorConfiguration = () => {
   return (
     <>
-      <h3 className=" text-black text-xl font-semibold mt-8 dark:text-white">
+      <h3 className=" text-black text-xl font-semibold mt-8">
         Colors
       </h3>
-      <div className="p-6 rounded-md border mt-4 border-border dark:border-darkborder">
-        <p className="text-base font-medium text-midnight_text dark:text-white dark:text-opacity-50">
-          <span className="font-semibold text-lg dark:text-white">
+      <div className="p-6 rounded-md border mt-4 border-border">
+        <p className="text-base font-medium text-midnight_text">
+          <span className="font-semibold text-lg">
             1. Override Colors
           </span>{" "}
           <br />
@@ -36,9 +36,9 @@ export const ColorConfiguration = () => {
           </p>
         </div>
       </div>
-      <div className="p-6 rounded-md border mt-4 border-border dark:border-darkborder">
-        <p className="text-base font-medium text-midnight_text dark:text-white dark:text-opacity-50">
-          <span className="font-semibold text-lg dark:text-white">
+      <div className="p-6 rounded-md border mt-4 border-border">
+        <p className="text-base font-medium text-midnight_text">
+          <span className="font-semibold text-lg">
             2. Override Theme Colors
           </span>{" "}
           <br />

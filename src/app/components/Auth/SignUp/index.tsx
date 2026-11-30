@@ -84,8 +84,8 @@ const SignUp = () => {
       <SocialSignUp />
 
       <span className='z-1 relative my-8 block text-center'>
-        <span className='-z-1 absolute left-0 top-1/2 block h-px w-full bg-border dark:bg-dark_border'></span>
-        <span className='text-muted dark:text-white/60 relative z-10 inline-block bg-white px-3 text-base dark:bg-dark'>
+        <span className='-z-1 absolute left-0 top-1/2 block h-px w-full bg-border'></span>
+        <span className='text-muted relative z-10 inline-block bg-white px-3 text-base'>
           OR
         </span>
       </span>
@@ -99,9 +99,9 @@ const SignUp = () => {
             value={formData.name}
             onChange={handleChange}
             required
-            className={`w-full rounded-md border border-border dark:border-dark_border border-solid bg-transparent px-5 py-3 text-base text-dark outline-hidden transition placeholder:text-gray-300 focus:border-primary focus-visible:shadow-none dark:text-white dark:focus:border-primary ${errors.name ? 'border-red-500' : 'border-stroke'}`}
+            className={`w-full rounded-md border border-border border-solid bg-transparent px-5 py-3 text-base text-dark outline-hidden transition placeholder:text-gray-300 focus:border-primary focus-visible:shadow-none ${errors.name ? 'border-red-500' : 'border-stroke'}`}
           />
-          {errors.name && <p className="text-red-500 dark:text-red-500 text-sm mt-1">{errors.name}</p>}
+          {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name}</p>}
         </div>
         <div className='mb-[22px]'>
           <input
@@ -111,9 +111,9 @@ const SignUp = () => {
             value={formData.email}
             onChange={handleChange}
             required
-            className='w-full rounded-md border border-border dark:border-dark_border border-solid bg-transparent px-5 py-3 text-base text-dark outline-hidden transition placeholder:text-gray-300 focus:border-primary focus-visible:shadow-none dark:text-white dark:focus:border-primary'
+            className='w-full rounded-md border border-border border-solid bg-transparent px-5 py-3 text-base text-dark outline-hidden transition placeholder:text-gray-300 focus:border-primary focus-visible:shadow-none'
           />
-          {errors.email && <p className="text-red-500 dark:text-red-500 text-sm mt-1">{errors.email}</p>}
+          {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
         </div>
         <div className='mb-[22px]'>
           <input
@@ -123,14 +123,14 @@ const SignUp = () => {
             value={formData.password}
             onChange={handleChange}
             required
-            className='w-full rounded-md border border-border dark:border-dark_border border-solid bg-transparent px-5 py-3 text-base text-dark outline-hidden transition placeholder:text-gray-300 focus:border-primary focus-visible:shadow-none dark:text-white dark:focus:border-primary'
+            className='w-full rounded-md border border-border border-solid bg-transparent px-5 py-3 text-base text-dark outline-hidden transition placeholder:text-gray-300 focus:border-primary focus-visible:shadow-none'
           />
-          {errors.password && <p className="text-red-500 dark:text-red-500 text-sm mt-1">{errors.password}</p>}
+          {errors.password && <p className="text-red-500 text-sm mt-1">{errors.password}</p>}
         </div>
         <div className='mb-9'>
           <button
             type='submit'
-            className='flex w-full cursor-pointer items-center justify-center rounded-md border border-primary bg-primary hover:bg-primary/75 dark:hover:bg-darkprimary! px-5 py-3 text-base text-white font-medium transition duration-300 ease-in-out'>
+            className='flex w-full cursor-pointer items-center justify-center rounded-md border border-primary bg-primary hover:bg-primary/75 px-5 py-3 text-base text-white font-medium transition duration-300 ease-in-out'>
             Sign Up {loading && <Loader />}
           </button>
         </div>
@@ -138,18 +138,18 @@ const SignUp = () => {
 
       <p className='text-body-secondary mb-4 text-base'>
         By creating an account you are agree with our{' '}
-        <a href='/#' className='text-dark dark:text-white hover:text-primary dark:hover:text-primary'>
+        <a href='/#' className='text-dark hover:text-primary'>
           Privacy
         </a>{' '}
         and{' '}
-        <a href='/#' className='text-dark dark:text-white hover:text-primary dark:hover:text-primary'>
+        <a href='/#' className='text-dark hover:text-primary'>
           Policy
         </a>
       </p>
 
       <p className='text-body-secondary text-base'>
         Already have an account?
-        <Link href={'./signin'} className='pl-2 text-dark dark:text-white hover:text-primary dark:hover:text-primary'>
+        <Link href={'./signin'} className='pl-2 text-dark hover:text-primary'>
           Sign In
         </Link>
       </p>

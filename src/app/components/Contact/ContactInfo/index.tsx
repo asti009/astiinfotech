@@ -4,7 +4,7 @@ import Link from "next/link";
 const ContactInfo = () => {
   return (
     <>
-      <section className="dark:bg-darkmode">
+      <section className="bg-white">
         <div className="container mx-auto px-4">
           <div className="flex md:flex-row flex-col items-stretch justify-center sm:gap-28 gap-8">
             <div className="flex sm:flex-row flex-col items-start sm:gap-8 gap-4">
@@ -12,10 +12,10 @@ const ContactInfo = () => {
                 <i className="bg-[url('/images/contact-page/email.svg')] bg-no-repeat bg-contain w-8 h-8 inline-block"></i>
               </div>
               <div>
-                <span className="text-midnight_text dark:text-white text-xl font-bold">
+                <span className="text-midnight_text text-xl font-bold">
                   Email Us
                 </span>
-                <p className="text-black/50 dark:text-white/50 font-normal text-lg max-w-80 pt-3 pb-7">
+                <p className="text-black/50 font-normal text-lg max-w-80 pt-3 pb-7">
                   Feel free to contact us at info@astiinfotech.com we’ll respond promptly
                 </p>
               </div>
@@ -26,10 +26,10 @@ const ContactInfo = () => {
               </div>
               <div className="flex flex-col h-full justify-between">
                 <div className="">
-                  <span className="text-midnight_text dark:text-white text-xl font-bold">
+                  <span className="text-midnight_text text-xl font-bold">
                     Address
                   </span>
-                  <p className="text-black/50 dark:text-white/50 font-normal text-lg max-w-80 pt-3 pb-7">
+                  <p className="text-black/50 font-normal text-lg max-w-80 pt-3 pb-7">
                     221b Baker St, London NW1 6XE, United Kingdom
                   </p>
                 </div>
@@ -47,7 +47,7 @@ const ContactInfo = () => {
             ></iframe>
           </div>
         </div>
-        <div className="border-b border-solid border-border dark:border-darkborder"></div>
+        <div className="border-b border-solid border-border"></div>
       </section>
     </>
   );

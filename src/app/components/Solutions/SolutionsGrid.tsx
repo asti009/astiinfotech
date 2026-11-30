@@ -90,7 +90,7 @@ const solutions: Solution[] = [
 
 const SolutionsGrid: React.FC = () => {
   return (
-    <section className="py-16 md:py-24 bg-white dark:bg-darkmode">
+    <section className="py-16 md:py-24 bg-white">
       <div className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4">
         <div className="text-center mb-16">
           <motion.span
@@ -107,7 +107,7 @@ const SolutionsGrid: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
             viewport={{ once: true }}
-            className="text-3xl md:text-4xl font-bold text-black dark:text-white mt-3 mb-4"
+            className="text-3xl md:text-4xl font-bold text-black mt-3 mb-4"
           >
             Empowering Businesses with Smart Solutions
           </motion.h2>
@@ -116,7 +116,7 @@ const SolutionsGrid: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
             viewport={{ once: true }}
-            className="text-lg text-black/60 dark:text-white/60 max-w-2xl mx-auto"
+            className="text-lg text-black/60 max-w-2xl mx-auto"
           >
             Our AI-powered suite of products is designed to provide unparalleled convenience and accessibility for your business needs.
           </motion.p>
@@ -132,17 +132,17 @@ const SolutionsGrid: React.FC = () => {
               viewport={{ once: true }}
             >
               <Link href={solution.href}>
-                <div className="group bg-white dark:bg-darklight rounded-2xl p-8 h-full border border-gray-100 dark:border-gray-800 hover:border-primary/30 hover:shadow-xl transition-all duration-300">
+                <div className="group bg-white rounded-2xl p-8 h-full border border-gray-100 hover:border-primary/30 hover:shadow-xl transition-all duration-300">
                   <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary group-hover:scale-110 transition-all duration-300">
                     <Icon icon={solution.icon} className="text-primary text-2xl group-hover:text-white transition-colors duration-300" />
                   </div>
-                  <h3 className="text-xl font-bold text-black dark:text-white mb-2">
+                  <h3 className="text-xl font-bold text-black mb-2">
                     {solution.title}
                   </h3>
                   <p className="text-sm font-medium text-primary mb-3">
                     {solution.shortName}
                   </p>
-                  <p className="text-black/60 dark:text-white/60 text-sm leading-relaxed mb-5">
+                  <p className="text-black/60 text-sm leading-relaxed mb-5">
                     {solution.description}
                   </p>
                   <div className="flex items-center text-primary font-semibold text-sm">

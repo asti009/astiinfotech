@@ -117,18 +117,18 @@ const FAQItem: React.FC<{ faq: FAQ; isOpen: boolean; onToggle: () => void }> = (
   onToggle,
 }) => {
   return (
-    <div className="border-b border-gray-200 dark:border-gray-700 last:border-b-0">
+    <div className="border-b border-gray-200 last:border-b-0">
       <button
         onClick={onToggle}
         className="w-full py-4 flex items-center justify-between text-left focus:outline-none"
       >
-        <span className="text-base font-medium text-black dark:text-white pr-4">
+        <span className="text-base font-medium text-black pr-4">
           {faq.question}
         </span>
         <Icon
           icon={isOpen ? "mdi:minus" : "mdi:plus"}
           className={`text-xl flex-shrink-0 transition-colors duration-300 ${
-            isOpen ? "text-primary" : "text-black/50 dark:text-white/50"
+            isOpen ? "text-primary" : "text-black/50"
           }`}
         />
       </button>
@@ -141,7 +141,7 @@ const FAQItem: React.FC<{ faq: FAQ; isOpen: boolean; onToggle: () => void }> = (
             transition={{ duration: 0.3 }}
             className="overflow-hidden"
           >
-            <p className="pb-4 text-black/70 dark:text-white/70 text-sm leading-relaxed">
+            <p className="pb-4 text-black/70 text-sm leading-relaxed">
               {faq.answer}
             </p>
           </motion.div>
@@ -163,13 +163,13 @@ const FAQsSection: React.FC = () => {
   const currentCategory = faqCategories.find((cat) => cat.id === activeCategory);
 
   return (
-    <section className="py-16 md:py-24 bg-white dark:bg-darkmode">
+    <section className="py-16 md:py-24 bg-white">
       <div className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-black dark:text-white mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-black mb-4">
             Frequently Asked Questions
           </h2>
-          <p className="text-lg text-black/60 dark:text-white/60 max-w-2xl mx-auto">
+          <p className="text-lg text-black/60 max-w-2xl mx-auto">
             Find answers to common questions about our solutions, pricing, and support.
           </p>
         </div>
@@ -177,8 +177,8 @@ const FAQsSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           {/* Category Sidebar */}
           <div className="lg:col-span-1">
-            <div className="bg-grey dark:bg-darklight rounded-xl p-4 sticky top-24">
-              <h3 className="text-sm font-semibold text-black/50 dark:text-white/50 mb-4 uppercase tracking-wide">
+            <div className="bg-grey rounded-xl p-4 sticky top-24">
+              <h3 className="text-sm font-semibold text-black/50 mb-4 uppercase tracking-wide">
                 Categories
               </h3>
               <nav className="space-y-1">
@@ -189,7 +189,7 @@ const FAQsSection: React.FC = () => {
                     className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left transition-all duration-300 ${
                       activeCategory === category.id
                         ? "bg-primary text-white"
-                        : "text-black dark:text-white hover:bg-gray-200 dark:hover:bg-gray-700"
+                        : "text-black hover:bg-gray-200"
                     }`}
                   >
                     <Icon icon={category.icon} className="text-xl" />
@@ -207,7 +207,7 @@ const FAQsSection: React.FC = () => {
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.3 }}
-              className="bg-grey dark:bg-darklight rounded-xl p-6 md:p-8"
+              className="bg-grey rounded-xl p-6 md:p-8"
             >
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
@@ -216,12 +216,12 @@ const FAQsSection: React.FC = () => {
                     className="text-white text-xl"
                   />
                 </div>
-                <h3 className="text-xl font-bold text-black dark:text-white">
+                <h3 className="text-xl font-bold text-black">
                   {currentCategory?.title}
                 </h3>
               </div>
 
-              <div className="divide-y divide-gray-200 dark:divide-gray-700">
+              <div className="divide-y divide-gray-200">
                 {currentCategory?.faqs.map((faq, index) => (
                   <FAQItem
                     key={index}

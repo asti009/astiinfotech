@@ -30,7 +30,7 @@ const Footer: FC = () => {
   ];
 
   return (
-    <footer className="bg-grey dark:bg-darklight">
+    <footer className="bg-grey">
       {/* Main Footer */}
       <div className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4 py-12 md:py-16">
         <div className="grid grid-cols-12 gap-8 md:gap-6">
@@ -42,17 +42,17 @@ const Footer: FC = () => {
                 alt="Asti Infotech Logo"
                 width={160}
                 height={40}
-                className="dark:invert"
+                className=""
               />
             </Link>
-            <p className="text-sm text-black/60 dark:text-white/60 mb-4">
+            <p className="text-sm text-black/60 mb-4">
               AI-powered solutions for business automation and intelligent operations.
             </p>
           </div>
 
           {/* Solutions Column */}
           <div className="col-span-6 md:col-span-3 lg:col-span-3">
-            <h4 className="text-sm font-bold text-black dark:text-white uppercase tracking-wide mb-4">
+            <h4 className="text-sm font-bold text-black uppercase tracking-wide mb-4">
               Solutions
             </h4>
             <ul className="space-y-3">
@@ -60,7 +60,7 @@ const Footer: FC = () => {
                 <li key={index}>
                   <Link
                     href={item.href}
-                    className="text-sm text-black/70 dark:text-white/70 hover:text-primary dark:hover:text-primary transition-colors"
+                    className="text-sm text-black/70 hover:text-primary transition-colors"
                   >
                     {item.name}
                   </Link>
@@ -71,7 +71,7 @@ const Footer: FC = () => {
 
           {/* Resources Column */}
           <div className="col-span-6 md:col-span-3 lg:col-span-3">
-            <h4 className="text-sm font-bold text-black dark:text-white uppercase tracking-wide mb-4">
+            <h4 className="text-sm font-bold text-black uppercase tracking-wide mb-4">
               Resources
             </h4>
             <ul className="space-y-3">
@@ -79,7 +79,7 @@ const Footer: FC = () => {
                 <li key={index}>
                   <Link
                     href={item.href}
-                    className="text-sm text-black/70 dark:text-white/70 hover:text-primary dark:hover:text-primary transition-colors"
+                    className="text-sm text-black/70 hover:text-primary transition-colors"
                   >
                     {item.name}
                   </Link>
@@ -90,7 +90,7 @@ const Footer: FC = () => {
 
           {/* About Column */}
           <div className="col-span-6 md:col-span-3 lg:col-span-3">
-            <h4 className="text-sm font-bold text-black dark:text-white uppercase tracking-wide mb-4">
+            <h4 className="text-sm font-bold text-black uppercase tracking-wide mb-4">
               About
             </h4>
             <ul className="space-y-3">
@@ -98,7 +98,7 @@ const Footer: FC = () => {
                 <li key={index}>
                   <Link
                     href={item.href}
-                    className="text-sm text-black/70 dark:text-white/70 hover:text-primary dark:hover:text-primary transition-colors"
+                    className="text-sm text-black/70 hover:text-primary transition-colors"
                   >
                     {item.name}
                   </Link>
@@ -108,21 +108,21 @@ const Footer: FC = () => {
 
             {/* Download Section */}
             <div className="mt-6">
-              <h4 className="text-sm font-bold text-black dark:text-white uppercase tracking-wide mb-3">
+              <h4 className="text-sm font-bold text-black uppercase tracking-wide mb-3">
                 Download
               </h4>
               <div className="flex gap-2">
                 <Link
                   href="#"
-                  className="w-10 h-10 flex items-center justify-center bg-black dark:bg-white rounded-lg hover:opacity-80 transition-opacity"
+                  className="w-10 h-10 flex items-center justify-center bg-black rounded-lg hover:opacity-80 transition-opacity"
                 >
-                  <Icon icon="mdi:apple" className="text-white dark:text-black text-xl" />
+                  <Icon icon="mdi:apple" className="text-white text-xl" />
                 </Link>
                 <Link
                   href="#"
-                  className="w-10 h-10 flex items-center justify-center bg-black dark:bg-white rounded-lg hover:opacity-80 transition-opacity"
+                  className="w-10 h-10 flex items-center justify-center bg-black rounded-lg hover:opacity-80 transition-opacity"
                 >
-                  <Icon icon="mdi:google-play" className="text-white dark:text-black text-xl" />
+                  <Icon icon="mdi:google-play" className="text-white text-xl" />
                 </Link>
               </div>
             </div>
@@ -131,11 +131,11 @@ const Footer: FC = () => {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-black/10 dark:border-white/10">
+      <div className="border-t border-black/10">
         <div className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4 py-4">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             {/* Copyright */}
-            <p className="text-sm text-black/60 dark:text-white/60 text-center md:text-left">
+            <p className="text-sm text-black/60 text-center md:text-left">
               © {new Date().getFullYear()} Copyright. All rights reserved.
             </p>
 
@@ -143,19 +143,19 @@ const Footer: FC = () => {
             <div className="flex flex-wrap items-center justify-center gap-4 text-sm">
               <Link
                 href="/privacy-policy"
-                className="text-black/60 dark:text-white/60 hover:text-primary dark:hover:text-primary transition-colors"
+                className="text-black/60 hover:text-primary transition-colors"
               >
                 Privacy Policy
               </Link>
               <Link
                 href="/terms-of-use"
-                className="text-black/60 dark:text-white/60 hover:text-primary dark:hover:text-primary transition-colors"
+                className="text-black/60 hover:text-primary transition-colors"
               >
                 Terms of Use
               </Link>
               <Link
                 href="/sitemap"
-                className="text-black/60 dark:text-white/60 hover:text-primary dark:hover:text-primary transition-colors"
+                className="text-black/60 hover:text-primary transition-colors"
               >
                 Site Map
               </Link>
@@ -165,28 +165,28 @@ const Footer: FC = () => {
             <div className="flex items-center gap-3">
               <Link
                 href="#"
-                className="text-black/60 dark:text-white/60 hover:text-primary dark:hover:text-primary transition-colors"
+                className="text-black/60 hover:text-primary transition-colors"
                 aria-label="Facebook"
               >
                 <Icon icon="mdi:facebook" width="22" height="22" />
               </Link>
               <Link
                 href="#"
-                className="text-black/60 dark:text-white/60 hover:text-primary dark:hover:text-primary transition-colors"
+                className="text-black/60 hover:text-primary transition-colors"
                 aria-label="Instagram"
               >
                 <Icon icon="mdi:instagram" width="22" height="22" />
               </Link>
               <Link
                 href="#"
-                className="text-black/60 dark:text-white/60 hover:text-primary dark:hover:text-primary transition-colors"
+                className="text-black/60 hover:text-primary transition-colors"
                 aria-label="Twitter"
               >
                 <Icon icon="mdi:twitter" width="22" height="22" />
               </Link>
               <Link
                 href="#"
-                className="text-black/60 dark:text-white/60 hover:text-primary dark:hover:text-primary transition-colors"
+                className="text-black/60 hover:text-primary transition-colors"
                 aria-label="LinkedIn"
               >
                 <Icon icon="mdi:linkedin" width="22" height="22" />
