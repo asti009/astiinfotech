@@ -13,6 +13,7 @@ export type SubmenuGroup = {
 export type HeaderItem = {
   label: string;
   href: string;
+  highlight?: boolean;
   submenu?: SubmenuItem[];
   megaMenu?: {
     groups: SubmenuGroup[];

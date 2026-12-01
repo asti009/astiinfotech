@@ -133,10 +133,10 @@ const Header: React.FC = () => {
                     <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-gray-900 rotate-45"></div>
                   </div>
                 </div>
-                <button
-                  onClick={() => handleSignOut()}
-                  className="hidden lg:flex items-center gap-2 bg-primary hover:bg-primary/90 text-white text-sm font-medium px-4 py-2.5 rounded-lg transition-all duration-200 shadow-sm hover:shadow-md"
-                >
+                  <button
+                    onClick={() => handleSignOut()}
+                    className="hidden lg:inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm select-none transition-colors duration-300 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border border-primary bg-primary text-white hover:bg-white hover:text-primary font-medium h-10 px-4 text-sm"
+                  >
                   <Icon icon="solar:logout-2-outline" className="w-4 h-4" />
                   Sign Out
                 </button>
@@ -164,10 +164,14 @@ const Header: React.FC = () => {
                 {/* Contact Button */}
                 <Link
                   href="/contact"
-                  className="hidden xl:flex items-center gap-2 bg-primary hover:bg-primary/90 text-white text-sm font-medium px-5 py-2.5 rounded-lg transition-all duration-200 shadow-sm hover:shadow-md"
+                  className="group hidden xl:inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-sm select-none transition-all duration-300 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 border border-black bg-black text-white hover:bg-white hover:text-black font-medium h-10 pl-4 pr-1.5 text-sm"
                 >
                   Contact Us
-                  <Icon icon="solar:arrow-right-linear" className="w-4 h-4" />
+                  <span className="bg-white group-hover:bg-black rounded-sm p-1.5 flex items-center justify-center transition-colors duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#df0a0a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                  </span>
                 </Link>
 
                 {isSignUpOpen && (
@@ -243,7 +247,7 @@ const Header: React.FC = () => {
           <div className="flex gap-3">
             <Link
               href="/signin"
-              className="flex-1 flex items-center justify-center gap-2 bg-gray-100 text-gray-700 font-medium py-3 rounded-lg hover:bg-gray-200 transition-colors duration-200"
+              className="flex-1 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm select-none transition-colors duration-300 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border border-primary bg-transparent text-primary hover:bg-primary hover:text-white font-medium h-10 px-4 text-sm"
               onClick={() => setNavbarOpen(false)}
             >
               <Icon icon="solar:login-2-outline" className="w-5 h-5" />
@@ -251,7 +255,7 @@ const Header: React.FC = () => {
             </Link>
             <Link
               href="/contact"
-              className="flex-1 flex items-center justify-center gap-2 bg-primary text-white font-medium py-3 rounded-lg hover:bg-primary/90 transition-colors duration-200"
+              className="flex-1 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm select-none transition-colors duration-300 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border border-primary bg-primary text-white hover:bg-white hover:text-primary font-medium h-10 px-4 text-sm"
               onClick={() => setNavbarOpen(false)}
             >
               Contact Us

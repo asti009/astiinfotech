@@ -131,9 +131,9 @@
 
 }
 
-section {
+/* section {
   @apply sm:py-16 py-8;
-}
+} */
 
 .blog-details p,
 .blog-details hr {

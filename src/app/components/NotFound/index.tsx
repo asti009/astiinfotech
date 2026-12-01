@@ -62,7 +62,7 @@ const NotFound = () => {
               </p>
               <Link
                 href="/"
-                className="rounded-md px-7 py-3 text-base font-medium text-white transition bg-primary hover:bg-black duration-500"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm select-none transition-colors duration-300 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border border-primary bg-primary text-white hover:bg-white hover:text-primary font-medium h-10 px-4 text-sm"
               >
                 Go To Home
               </Link>

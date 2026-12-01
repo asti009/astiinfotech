@@ -28,19 +28,27 @@ const Hero: React.FC = () => {
     setIsSignInOpen(false);
   };
   return (
-    <section className="overflow-x-hidden bg-grey relative h-full pt-40 lg:pt-52 pb-6">
-      <div className="container mx-auto lg:max-w-xl md:max-w-screen-md pt-10">
+    <section className="overflow-x-hidden bg-grey relative h-full pt-26 lg:pt-28 pb-6">
+      <div className="container mx-auto lg:max-w-xl md:max-w-screen-md pt-8">
         <div className="grid-cols-12 grid z-1 items-center relative">
           <div className="lg:col-span-6 col-span-12 px-4">
             <motion.div >
               <h1 className="text-dark mb-0 font-semibold tracking-[-1.2px] text-[32px] leading-[38px] sm:text-[44px] sm:leading-[50px] md:text-[58px] md:leading-[64px]">
-                Build Innovative Apps For Your Business
+                 Turning Ambitious
+Technology Strategies
+into Production-Grade
+Reality
               </h1>
               <p className="text-lg font-medium text-black/50 sm:py-1.875 py-5">
-                Build smarter, move faster, and grow stronger with custom apps designed to support your business every step of the way.
+                From AI adoption to legacy modernization to product scale - we bring the thinking and the team.
               </p>
-              <Link href="/services" className="sm:px-2.188 px-4 sm:py-1.125 py-2 rounded-md text-base hover:cursor-pointer font-semibold bg-primary text-white hover:bg-orange-600 duration-500 inline-block sm:mb-0 mb-4">
+              <Link href="/services" className="group inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-sm select-none transition-all duration-300 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 border border-black bg-black text-white hover:bg-white hover:text-black font-medium h-12 pl-5 pr-2 text-sm">
                 Browse our services
+                <span className="bg-white group-hover:bg-black rounded-sm p-1.5 flex items-center justify-center transition-colors duration-300">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#df0a0a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                  </svg>
+                </span>
               </Link>
             </motion.div>
           </div>

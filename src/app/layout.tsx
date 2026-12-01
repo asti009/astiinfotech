@@ -6,6 +6,14 @@ import SessionProviderComp from "@/app/provider/nextauth/SessionProvider";
 import { AuthDialogProvider } from "../context/AuthDialogContext";
 import NextTopLoader from "nextjs-toploader";
 import LenisProvider from "@/app/provider/LenisProvider";
+import { Figtree } from "next/font/google";
+
+const figtree = Figtree({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  variable: "--font-figtree",
+  display: "swap",
+});
 
 export default function RootLayout({
   children,
@@ -13,11 +21,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
-      </head>
-      <body className="font-inter-display">
+    <html lang="en" className={figtree.variable}>
+      <body className={`${figtree.className}`}>
         <NextTopLoader color="#EE7B11" />
         <LenisProvider>
           <AuthDialogProvider>

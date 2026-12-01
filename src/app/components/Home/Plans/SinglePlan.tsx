@@ -41,7 +41,7 @@ const SinglePlan = ({ plan, onSelect }: SinglePlanProps) => {
                 </div>
                 <button
                     onClick={() => onSelect(plan)}
-                    className="px-2.188 py-1.125 bg-primary rounded-md cursor-pointer text-white text-base hover:bg-orange-600 duration-500"
+                    className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm select-none transition-colors duration-300 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border border-primary bg-primary text-white hover:bg-white hover:text-primary font-medium h-10 px-4 text-sm cursor-pointer"
                 >
                     Get Started
                 </button>

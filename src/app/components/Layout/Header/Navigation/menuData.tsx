@@ -2,6 +2,11 @@ import { HeaderItem } from "../../../../types/menu";
 
 export const headerData: HeaderItem[] = [
   {
+    label: "Asti AI",
+    href: "/asti-ai",
+    highlight: true,
+  },
+  {
     label: "Solutions",
     href: "/solutions",
     megaMenu: {
