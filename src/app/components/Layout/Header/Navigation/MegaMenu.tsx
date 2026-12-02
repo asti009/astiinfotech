@@ -11,9 +11,60 @@ interface MegaMenuProps {
 const MegaMenu: React.FC<MegaMenuProps> = ({ item, isOpen }) => {
   if (!item.megaMenu) return null;
 
-  const { groups, featured } = item.megaMenu;
+  const { groups, featured, layout, simpleItems } = item.megaMenu;
   const isSingleGroup = groups.length === 1;
+  const isSimpleLayout = layout === "simple" && simpleItems;
 
+  // Simple layout (2-column grid with arrow icons - like About menu)
+  if (isSimpleLayout) {
+    return (
+      <div
+        className={`absolute left-1/2 -translate-x-1/2 w-screen max-w-4xl pt-4 transition-all duration-300 ${
+          isOpen
+            ? "opacity-100 visible translate-y-0"
+            : "opacity-0 invisible -translate-y-2 pointer-events-none"
+        }`}
+      >
+        <div className="bg-[#f5f5f5] rounded-lg shadow-xl border border-gray-200 overflow-hidden">
+          <div className="grid grid-cols-2">
+            {simpleItems.map((menuItem, index) => (
+              <Link
+                key={index}
+                href={menuItem.href}
+                className="group flex items-start justify-between p-6 hover:bg-gray-100 transition-colors duration-200 border-b border-r border-gray-200 last:border-r-0 [&:nth-child(2n)]:border-r-0 [&:nth-last-child(-n+2)]:border-b-0"
+              >
+                <div className="flex-1 pr-4">
+                  <span className="block text-[15px] font-semibold text-gray-900 mb-1">
+                    {menuItem.title}
+                  </span>
+                  <span className="block text-sm text-gray-500 leading-relaxed">
+                    {menuItem.description}
+                  </span>
+                </div>
+                <span className="flex-shrink-0 mt-1 text-gray-400 group-hover:text-gray-600 transition-colors">
+                  <svg
+                    className="w-4 h-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M7 17L17 7M17 7H7M17 7V17"
+                    />
+                  </svg>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Default layout (grouped items with icons)
   return (
     <div
       className={`absolute left-1/2 -translate-x-1/2 w-screen max-w-5xl pt-4 transition-all duration-300 ${

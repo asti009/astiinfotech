@@ -1,0 +1,9 @@
+export { default as ManufacturingHero } from "./ManufacturingHero";
+export { default as ManufacturingServices } from "./ManufacturingServices";
+export { default as ManufacturingChallenges } from "./ManufacturingChallenges";
+export { default as ManufacturingHighlights } from "./ManufacturingHighlights";
+export { default as ManufacturingCTA } from "./ManufacturingCTA";
+export { default as ManufacturingWhyUs } from "./ManufacturingWhyUs";
+export { default as ManufacturingEngagement } from "./ManufacturingEngagement";
+export { default as ManufacturingTechStack } from "./ManufacturingTechStack";
+export { default as ManufacturingFAQ } from "./ManufacturingFAQ";

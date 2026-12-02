@@ -1,89 +1,87 @@
-import IndustryDetail from "@/app/components/Industries/IndustryDetail";
 import { Metadata } from "next";
+import {
+  EcommerceHero,
+  EcommerceServices,
+  EcommerceChallenges,
+  EcommerceHighlights,
+  EcommerceWhyUs,
+  EcommerceTechStack,
+  EcommerceEngagement,
+  EcommerceFAQ,
+  EcommerceCTA,
+} from "@/app/components/Ecommerce";
+import JsonLd from "@/app/components/SEO/JsonLd";
+import { generateServiceSchema, generateBreadcrumbSchema, generateFAQSchema } from "@/lib/seo/schema";
+import { siteConfig } from "@/lib/seo/config";
 
 export const metadata: Metadata = {
-  title: "E-Commerce Solutions | Asti Infotech",
-  description: "Innovative solutions for online retailers to enhance customer experience and boost conversions.",
+  title: "E-Commerce Solutions - Online Store Development & Retail Technology",
+  description: "Build powerful e-commerce experiences with Asti Infotech. Custom e-commerce development, marketplace platforms, omnichannel retail, inventory management, and AI-powered personalization for online businesses.",
+  keywords: [
+    "e-commerce development India",
+    "online store development",
+    "marketplace platform development",
+    "omnichannel retail solutions",
+    "inventory management software",
+    "order management system",
+    "e-commerce personalization",
+    "headless commerce",
+    "B2B e-commerce platform",
+    "retail technology solutions",
+  ],
+  openGraph: {
+    title: "E-Commerce Solutions | Asti Infotech",
+    description: "E-commerce development: Custom stores, marketplace platforms, omnichannel retail, and AI personalization.",
+    url: `${siteConfig.url}/industries/ecommerce`,
+    type: "website",
+    images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "E-Commerce Solutions" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "E-Commerce Solutions | Asti Infotech",
+    description: "E-commerce development and retail technology solutions.",
+  },
+  alternates: {
+    canonical: `${siteConfig.url}/industries/ecommerce`,
+  },
 };
 
+const ecommerceFaqs = [
+  { question: "What e-commerce solutions does Asti Infotech offer?", answer: "We offer custom e-commerce development, marketplace platforms, omnichannel retail solutions, inventory management, order management systems, AI-powered personalization, and headless commerce implementations." },
+  { question: "Which e-commerce platforms do you work with?", answer: "We work with Shopify, Magento, WooCommerce, BigCommerce, and also build custom e-commerce platforms using modern frameworks like Next.js and React." },
+  { question: "Can you integrate payment gateways?", answer: "Yes, we integrate with major payment gateways including Razorpay, PayU, Stripe, PayPal, and support UPI, credit cards, and other payment methods." },
+];
+
 const EcommercePage = () => {
-  const challenges = [
-    {
-      title: "Customer Experience",
-      description: "Replicating the in-store shopping experience in online channels.",
-      icon: "mdi:shopping",
-    },
-    {
-      title: "High Return Rates",
-      description: "Managing product returns due to mismatch in expectations.",
-      icon: "mdi:package-down",
-    },
-    {
-      title: "Customer Support",
-      description: "Providing instant support across multiple channels 24/7.",
-      icon: "mdi:headset",
-    },
-    {
-      title: "Delivery Logistics",
-      description: "Managing last-mile delivery and tracking efficiently.",
-      icon: "mdi:truck-delivery",
-    },
-    {
-      title: "Trust Building",
-      description: "Building customer trust and reducing cart abandonment.",
-      icon: "mdi:handshake",
-    },
-    {
-      title: "Personalization",
-      description: "Delivering personalized shopping experiences at scale.",
-      icon: "mdi:account-star",
-    },
+  const breadcrumbs = [
+    { name: "Home", url: "/" },
+    { name: "Industries", url: "/industries" },
+    { name: "E-Commerce", url: "/industries/ecommerce" },
   ];
 
-  const solutions = [
-    {
-      name: "mShop",
-      description: "Live video shopping platform connecting buyers with sellers for personalized experiences.",
-      href: "/solutions/mshop",
-      icon: "mdi:shopping",
-    },
-    {
-      name: "AI Assist",
-      description: "AI-powered customer support for product queries, order tracking, and returns.",
-      href: "/solutions/ai-assist",
-      icon: "mdi:robot",
-    },
-    {
-      name: "VTMS",
-      description: "Fleet management for delivery operations with real-time tracking.",
-      href: "/solutions/vtms",
-      icon: "mdi:truck-delivery",
-    },
-    {
-      name: "IMPRINT",
-      description: "Track and manage delivery personnel and field sales teams.",
-      href: "/solutions/imprint",
-      icon: "mdi:account-group",
-    },
-  ];
-
-  const stats = [
-    { label: "Conversion Rate", value: "3x" },
-    { label: "Return Rate", value: "-40%" },
-    { label: "Customer Trust", value: "95%" },
-    { label: "Support 24/7", value: "Yes" },
+  const pageSchemas = [
+    generateServiceSchema({
+      name: "E-Commerce Technology Solutions",
+      description: "E-commerce development including custom stores, marketplace platforms, omnichannel retail, and AI-powered personalization.",
+      url: "/industries/ecommerce",
+    }),
+    generateBreadcrumbSchema(breadcrumbs),
+    generateFAQSchema(ecommerceFaqs),
   ];
 
   return (
-    <IndustryDetail
-      title="E-Commerce"
-      description="Innovative solutions for online retailers to enhance customer experience and boost conversions."
-      longDescription="E-commerce businesses need to stand out in a crowded market by delivering exceptional customer experiences. Our solutions help online retailers bridge the gap between physical and digital shopping, build trust, and optimize operations from customer support to last-mile delivery."
-      icon="mdi:cart"
-      challenges={challenges}
-      solutions={solutions}
-      stats={stats}
-    />
+    <>
+      <JsonLd data={pageSchemas} />
+      <EcommerceHero />
+      <EcommerceChallenges />
+      <EcommerceServices />
+      <EcommerceHighlights />
+      <EcommerceWhyUs />
+      <EcommerceTechStack />
+      <EcommerceEngagement />
+      <EcommerceFAQ />
+      <EcommerceCTA />
+    </>
   );
 };
 

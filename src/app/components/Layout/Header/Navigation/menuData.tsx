@@ -10,184 +10,152 @@ export const headerData: HeaderItem[] = [
     label: "Solutions",
     href: "/solutions",
     megaMenu: {
-      groups: [
+      layout: "simple",
+      groups: [],
+      simpleItems: [
         {
-          title: "Tracking & Monitoring",
-          items: [
-            { 
-              label: "IMPRINT", 
-              href: "/solutions/imprint",
-              description: "Field Force Monitoring & Tracking",
-              icon: "solar:map-point-wave-bold"
-            },
-            { 
-              label: "VTMS", 
-              href: "/solutions/vtms",
-              description: "Vehicle Tracking & Fleet Management",
-              icon: "solar:delivery-bold"
-            },
-            { 
-              label: "TRAKOM", 
-              href: "/solutions/trakom",
-              description: "School Bus Security & Tracking",
-              icon: "solar:bus-bold"
-            },
-          ],
+          title: "IMPRINT",
+          description: "Field Force Monitoring & Tracking",
+          href: "/solutions/imprint",
         },
         {
-          title: "Communication",
-          items: [
-            { 
-              label: "DialTM", 
-              href: "/solutions/dialtm",
-              description: "Video Conferencing Solution",
-              icon: "solar:videocamera-record-bold"
-            },
-            { 
-              label: "Video KYC", 
-              href: "/solutions/video-kyc",
-              description: "Digital Identity Verification",
-              icon: "solar:shield-user-bold"
-            },
-            { 
-              label: "mShop", 
-              href: "/solutions/mshop",
-              description: "Live Video Shopping Platform",
-              icon: "solar:bag-5-bold"
-            },
-          ],
+          title: "AFM",
+          description: "Employee Transport Management",
+          href: "/solutions/afm",
+        },
+        // {
+        //   title: "VTMS",
+        //   description: "Vehicle Tracking & Fleet Management",
+        //   href: "/solutions/vtms",
+        // },
+        {
+          title: "TRAKOM",
+          description: "School Bus Security & Tracking",
+          href: "/solutions/trakom",
         },
         {
-          title: "Enterprise",
-          items: [
-            { 
-              label: "AFM", 
-              href: "/solutions/afm",
-              description: "Employee Transport Management",
-              icon: "solar:users-group-rounded-bold"
-            },
-            { 
-              label: "Workspace", 
-              href: "/solutions/workspace",
-              description: "Office & Workspace Management",
-              icon: "solar:buildings-bold"
-            },
-            { 
-              label: "AI Assist", 
-              href: "/solutions/ai-assist",
-              description: "AI-Powered Customer Support",
-              icon: "solar:cpu-bolt-bold"
-            },
-          ],
+          title: "DialTM",
+          description: "Video Conferencing Solution",
+          href: "/solutions/dialtm",
         },
+        {
+          title: "Video KYC",
+          description: "Digital Identity Verification",
+          href: "/solutions/video-kyc",
+        },
+        // {
+        //   title: "mShop",
+        //   description: "Live Video Shopping Platform",
+        //   href: "/solutions/mshop",
+        // },
+        
+        // {
+        //   title: "Workspace",
+        //   description: "Office & Workspace Management",
+        //   href: "/solutions/workspace",
+        // },
+        // {
+        //   title: "AI Assist",
+        //   description: "AI-Powered Customer Support",
+        //   href: "/solutions/ai-assist",
+        // },
+        // {
+        //   title: "All Solutions",
+        //   description: "Explore our complete product suite",
+        //   href: "/solutions",
+        // },
       ],
-      featured: {
-        title: "Explore All Solutions",
-        description: "Discover our complete suite of enterprise solutions designed to transform your business operations.",
-        href: "/solutions",
-      },
     },
   },
   {
     label: "Industries",
     href: "/industries",
     megaMenu: {
-      groups: [
+      layout: "simple",
+      groups: [],
+      simpleItems: [
         {
-          title: "Industries We Serve",
-          items: [
-            { 
-              label: "Healthcare", 
-              href: "/industries/healthcare",
-              description: "Digital solutions for healthcare providers",
-              icon: "solar:health-bold"
-            },
-            { 
-              label: "Education", 
-              href: "/industries/education",
-              description: "EdTech solutions for modern learning",
-              icon: "solar:graduation-cap-bold"
-            },
-            { 
-              label: "Banking & Finance", 
-              href: "/industries/banking-finance",
-              description: "Secure fintech applications",
-              icon: "solar:wallet-money-bold"
-            },
-            { 
-              label: "E-Commerce", 
-              href: "/industries/ecommerce",
-              description: "Scalable retail platforms",
-              icon: "solar:cart-large-2-bold"
-            },
-            { 
-              label: "Logistics & Transport", 
-              href: "/industries/logistics",
-              description: "Supply chain optimization",
-              icon: "solar:box-bold"
-            },
-            { 
-              label: "Manufacturing", 
-              href: "/industries/manufacturing",
-              description: "Industry 4.0 solutions",
-              icon: "solar:factory-bold"
-            },
-          ],
+          title: "Healthcare",
+          description: "Digital solutions for healthcare providers",
+          href: "/industries/healthcare",
+        },
+        {
+          title: "Education",
+          description: "EdTech solutions for modern learning",
+          href: "/industries/education",
+        },
+        {
+          title: "Banking & Finance",
+          description: "Secure fintech applications",
+          href: "/industries/banking-finance",
+        },
+        {
+          title: "E-Commerce",
+          description: "Scalable retail platforms",
+          href: "/industries/ecommerce",
+        },
+        {
+          title: "Logistics & Transport",
+          description: "Supply chain optimization",
+          href: "/industries/logistics",
+        },
+        {
+          title: "Manufacturing",
+          description: "Industry 4.0 solutions",
+          href: "/industries/manufacturing",
         },
       ],
-      featured: {
-        title: "Industry Expertise",
-        description: "We bring deep domain knowledge and proven solutions tailored for your industry's unique challenges.",
-        href: "/industries",
-      },
     },
   },
   {
     label: "Resources",
     href: "/resources",
     megaMenu: {
-      groups: [
+      layout: "simple",
+      groups: [],
+      simpleItems: [
         {
-          title: "Learn",
-          items: [
-            { 
-              label: "Blog", 
-              href: "/blogs",
-              description: "Insights, trends & best practices",
-              icon: "solar:document-text-bold"
-            },
-            { 
-              label: "Case Studies", 
-              href: "/resources/case-studies",
-              description: "Real-world success stories",
-              icon: "solar:case-round-bold"
-            },
-          ],
+          title: "Blog",
+          description: "Insights, trends & best practices",
+          href: "/blogs",
         },
         {
-          title: "Support",
-          items: [
-            { 
-              label: "Documentation", 
-              href: "/documentation",
-              description: "Technical guides & API docs",
-              icon: "solar:book-bookmark-bold"
-            },
-            { 
-              label: "FAQs", 
-              href: "/resources/faqs",
-              description: "Common questions answered",
-              icon: "solar:question-circle-bold"
-            },
-          ],
+          title: "Case Studies",
+          description: "Real-world success stories",
+          href: "/resources/case-studies",
         },
+        
       ],
-      featured: {
-        title: "Get Started",
-        description: "Access guides, documentation, and resources to help you make the most of our solutions.",
-        href: "/resources",
-      },
     },
   },
-  { label: "Contact", href: "/contact" },
+  {
+    label: "About",
+    href: "/about",
+    megaMenu: {
+      layout: "simple",
+      groups: [],
+      simpleItems: [
+        {
+          title: "About Us",
+          description: "Decoded: Innovate. Collaborate. Build.",
+          href: "/about",
+        },
+        {
+          title: "Culture",
+          description: "Behind the scenes at Asti Infotech",
+          href: "/about/culture",
+        },
+        {
+          title: "Team",
+          description: "The talent building bold solutions",
+          href: "/about/team",
+        },
+        {
+          title: "Join Us",
+          description: "Open positions and roles at Asti Infotech",
+          href: "/careers",
+        },
+      ],
+    },
+  },
 ];

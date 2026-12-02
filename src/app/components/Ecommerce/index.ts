@@ -1,0 +1,9 @@
+export { default as EcommerceHero } from "./EcommerceHero";
+export { default as EcommerceServices } from "./EcommerceServices";
+export { default as EcommerceChallenges } from "./EcommerceChallenges";
+export { default as EcommerceHighlights } from "./EcommerceHighlights";
+export { default as EcommerceWhyUs } from "./EcommerceWhyUs";
+export { default as EcommerceCTA } from "./EcommerceCTA";
+export { default as EcommerceFAQ } from "./EcommerceFAQ";
+export { default as EcommerceTechStack } from "./EcommerceTechStack";
+export { default as EcommerceEngagement } from "./EcommerceEngagement";

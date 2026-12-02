@@ -1,0 +1,9 @@
+export { default as EducationHero } from "./EducationHero";
+export { default as EducationServices } from "./EducationServices";
+export { default as EducationChallenges } from "./EducationChallenges";
+export { default as EducationHighlights } from "./EducationHighlights";
+export { default as EducationWhyUs } from "./EducationWhyUs";
+export { default as EducationCTA } from "./EducationCTA";
+export { default as EducationFAQ } from "./EducationFAQ";
+export { default as EducationTechStack } from "./EducationTechStack";
+export { default as EducationEngagement } from "./EducationEngagement";

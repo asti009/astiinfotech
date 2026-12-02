@@ -10,13 +10,21 @@ export type SubmenuGroup = {
   items: SubmenuItem[];
 };
 
+export type SimpleMegaMenuItem = {
+  title: string;
+  description: string;
+  href: string;
+};
+
 export type HeaderItem = {
   label: string;
   href: string;
   highlight?: boolean;
   submenu?: SubmenuItem[];
   megaMenu?: {
+    layout?: "default" | "simple"; // simple = 2-column grid like About menu
     groups: SubmenuGroup[];
+    simpleItems?: SimpleMegaMenuItem[]; // for simple layout
     featured?: {
       title: string;
       description: string;

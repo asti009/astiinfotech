@@ -1,89 +1,87 @@
-import IndustryDetail from "@/app/components/Industries/IndustryDetail";
 import { Metadata } from "next";
+import {
+  ManufacturingHero,
+  ManufacturingServices,
+  ManufacturingChallenges,
+  ManufacturingHighlights,
+  ManufacturingWhyUs,
+  ManufacturingTechStack,
+  ManufacturingEngagement,
+  ManufacturingFAQ,
+  ManufacturingCTA,
+} from "@/app/components/Manufacturing";
+import JsonLd from "@/app/components/SEO/JsonLd";
+import { generateServiceSchema, generateBreadcrumbSchema, generateFAQSchema } from "@/lib/seo/schema";
+import { siteConfig } from "@/lib/seo/config";
 
 export const metadata: Metadata = {
-  title: "Manufacturing Solutions | Asti Infotech",
-  description: "Smart factory solutions for manufacturers to improve productivity, safety, and workforce management.",
+  title: "Manufacturing Solutions - Industry 4.0, MES & Smart Factory Systems",
+  description: "Accelerate manufacturing digital transformation with Asti Infotech's Industry 4.0 solutions. Manufacturing execution systems (MES), IoT integration, predictive maintenance, quality management, and supply chain optimization.",
+  keywords: [
+    "manufacturing software India",
+    "industry 4.0 solutions",
+    "manufacturing execution system",
+    "smart factory solutions",
+    "IoT manufacturing",
+    "predictive maintenance software",
+    "quality management system",
+    "production planning software",
+    "supply chain optimization",
+    "factory automation software",
+  ],
+  openGraph: {
+    title: "Manufacturing Solutions | Asti Infotech",
+    description: "Industry 4.0 solutions: MES, IoT integration, predictive maintenance, and smart factory systems.",
+    url: `${siteConfig.url}/industries/manufacturing`,
+    type: "website",
+    images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "Manufacturing Solutions" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Manufacturing Solutions | Asti Infotech",
+    description: "Industry 4.0 and smart factory solutions for manufacturing companies.",
+  },
+  alternates: {
+    canonical: `${siteConfig.url}/industries/manufacturing`,
+  },
 };
 
+const manufacturingFaqs = [
+  { question: "What manufacturing solutions does Asti Infotech offer?", answer: "We offer manufacturing execution systems (MES), IoT integration, predictive maintenance, quality management systems, production planning, supply chain optimization, and smart factory solutions." },
+  { question: "Can your solutions integrate with existing factory equipment?", answer: "Yes, we integrate with PLCs, SCADA systems, ERP systems, and industrial IoT sensors through standard protocols like OPC-UA, MQTT, and custom APIs." },
+  { question: "Do you provide predictive maintenance solutions?", answer: "Yes, our AI-powered predictive maintenance solutions use machine learning to analyze equipment data and predict failures before they occur, reducing downtime and maintenance costs." },
+];
+
 const ManufacturingPage = () => {
-  const challenges = [
-    {
-      title: "Workforce Management",
-      description: "Tracking and managing large workforces across shifts and locations.",
-      icon: "mdi:account-hard-hat",
-    },
-    {
-      title: "Employee Transport",
-      description: "Coordinating transport for shift-based factory workers.",
-      icon: "mdi:bus",
-    },
-    {
-      title: "Field Operations",
-      description: "Managing field service technicians and maintenance crews.",
-      icon: "mdi:wrench",
-    },
-    {
-      title: "Safety Compliance",
-      description: "Ensuring workplace safety and regulatory compliance.",
-      icon: "mdi:shield-check",
-    },
-    {
-      title: "Facility Management",
-      description: "Optimizing factory floor space and meeting room utilization.",
-      icon: "mdi:factory",
-    },
-    {
-      title: "Visitor Management",
-      description: "Managing contractors, vendors, and visitors securely.",
-      icon: "mdi:badge-account",
-    },
+  const breadcrumbs = [
+    { name: "Home", url: "/" },
+    { name: "Industries", url: "/industries" },
+    { name: "Manufacturing", url: "/industries/manufacturing" },
   ];
 
-  const solutions = [
-    {
-      name: "IMPRINT",
-      description: "Track field technicians, maintenance crews, and sales teams with real-time monitoring.",
-      href: "/solutions/imprint",
-      icon: "mdi:account-group",
-    },
-    {
-      name: "AFM",
-      description: "Automated employee transport for factory workers with shift-based rostering.",
-      href: "/solutions/afm",
-      icon: "mdi:bus-clock",
-    },
-    {
-      name: "Workspace Management",
-      description: "Factory floor optimization, meeting rooms, and visitor management.",
-      href: "/solutions/workspace",
-      icon: "mdi:office-building",
-    },
-    {
-      name: "VTMS",
-      description: "Fleet management for logistics and material transport operations.",
-      href: "/solutions/vtms",
-      icon: "mdi:truck-delivery",
-    },
-  ];
-
-  const stats = [
-    { label: "Productivity Gain", value: "35%" },
-    { label: "Transport Cost", value: "-18%" },
-    { label: "Safety Compliance", value: "100%" },
-    { label: "Workforce Visibility", value: "100%" },
+  const pageSchemas = [
+    generateServiceSchema({
+      name: "Manufacturing Technology Solutions",
+      description: "Industry 4.0 solutions including MES, IoT integration, predictive maintenance, and smart factory systems.",
+      url: "/industries/manufacturing",
+    }),
+    generateBreadcrumbSchema(breadcrumbs),
+    generateFAQSchema(manufacturingFaqs),
   ];
 
   return (
-    <IndustryDetail
-      title="Manufacturing"
-      description="Smart factory solutions for manufacturers to improve productivity, safety, and workforce management."
-      longDescription="Manufacturing companies face complex challenges in workforce management, logistics, and facility operations. Our solutions help manufacturers track field teams, automate employee transport, optimize facilities, and ensure safety compliance - all contributing to improved productivity and reduced operational costs."
-      icon="mdi:factory"
-      challenges={challenges}
-      solutions={solutions}
-      stats={stats}
-    />
+    <>
+      <JsonLd data={pageSchemas} />
+      <ManufacturingHero />
+      <ManufacturingChallenges />
+      <ManufacturingServices />
+      <ManufacturingHighlights />
+      <ManufacturingWhyUs />
+      <ManufacturingTechStack />
+      <ManufacturingEngagement />
+      <ManufacturingFAQ />
+      <ManufacturingCTA />
+    </>
   );
 };
 

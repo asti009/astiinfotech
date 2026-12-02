@@ -1,72 +1,106 @@
-import SolutionDetail from "@/app/components/Solutions/SolutionDetail";
+import ProductPage from "@/app/components/Solutions/ProductPage";
 import { Metadata } from "next";
+import JsonLd from "@/app/components/SEO/JsonLd";
+import { generateProductSchema, generateBreadcrumbSchema, generateFAQSchema } from "@/lib/seo/schema";
+import { siteConfig } from "@/lib/seo/config";
 
 export const metadata: Metadata = {
-  title: "AFM - Employee Transport Automation | Asti Infotech",
-  description: "Seamless employee transport management with safety, routing, rostering, and analytics.",
+  title: "AFM - Asset & Facility Management System",
+  description: "AFM is a comprehensive asset and facility management system with asset tracking, preventive maintenance, work order management, inventory control, and compliance tracking for enterprises and facility managers.",
+  keywords: [
+    "asset management software",
+    "facility management system",
+    "CMMS software",
+    "preventive maintenance software",
+    "work order management",
+    "asset tracking system",
+    "building maintenance software",
+    "facility maintenance app",
+    "equipment management software",
+    "asset lifecycle management",
+  ],
+  openGraph: {
+    title: "AFM - Asset & Facility Management | Asti Infotech",
+    description: "Comprehensive asset and facility management with preventive maintenance, work orders, and compliance tracking.",
+    url: `${siteConfig.url}/solutions/afm`,
+    type: "website",
+    images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "AFM Asset Management" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AFM - Asset & Facility Management",
+    description: "Enterprise asset management with preventive maintenance and work order tracking.",
+  },
+  alternates: {
+    canonical: `${siteConfig.url}/solutions/afm`,
+  },
 };
+
+const afmFaqs = [
+  { question: "What is AFM?", answer: "AFM (Asset & Facility Management) is a comprehensive CMMS solution for tracking assets, managing maintenance schedules, handling work orders, and ensuring compliance." },
+  { question: "What types of assets can AFM manage?", answer: "AFM can manage any type of asset including machinery, equipment, vehicles, IT infrastructure, buildings, and facilities." },
+  { question: "Does AFM support preventive maintenance?", answer: "Yes, AFM includes robust preventive maintenance features with automated scheduling based on time, usage, or condition triggers." },
+];
 
 const AfmPage = () => {
   const features = [
-    {
-      title: "Smart Routing",
-      description: "AI-powered route optimization for efficient pick-up and drop-off schedules.",
-      icon: "mdi:map-marker-path",
-    },
-    {
-      title: "Real-time Tracking",
-      description: "Live vehicle tracking with ETA notifications for employees.",
-      icon: "mdi:bus-marker",
-    },
-    {
-      title: "Safety Features",
-      description: "SOS alerts, driver verification, and emergency response integration.",
-      icon: "mdi:shield-check",
-    },
-    {
-      title: "Rostering Management",
-      description: "Automated shift-based rostering with dynamic adjustments.",
-      icon: "mdi:calendar-clock",
-    },
-    {
-      title: "Fleet Analytics",
-      description: "Comprehensive reports on fleet utilization, costs, and efficiency.",
-      icon: "mdi:chart-bar",
-    },
-    {
-      title: "Employee App",
-      description: "Mobile app for booking rides, tracking vehicles, and managing preferences.",
-      icon: "mdi:cellphone-check",
-    },
+    { title: "Asset Tracking", description: "Complete asset registry with QR/barcode scanning and location tracking.", icon: "solar:clipboard-list-bold" },
+    { title: "Preventive Maintenance", description: "Automated maintenance scheduling based on time, usage, or condition.", icon: "solar:settings-minimalistic-bold" },
+    { title: "Work Order Management", description: "Create, assign, and track work orders with mobile technician app.", icon: "solar:document-add-bold" },
+    { title: "Inventory Control", description: "Spare parts inventory management with auto-reorder alerts.", icon: "solar:box-bold" },
+    { title: "Compliance Tracking", description: "Track regulatory compliance, certifications, and audit schedules.", icon: "solar:shield-check-bold" },
+    { title: "Analytics & Reports", description: "Dashboards for asset performance, maintenance costs, and KPIs.", icon: "solar:chart-square-bold" },
   ];
 
-  const benefits = [
-    { title: "Cost Reduction", value: "18%", icon: "mdi:cash-minus" },
-    { title: "Safety Compliance", value: "100%", icon: "mdi:shield" },
-    { title: "On-time Arrivals", value: "95%", icon: "mdi:clock-check" },
-    { title: "Employee Satisfaction", value: "92%", icon: "mdi:emoticon-happy" },
+  const stats = [
+    { value: "40%", label: "Downtime Reduction" },
+    { value: "25%", label: "Maintenance Cost Savings" },
+    { value: "1M+", label: "Assets Managed" },
+    { value: "99%", label: "Compliance Rate" },
   ];
 
   const useCases = [
-    "Corporate employee transportation",
-    "IT park shuttle management",
-    "BPO shift-based transport",
-    "Factory worker commute management",
-    "Hospital staff transportation",
-    "Special event transportation",
+    "Manufacturing plant maintenance",
+    "Commercial building management",
+    "Healthcare facility management",
+    "IT infrastructure management",
+    "Hospitality asset management",
+    "Educational institution facilities",
+  ];
+
+  const integrations = ["SAP", "Oracle", "Microsoft Dynamics", "IoT Sensors", "BMS Systems", "ERP Systems"];
+
+  const breadcrumbs = [
+    { name: "Home", url: "/" },
+    { name: "Solutions", url: "/solutions" },
+    { name: "AFM", url: "/solutions/afm" },
+  ];
+
+  const pageSchemas = [
+    generateProductSchema({
+      name: "AFM - Asset & Facility Management System",
+      description: "Comprehensive CMMS solution for asset tracking, preventive maintenance, work orders, and compliance management.",
+      url: "/solutions/afm",
+      features: features.map(f => f.title),
+    }),
+    generateBreadcrumbSchema(breadcrumbs),
+    generateFAQSchema(afmFaqs),
   ];
 
   return (
-    <SolutionDetail
-      title="AFM"
-      shortName="Employee Transport Automation (ETS)"
-      description="Seamless employee transport management at your fingertips. Safety, routing, rostering, analytics and more."
-      longDescription="AFM is a comprehensive Employee Transport Solution (ETS) designed to streamline and automate corporate transportation. With AI-powered routing, real-time tracking, and robust safety features, AFM ensures your employees reach their destinations safely and on time while significantly reducing operational costs."
-      icon="mdi:bus-clock"
-      features={features}
-      benefits={benefits}
-      useCases={useCases}
-    />
+    <>
+      <JsonLd data={pageSchemas} />
+      <ProductPage
+        name="AFM"
+        tagline="Asset & Facility Management"
+        description="Enterprise-grade asset and facility management solution that maximizes asset uptime, reduces maintenance costs, and ensures compliance with comprehensive tracking and automation."
+        heroImage="/images/team/teamCTA.avif"
+        features={features}
+        stats={stats}
+        useCases={useCases}
+        integrations={integrations}
+      />
+    </>
   );
 };
 

@@ -1,0 +1,17 @@
+export { default as HealthcareHero } from "./HealthcareHero";
+export { default as HealthcareImpact } from "./HealthcareImpact";
+export { default as HealthcareChallenges } from "./HealthcareChallenges";
+export { default as HealthcareServices } from "./HealthcareServices";
+export { default as HealthcareOutcomes } from "./HealthcareOutcomes";
+export { default as HealthcareCompliance } from "./HealthcareCompliance";
+export { default as HealthcareWork } from "./HealthcareWork";
+export { default as HealthcareClients } from "./HealthcareClients";
+export { default as HealthcareWhyUs } from "./HealthcareWhyUs";
+export { default as HealthcareEngagement } from "./HealthcareEngagement";
+export { default as HealthcareCTA } from "./HealthcareCTA";
+export { default as HealthcareSectors } from "./HealthcareSectors";
+export { default as HealthcareTechStack } from "./HealthcareTechStack";
+export { default as HealthcarePartners } from "./HealthcarePartners";
+export { default as HealthcareRecognition } from "./HealthcareRecognition";
+export { default as HealthcareInsights } from "./HealthcareInsights";
+export { default as HealthcareFAQ } from "./HealthcareFAQ";

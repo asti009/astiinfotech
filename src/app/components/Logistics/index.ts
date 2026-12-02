@@ -1,0 +1,9 @@
+export { default as LogisticsHero } from "./LogisticsHero";
+export { default as LogisticsServices } from "./LogisticsServices";
+export { default as LogisticsChallenges } from "./LogisticsChallenges";
+export { default as LogisticsHighlights } from "./LogisticsHighlights";
+export { default as LogisticsWhyUs } from "./LogisticsWhyUs";
+export { default as LogisticsCTA } from "./LogisticsCTA";
+export { default as LogisticsFAQ } from "./LogisticsFAQ";
+export { default as LogisticsTechStack } from "./LogisticsTechStack";
+export { default as LogisticsEngagement } from "./LogisticsEngagement";

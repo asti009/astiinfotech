@@ -1,89 +1,89 @@
-import IndustryDetail from "@/app/components/Industries/IndustryDetail";
 import { Metadata } from "next";
+import {
+  BFSIHero,
+  BFSIChallenges,
+  BFSIServices,
+  BFSIHighlights,
+  BFSICompliance,
+  BFSIWhyUs,
+  BFSIEngagement,
+  BFSITechStack,
+  BFSIFAQ,
+  BFSICTA,
+} from "@/app/components/BFSI";
+import JsonLd from "@/app/components/SEO/JsonLd";
+import { generateServiceSchema, generateBreadcrumbSchema, generateFAQSchema } from "@/lib/seo/schema";
+import { siteConfig } from "@/lib/seo/config";
 
 export const metadata: Metadata = {
-  title: "Banking & Finance Solutions | Asti Infotech",
-  description: "Secure and compliant solutions for banks, NBFCs, and financial institutions to streamline operations.",
+  title: "Banking & Finance Solutions - Fintech, Digital Banking & KYC Systems",
+  description: "Transform financial services with Asti Infotech's BFSI solutions. Digital banking platforms, video KYC, loan management systems, payment gateways, and fintech software development for banks, NBFCs, and financial institutions.",
+  keywords: [
+    "BFSI solutions India",
+    "fintech software development",
+    "digital banking platform",
+    "video KYC solution",
+    "loan management system",
+    "payment gateway integration",
+    "core banking software",
+    "wealth management software",
+    "insurance technology solutions",
+    "RBI compliant software",
+  ],
+  openGraph: {
+    title: "Banking & Finance Solutions | Asti Infotech",
+    description: "Fintech solutions: Digital banking, video KYC, loan management, and payment systems for BFSI sector.",
+    url: `${siteConfig.url}/industries/banking-finance`,
+    type: "website",
+    images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "Banking Finance Solutions" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Banking & Finance Solutions | Asti Infotech",
+    description: "Fintech solutions for banks, NBFCs, and financial institutions.",
+  },
+  alternates: {
+    canonical: `${siteConfig.url}/industries/banking-finance`,
+  },
 };
 
+const bfsiFaqs = [
+  { question: "What BFSI solutions does Asti Infotech offer?", answer: "We offer digital banking platforms, video KYC solutions, loan management systems, payment gateway integration, core banking modernization, wealth management software, and insurance technology solutions." },
+  { question: "Are your solutions RBI compliant?", answer: "Yes, all our BFSI solutions comply with RBI guidelines, including video KYC (V-CIP), digital lending regulations, and data protection requirements." },
+  { question: "Can you integrate with existing banking systems?", answer: "Yes, we specialize in banking integrations including core banking systems, payment networks (NPCI, SWIFT), and third-party fintech APIs." },
+];
+
 const BankingFinancePage = () => {
-  const challenges = [
-    {
-      title: "Customer Onboarding",
-      description: "Time-consuming and costly physical KYC processes for new customers.",
-      icon: "mdi:account-plus",
-    },
-    {
-      title: "Fraud Prevention",
-      description: "Detecting and preventing identity fraud and financial crimes.",
-      icon: "mdi:shield-alert",
-    },
-    {
-      title: "Regulatory Compliance",
-      description: "Meeting evolving RBI and regulatory requirements efficiently.",
-      icon: "mdi:gavel",
-    },
-    {
-      title: "Field Operations",
-      description: "Managing field agents for collections, verification, and sales.",
-      icon: "mdi:walk",
-    },
-    {
-      title: "Customer Support",
-      description: "Handling high volumes of customer queries across channels.",
-      icon: "mdi:headset",
-    },
-    {
-      title: "Branch Management",
-      description: "Optimizing branch operations and customer flow management.",
-      icon: "mdi:bank",
-    },
+  const breadcrumbs = [
+    { name: "Home", url: "/" },
+    { name: "Industries", url: "/industries" },
+    { name: "Banking & Finance", url: "/industries/banking-finance" },
   ];
 
-  const solutions = [
-    {
-      name: "Video KYC",
-      description: "RBI-compliant video-based customer identification for instant account opening.",
-      href: "/solutions/video-kyc",
-      icon: "mdi:face-recognition",
-    },
-    {
-      name: "AI Assist",
-      description: "AI chatbot for handling banking queries, transactions, and customer support 24/7.",
-      href: "/solutions/ai-assist",
-      icon: "mdi:robot",
-    },
-    {
-      name: "IMPRINT",
-      description: "Track and manage field collection agents and verification officers.",
-      href: "/solutions/imprint",
-      icon: "mdi:account-group",
-    },
-    {
-      name: "Workspace Management",
-      description: "Branch optimization, visitor management, and meeting room booking.",
-      href: "/solutions/workspace",
-      icon: "mdi:office-building",
-    },
-  ];
-
-  const stats = [
-    { label: "Onboarding Time", value: "5 min" },
-    { label: "Fraud Prevention", value: "99%" },
-    { label: "Cost Reduction", value: "60%" },
-    { label: "Compliance", value: "100%" },
+  const pageSchemas = [
+    generateServiceSchema({
+      name: "Banking & Finance Technology Solutions",
+      description: "Fintech solutions including digital banking, video KYC, loan management, and payment systems for BFSI sector.",
+      url: "/industries/banking-finance",
+    }),
+    generateBreadcrumbSchema(breadcrumbs),
+    generateFAQSchema(bfsiFaqs),
   ];
 
   return (
-    <IndustryDetail
-      title="Banking & Finance"
-      description="Secure and compliant solutions for banks, NBFCs, and financial institutions to streamline operations."
-      longDescription="Financial institutions face intense pressure to digitize operations while maintaining security and compliance. Our solutions enable banks and NBFCs to onboard customers remotely, automate support, manage field operations, and optimize branches - all while meeting stringent regulatory requirements."
-      icon="mdi:bank"
-      challenges={challenges}
-      solutions={solutions}
-      stats={stats}
-    />
+    <>
+      <JsonLd data={pageSchemas} />
+      <BFSIHero />
+      <BFSIChallenges />
+      <BFSIServices />
+      <BFSIHighlights />
+      <BFSICompliance />
+      <BFSIWhyUs />
+      <BFSITechStack />
+      <BFSIEngagement />
+      <BFSIFAQ />
+      <BFSICTA />
+    </>
   );
 };
 

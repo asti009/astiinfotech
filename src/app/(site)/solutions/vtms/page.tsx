@@ -1,72 +1,106 @@
-import SolutionDetail from "@/app/components/Solutions/SolutionDetail";
+import ProductPage from "@/app/components/Solutions/ProductPage";
 import { Metadata } from "next";
+import JsonLd from "@/app/components/SEO/JsonLd";
+import { generateProductSchema, generateBreadcrumbSchema, generateFAQSchema } from "@/lib/seo/schema";
+import { siteConfig } from "@/lib/seo/config";
 
 export const metadata: Metadata = {
-  title: "VTMS - Fleet Management Solution | Asti Infotech",
-  description: "Enhanced fleet efficiency and visibility with multiple tracking metrics, optimization, and compliance management.",
+  title: "VTMS - Vehicle Tracking & Fleet Management System",
+  description: "VTMS is a comprehensive GPS vehicle tracking and fleet management system with real-time monitoring, route optimization, driver behavior analysis, fuel management, and maintenance scheduling for logistics and transportation companies.",
+  keywords: [
+    "vehicle tracking system",
+    "GPS fleet management",
+    "fleet tracking software India",
+    "vehicle monitoring system",
+    "logistics software",
+    "truck tracking system",
+    "GPS tracker for vehicles",
+    "fleet management solution",
+    "transport management system",
+    "vehicle telematics",
+  ],
+  openGraph: {
+    title: "VTMS - Vehicle Tracking & Fleet Management | Asti Infotech",
+    description: "Comprehensive GPS vehicle tracking with real-time monitoring, route optimization, and driver behavior analysis.",
+    url: `${siteConfig.url}/solutions/vtms`,
+    type: "website",
+    images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "VTMS Vehicle Tracking System" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "VTMS - Vehicle Tracking & Fleet Management",
+    description: "GPS fleet management with real-time tracking, route optimization, and comprehensive analytics.",
+  },
+  alternates: {
+    canonical: `${siteConfig.url}/solutions/vtms`,
+  },
 };
+
+const vtmsFaqs = [
+  { question: "What is VTMS?", answer: "VTMS (Vehicle Tracking Management System) is a comprehensive GPS-based fleet management solution that provides real-time vehicle tracking, route optimization, driver behavior monitoring, and fuel management." },
+  { question: "What types of vehicles can VTMS track?", answer: "VTMS can track any type of vehicle including trucks, buses, cars, two-wheelers, and construction equipment with GPS devices." },
+  { question: "Does VTMS integrate with existing systems?", answer: "Yes, VTMS integrates seamlessly with ERP systems, fuel cards, toll systems, and third-party logistics platforms." },
+];
 
 const VtmsPage = () => {
   const features = [
-    {
-      title: "GPS Tracking",
-      description: "Real-time vehicle tracking with historical route playback.",
-      icon: "mdi:crosshairs-gps",
-    },
-    {
-      title: "Fuel Analytics",
-      description: "Monitor fuel consumption, detect theft, and optimize costs.",
-      icon: "mdi:fuel",
-    },
-    {
-      title: "Maintenance Alerts",
-      description: "Predictive maintenance scheduling to minimize downtime.",
-      icon: "mdi:wrench-clock",
-    },
-    {
-      title: "Driver Behavior",
-      description: "Monitor driving patterns, speed violations, and safety compliance.",
-      icon: "mdi:steering",
-    },
-    {
-      title: "Trip Management",
-      description: "Automated trip sheets, expense tracking, and billing.",
-      icon: "mdi:map-marker-distance",
-    },
-    {
-      title: "Compliance Management",
-      description: "Track documents, licenses, and regulatory compliance.",
-      icon: "mdi:file-certificate",
-    },
+    { title: "Real-time Vehicle Tracking", description: "Track your entire fleet in real-time with precise GPS location updates every few seconds.", icon: "solar:map-point-wave-bold" },
+    { title: "Route Optimization", description: "AI-powered route planning to reduce fuel costs and delivery times.", icon: "solar:routing-bold" },
+    { title: "Driver Behavior Analysis", description: "Monitor speeding, harsh braking, and idling to improve driver safety.", icon: "solar:user-check-bold" },
+    { title: "Fuel Management", description: "Track fuel consumption, detect theft, and optimize fuel efficiency.", icon: "solar:gas-station-bold" },
+    { title: "Maintenance Scheduling", description: "Automated maintenance alerts based on mileage and service intervals.", icon: "solar:settings-bold" },
+    { title: "Geofencing & Alerts", description: "Create virtual boundaries and receive alerts for unauthorized movement.", icon: "solar:bell-bold" },
   ];
 
-  const benefits = [
-    { title: "Fuel Savings", value: "20%", icon: "mdi:fuel" },
-    { title: "Fleet Visibility", value: "100%", icon: "mdi:eye" },
-    { title: "Maintenance Cost", value: "-30%", icon: "mdi:tools" },
-    { title: "Compliance", value: "100%", icon: "mdi:check-all" },
+  const stats = [
+    { value: "30%", label: "Fuel Savings" },
+    { value: "25%", label: "Operational Cost Reduction" },
+    { value: "40%", label: "Improved Fleet Utilization" },
+    { value: "50K+", label: "Vehicles Tracked" },
   ];
 
   const useCases = [
-    "Logistics and delivery fleets",
-    "Construction vehicle management",
-    "Public transport operations",
-    "Rental and leasing companies",
-    "Emergency vehicle tracking",
+    "Logistics and transportation companies",
+    "E-commerce delivery fleet management",
+    "Construction equipment tracking",
     "Corporate fleet management",
+    "Rental vehicle monitoring",
+    "Public transport management",
+  ];
+
+  const integrations = ["SAP", "Oracle", "Toll Systems", "Fuel Cards", "ERP Systems", "Google Maps"];
+
+  const breadcrumbs = [
+    { name: "Home", url: "/" },
+    { name: "Solutions", url: "/solutions" },
+    { name: "VTMS", url: "/solutions/vtms" },
+  ];
+
+  const pageSchemas = [
+    generateProductSchema({
+      name: "VTMS - Vehicle Tracking Management System",
+      description: "Comprehensive GPS vehicle tracking and fleet management with real-time monitoring, route optimization, and driver behavior analysis.",
+      url: "/solutions/vtms",
+      features: features.map(f => f.title),
+    }),
+    generateBreadcrumbSchema(breadcrumbs),
+    generateFAQSchema(vtmsFaqs),
   ];
 
   return (
-    <SolutionDetail
-      title="VTMS"
-      shortName="Fleet Management Solution"
-      description="Enhanced fleet efficiency & visibility with multiple tracking metrics. Fleet optimization, maintenance, fuel analytics, and compliance."
-      longDescription="VTMS is a comprehensive fleet management solution that provides complete visibility and control over your vehicle operations. From real-time tracking to predictive maintenance, fuel analytics to compliance management, VTMS helps you optimize your fleet operations, reduce costs, and ensure regulatory compliance."
-      icon="mdi:truck-delivery"
-      features={features}
-      benefits={benefits}
-      useCases={useCases}
-    />
+    <>
+      <JsonLd data={pageSchemas} />
+      <ProductPage
+        name="VTMS"
+        tagline="Vehicle Tracking Management System"
+        description="Comprehensive GPS-based fleet management solution that gives you complete visibility and control over your vehicles. Track, monitor, and optimize your fleet operations with real-time data and intelligent analytics."
+        heroImage="/images/team/teamCTA.avif"
+        features={features}
+        stats={stats}
+        useCases={useCases}
+        integrations={integrations}
+      />
+    </>
   );
 };
 
