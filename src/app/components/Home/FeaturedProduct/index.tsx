@@ -33,18 +33,18 @@ const FeaturedProduct = () => {
         >
           {/* Product Label */}
           <div className="flex items-center gap-3 mb-6">
-            <span className="text-white/60 text-sm">Asti AI</span>
+            <span className="text-white/60 text-sm">Asti Infotech</span>
             <span className="text-white/30">·</span>
-            <span className="text-white/60 text-sm">Our agentic development framework</span>
+            <span className="text-white/60 text-sm">Our flagship products</span>
           </div>
 
           {/* Main Headline with gradient animation */}
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-orange-400 animate-gradient-x">
-              Agentic Development Framework
+              AFM · IMPRINT · TRAKOM
             </span>
             <br />
-            <span className="text-white">by Asti Infotech</span>
+            <span className="text-white">Smart Solutions for Modern Enterprises</span>
           </h2>
         </motion.div>
 
@@ -55,8 +55,7 @@ const FeaturedProduct = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-white/60 text-lg max-w-2xl mb-10"
         >
-          Asti AI connects what your business needs with how software gets built, 
-          helping Asti Infotech deliver with greater speed, clarity, and confidence.
+          From employee transport management (AFM) to field force monitoring (IMPRINT) and school bus tracking (TRAKOM) — our integrated solutions help organizations streamline operations, ensure safety, and boost productivity.
         </motion.p>
 
         {/* Video Container */}
@@ -112,7 +111,7 @@ const FeaturedProduct = () => {
             href="/solutions"
             className="group inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-full select-none transition-all duration-300 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 bg-white text-black hover:bg-primary hover:text-white font-medium h-12 px-6 text-sm"
           >
-            Learn more about Asti AI
+            Explore our solutions
             <span className="bg-black/10 group-hover:bg-white/20 rounded-full p-1.5 flex items-center justify-center transition-colors duration-300">
               <svg
                 xmlns="http://www.w3.org/2000/svg"

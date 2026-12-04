@@ -1,55 +1,165 @@
 import { Metadata } from "next";
 import {
-  ManufacturingHero,
-  ManufacturingServices,
-  ManufacturingChallenges,
-  ManufacturingHighlights,
-  ManufacturingWhyUs,
-  ManufacturingTechStack,
-  ManufacturingEngagement,
-  ManufacturingFAQ,
-  ManufacturingCTA,
-} from "@/app/components/Manufacturing";
+  IndustryHero,
+  IndustryProducts,
+  IndustryUseCases,
+  IndustryBenefits,
+  IndustryCTA,
+} from "@/app/components/Industry";
 import JsonLd from "@/app/components/SEO/JsonLd";
-import { generateServiceSchema, generateBreadcrumbSchema, generateFAQSchema } from "@/lib/seo/schema";
+import { generateServiceSchema, generateBreadcrumbSchema } from "@/lib/seo/schema";
 import { siteConfig } from "@/lib/seo/config";
+import Location from "@/app/components/Contact/OfficeLocation";
 
 export const metadata: Metadata = {
-  title: "Manufacturing Solutions - Industry 4.0, MES & Smart Factory Systems",
-  description: "Accelerate manufacturing digital transformation with Asti Infotech's Industry 4.0 solutions. Manufacturing execution systems (MES), IoT integration, predictive maintenance, quality management, and supply chain optimization.",
+  title: "Manufacturing Solutions - Field Force, Fleet Management & AI Analytics",
+  description: "Optimize manufacturing operations with Asti's AFM for field service, TRAKOM for logistics fleet, and AI-powered analytics.",
   keywords: [
-    "manufacturing software India",
-    "industry 4.0 solutions",
-    "manufacturing execution system",
-    "smart factory solutions",
-    "IoT manufacturing",
-    "predictive maintenance software",
-    "quality management system",
-    "production planning software",
-    "supply chain optimization",
-    "factory automation software",
+    "manufacturing field service",
+    "industrial fleet management",
+    "manufacturing AI analytics",
+    "service technician tracking",
+    "factory logistics software",
   ],
   openGraph: {
     title: "Manufacturing Solutions | Asti Infotech",
-    description: "Industry 4.0 solutions: MES, IoT integration, predictive maintenance, and smart factory systems.",
+    description: "AFM field service, TRAKOM fleet management, and AI analytics for manufacturing.",
     url: `${siteConfig.url}/industries/manufacturing`,
-    type: "website",
-    images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "Manufacturing Solutions" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Manufacturing Solutions | Asti Infotech",
-    description: "Industry 4.0 and smart factory solutions for manufacturing companies.",
   },
   alternates: {
     canonical: `${siteConfig.url}/industries/manufacturing`,
   },
 };
 
-const manufacturingFaqs = [
-  { question: "What manufacturing solutions does Asti Infotech offer?", answer: "We offer manufacturing execution systems (MES), IoT integration, predictive maintenance, quality management systems, production planning, supply chain optimization, and smart factory solutions." },
-  { question: "Can your solutions integrate with existing factory equipment?", answer: "Yes, we integrate with PLCs, SCADA systems, ERP systems, and industrial IoT sensors through standard protocols like OPC-UA, MQTT, and custom APIs." },
-  { question: "Do you provide predictive maintenance solutions?", answer: "Yes, our AI-powered predictive maintenance solutions use machine learning to analyze equipment data and predict failures before they occur, reducing downtime and maintenance costs." },
+const heroStats = [
+  { value: "200+", label: "Manufacturing Clients" },
+  { value: "40%", label: "Service Efficiency Gain" },
+  { value: "25%", label: "Fleet Cost Reduction" },
+  { value: "99%", label: "On-Time Service" },
+];
+
+const manufacturingProducts = [
+  {
+    name: "AFM",
+    tagline: "Field Service Management",
+    description: "Track and manage your service technicians with GPS tracking, job scheduling, and real-time reporting.",
+    icon: "mdi:cog-outline",
+    features: [
+      "Service technician tracking",
+      "Job scheduling & dispatch",
+      "Parts inventory management",
+      "Service completion verification",
+    ],
+    link: "/solutions/afm",
+  },
+  {
+    name: "TRAKOM",
+    tagline: "Industrial Fleet Management",
+    description: "Manage your logistics fleet with GPS tracking, route optimization, and maintenance scheduling.",
+    icon: "mdi:truck-fast",
+    features: [
+      "Supply chain vehicle tracking",
+      "Route optimization",
+      "Delivery scheduling",
+      "Fleet maintenance alerts",
+    ],
+    link: "/solutions/trakom",
+  },
+  {
+    name: "Asti AI",
+    tagline: "Manufacturing Intelligence",
+    description: "AI-powered analytics for predictive maintenance, quality control, and operational optimization.",
+    icon: "mdi:brain",
+    features: [
+      "Predictive maintenance alerts",
+      "Quality trend analysis",
+      "Production optimization",
+      "Real-time dashboards",
+    ],
+    link: "/solutions/ai-assist",
+  },
+  {
+    name: "Video KYC",
+    tagline: "Vendor & Worker Verification",
+    description: "Streamline contractor and vendor onboarding with video-based identity verification.",
+    icon: "mdi:badge-account",
+    features: [
+      "Contractor verification",
+      "Worker ID management",
+      "Compliance documentation",
+      "Digital onboarding",
+    ],
+    link: "/solutions/video-kyc",
+  },
+];
+
+const manufacturingUseCases = [
+  {
+    title: "Field Service Excellence",
+    challenge: "A manufacturing company with 300 service technicians had no visibility into field activities. Customer complaints about delayed service were rising.",
+    solution: "Deployed AFM with GPS tracking, smart job scheduling, and real-time customer notifications.",
+    product: "AFM",
+    results: [
+      "Service response time reduced by 50%",
+      "First-time fix rate improved to 92%",
+      "Customer satisfaction up by 45%",
+      "Technician productivity increased by 35%",
+    ],
+    icon: "mdi:wrench-cog",
+  },
+  {
+    title: "Supply Chain Logistics",
+    challenge: "A multi-plant manufacturer struggled with material movement visibility. Trucks had no tracking, leading to production delays.",
+    solution: "Implemented TRAKOM for complete logistics fleet visibility, integrated with ERP for delivery scheduling.",
+    product: "TRAKOM",
+    results: [
+      "Material delivery accuracy at 99%",
+      "Transportation costs reduced by 25%",
+      "Production delays cut by 70%",
+      "Complete supply chain visibility",
+    ],
+    icon: "mdi:transit-connection-variant",
+  },
+  {
+    title: "Predictive Maintenance",
+    challenge: "Unplanned equipment breakdowns were causing significant production losses. Reactive maintenance meant fixing issues after downtime.",
+    solution: "Deployed Asti AI with sensor integration for real-time equipment monitoring and predictive maintenance models.",
+    product: "Asti AI",
+    results: [
+      "Unplanned downtime reduced by 60%",
+      "Maintenance costs down by 30%",
+      "Equipment lifespan extended by 25%",
+      "Annual savings of ₹1.5 Cr",
+    ],
+    icon: "mdi:robot-industrial",
+  },
+];
+
+const manufacturingBenefits = [
+  {
+    title: "Service Excellence",
+    description: "Faster response times and higher first-time fix rates with optimized field service.",
+    metric: "40%↑",
+    icon: "mdi:star-check",
+  },
+  {
+    title: "Cost Reduction",
+    description: "Lower transportation and maintenance costs through optimization.",
+    metric: "25%",
+    icon: "mdi:trending-down",
+  },
+  {
+    title: "Zero Downtime",
+    description: "Predictive maintenance prevents production disruptions.",
+    metric: "60%↓",
+    icon: "mdi:clock-check",
+  },
+  {
+    title: "Data-Driven Ops",
+    description: "AI-powered insights for better decision making.",
+    metric: "100%",
+    icon: "mdi:chart-areaspline",
+  },
 ];
 
 const ManufacturingPage = () => {
@@ -61,26 +171,51 @@ const ManufacturingPage = () => {
 
   const pageSchemas = [
     generateServiceSchema({
-      name: "Manufacturing Technology Solutions",
-      description: "Industry 4.0 solutions including MES, IoT integration, predictive maintenance, and smart factory systems.",
+      name: "Manufacturing Solutions",
+      description: "AFM field service, TRAKOM fleet management, and AI analytics for manufacturing.",
       url: "/industries/manufacturing",
     }),
     generateBreadcrumbSchema(breadcrumbs),
-    generateFAQSchema(manufacturingFaqs),
   ];
 
   return (
     <>
       <JsonLd data={pageSchemas} />
-      <ManufacturingHero />
-      <ManufacturingChallenges />
-      <ManufacturingServices />
-      <ManufacturingHighlights />
-      <ManufacturingWhyUs />
-      <ManufacturingTechStack />
-      <ManufacturingEngagement />
-      <ManufacturingFAQ />
-      <ManufacturingCTA />
+      
+      <IndustryHero
+        badge="Manufacturing"
+        title="Optimize Manufacturing with"
+        highlight="Asti's Smart Solutions"
+        description="From field service management to supply chain logistics, our solutions help manufacturers improve efficiency and reduce costs."
+        stats={heroStats}
+      />
+
+      <IndustryProducts
+        title="Products for Manufacturing"
+        subtitle="End-to-end solutions for field service, logistics, and operational intelligence."
+        products={manufacturingProducts}
+      />
+
+      <IndustryUseCases
+        title="Manufacturing Success Stories"
+        subtitle="See how manufacturers are achieving operational excellence with our solutions."
+        useCases={manufacturingUseCases}
+      />
+
+      <IndustryBenefits
+        title="The Asti Manufacturing Advantage"
+        subtitle="Measurable improvements across your manufacturing operations."
+        benefits={manufacturingBenefits}
+      />
+
+      <IndustryCTA
+        title="Ready to Optimize Your Manufacturing?"
+        description="Join 200+ manufacturers using Asti solutions. Schedule a demo to see AFM and TRAKOM in action."
+        primaryCTA={{ text: "Schedule Demo", href: "/contact" }}
+        secondaryCTA={{ text: "View All Solutions", href: "/solutions" }}
+      />
+
+      <Location />
     </>
   );
 };

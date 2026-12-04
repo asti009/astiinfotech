@@ -1,6 +1,7 @@
 import HeroSub from "@/app/components/SharedComponent/HeroSub";
 import CaseStudiesGrid from "@/app/components/Resources/CaseStudiesGrid";
 import { Metadata } from "next";
+import Locations from "@/app/components/Home/Locations";
 
 export const metadata: Metadata = {
   title: "Case Studies | Asti Infotech",
@@ -22,6 +23,7 @@ const CaseStudiesPage = () => {
         breadcrumbLinks={breadcrumbLinks}
       />
       <CaseStudiesGrid />
+      <Locations />
     </>
   );
 };

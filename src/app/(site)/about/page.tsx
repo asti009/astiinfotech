@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import {
   AboutHero,
+  AboutMission,
   AboutVision,
   AboutValues,
   AboutPillars,
@@ -8,6 +9,7 @@ import {
 import JsonLd from "@/app/components/SEO/JsonLd";
 import { generateAboutPageSchema, generateBreadcrumbSchema } from "@/lib/seo/schema";
 import { siteConfig } from "@/lib/seo/config";
+import Locations from "@/app/components/Home/Locations";
 
 export const metadata: Metadata = {
   title: "About Us - Our Vision, Values & Mission",
@@ -62,9 +64,11 @@ const AboutPage = () => {
     <>
       <JsonLd data={pageSchemas} />
       <AboutHero />
+      <AboutMission />
       <AboutVision />
       <AboutValues />
       <AboutPillars />
+      <Locations />
     </>
   );
 };

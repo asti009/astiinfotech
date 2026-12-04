@@ -1,107 +1,83 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import Image from "next/image";
-import { Icon } from "@iconify/react";
-import HeroSub from "@/app/components/SharedComponent/HeroSub";
-import UsedTech from "@/app/components/Services/Technologies";
+import ServiceHero from "./ServiceHero";
+import ServiceOfferings from "./ServiceOfferings";
+import ServiceCaseStudies from "./ServiceCaseStudies";
+import ServiceTeam from "./ServiceTeam";
+import ServiceCTA from "./ServiceCTA";
+import ServiceFAQ from "./ServiceFAQ";
 import ServiceDetailSkeleton from "../Skeleton/ServiceDetail/page";
 
+interface Feature {
+  title: string;
+  description: string;
+}
+
+interface Service {
+  icon: string;
+  title: string;
+  slug: string;
+  image: string;
+  description: string;
+  detail: string;
+  features: Feature[];
+}
+
 const ServiceDetail = () => {
-    const [services, setServices] = useState<any[]>([])
+  const [services, setServices] = useState<Service[]>([]);
+  const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-        const fetchData = async () => {
-            try {
-                const res = await fetch('/api/service')
-                if (!res.ok) throw new Error('Failed to fetch')
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const res = await fetch("/api/service");
+        if (!res.ok) throw new Error("Failed to fetch");
 
-                const data = await res.json()
-                setServices(data.ServicesData || [])
-            } catch (error) {
-                console.error('Error fetching services:', error)
-            }
-        }
+        const data = await res.json();
+        setServices(data.ServicesData || []);
+      } catch (error) {
+        console.error("Error fetching services:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
 
-        fetchData()
-    }, [])
-    const { slug } = useParams();
-    const item = services.find((item) => item.slug === slug);
-    const breadcrumbLinks = [
-        { href: "/services", text: "Service" },
-        { href: "/services", text: "Services Detail" },
-    ];
+    fetchData();
+  }, []);
 
-    if (!item) {
-        return (
-            <ServiceDetailSkeleton />
-        );
-    }
+  const { slug } = useParams();
+  const item = services.find((service) => service.slug === slug);
 
-    return (
-        <>
-            <HeroSub
-                title={item.title}
-                description={item.description}
-                breadcrumbLinks={breadcrumbLinks}
-            />
-            <section className="bg-white">
-                <div className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4">
-                    <div className="grid lg:grid-cols-2 items-center">
-                        <div className="mx-auto">
-                            <Image
-                                src={item.image}
-                                alt={item.title}
-                                width={480}
-                                height={480}
-                            />
-                        </div>
-                        <div>
-                            <h3 className="font-semibold md:text-5xl text-32 text-black lg:text-start text-center mb-4">
-                                What It <span className="text-primary">Does</span>
-                            </h3>
-                            <p className="text-xl text-black/50">
-                                {item.detail}
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <section className="bg-grey">
-                <div className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4">
-                    <h4 className="font-semibold md:text-40 text-32 text-black lg:text-start text-center">
-                        Features
-                    </h4>
-                    <ul className="mt-4 text-xl">
-                        {item.features.map((feature: any, index: any) => (
-                            <li
-                                key={index}
-                                className="my-3"
-                            >
-                                <div className="flex items-start sm:gap-5 gap-3">
-                                    <div>
-                                        <Icon
-                                            icon="solar:check-circle-linear"
-                                            width="18"
-                                            height="18"
-                                            className="font-semibold text-primary mt-2 w-4 h-4"
-                                        />
-                                    </div>
-                                    <p className="text-xl text-black/50">
-                                        <span className="font-medium text-black">
-                                            {feature.title}:
-                                        </span>{" "}
-                                        {feature.description}
-                                    </p>
-                                </div>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            </section>
-            <UsedTech />
-        </>
-    );
+  if (loading || !item) {
+    return <ServiceDetailSkeleton />;
+  }
+
+  return (
+    <>
+      {/* Hero Section */}
+      <ServiceHero title={item.title} description={item.description} />
+
+      {/* Services/Features Section with numbered cards */}
+      <ServiceOfferings
+        title="Our Services"
+        subtitle={item.detail}
+        features={item.features}
+      />
+
+      {/* Case Studies Section */}
+      <ServiceCaseStudies />
+
+      {/* Team Section */}
+      <ServiceTeam />
+
+      {/* CTA Section */}
+      <ServiceCTA />
+
+      {/* FAQ Section */}
+      <ServiceFAQ serviceTitle={item.title} />
+    </>
+  );
 };
 
 export default ServiceDetail;

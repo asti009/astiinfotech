@@ -23,15 +23,27 @@ const MobileHeaderLink: React.FC<MobileHeaderLinkProps> = ({ item, onClose }) =>
     }
   };
 
-  // Get all items from mega menu groups or regular submenu
+  // Get all items from mega menu (simpleItems or groups) or regular submenu
   const getMenuItems = () => {
     if (item.megaMenu) {
-      return item.megaMenu.groups.flatMap(group => 
-        group.items.map(subItem => ({
-          ...subItem,
-          groupTitle: group.title
-        }))
-      );
+      // Handle simpleItems layout
+      if (item.megaMenu.simpleItems && item.megaMenu.simpleItems.length > 0) {
+        return item.megaMenu.simpleItems.map(subItem => ({
+          label: subItem.title,
+          href: subItem.href,
+          description: subItem.description,
+          icon: undefined as string | undefined,
+        }));
+      }
+      // Handle groups layout
+      if (item.megaMenu.groups && item.megaMenu.groups.length > 0) {
+        return item.megaMenu.groups.flatMap(group => 
+          group.items.map(subItem => ({
+            ...subItem,
+            groupTitle: group.title
+          }))
+        );
+      }
     }
     return item.submenu || [];
   };
@@ -58,6 +70,11 @@ const MobileHeaderLink: React.FC<MobileHeaderLinkProps> = ({ item, onClose }) =>
             className="text-base font-medium flex-1"
           >
             {item.label}
+            {item.highlight && (
+              <span className="ml-2 px-2 py-0.5 text-[10px] font-semibold bg-primary text-white rounded-full">
+                NEW
+              </span>
+            )}
           </Link>
         )}
 
@@ -72,10 +89,10 @@ const MobileHeaderLink: React.FC<MobileHeaderLinkProps> = ({ item, onClose }) =>
       </div>
 
       {/* Submenu */}
-      {hasSubmenu && (
+      {hasSubmenu && menuItems.length > 0 && (
         <div
           className={`overflow-hidden transition-all duration-300 ease-in-out ${
-            submenuOpen ? "max-h-[600px] opacity-100 mb-3" : "max-h-0 opacity-0"
+            submenuOpen ? "max-h-[800px] opacity-100 mb-3" : "max-h-0 opacity-0"
           }`}
         >
           <div className="bg-gray-50 rounded-xl p-3 space-y-1">
@@ -93,9 +110,9 @@ const MobileHeaderLink: React.FC<MobileHeaderLinkProps> = ({ item, onClose }) =>
                   />
                 </span>
                 <div className="flex-1 min-w-0">
-                  <span className="block text-sm font-medium">{subItem.label}</span>
+                  <span className="block text-sm font-medium text-gray-900">{subItem.label}</span>
                   {subItem.description && (
-                    <span className="block text-xs text-gray-400 mt-0.5">
+                    <span className="block text-xs text-gray-500 mt-0.5 line-clamp-1">
                       {subItem.description}
                     </span>
                   )}

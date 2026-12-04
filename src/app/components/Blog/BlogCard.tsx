@@ -12,7 +12,7 @@ interface BlogCardProps {
 }
 
 const BlogCard = ({ blog, featured = false }: BlogCardProps) => {
-  const { title = "Untitled", coverImage, excerpt = "", date, slug = "" } = blog;
+  const { title = "Untitled", coverImage, excerpt = "", date, slug = "", category = "Technology" } = blog;
   const imageSrc = coverImage ?? "/images/blog/blog_1.webp";
 
   if (featured) {
@@ -68,7 +68,7 @@ const BlogCard = ({ blog, featured = false }: BlogCardProps) => {
           />
           <div className="absolute top-4 left-4">
             <span className="bg-white/90 backdrop-blur-sm text-gray-800 text-xs font-semibold px-3 py-1 rounded-full">
-              Technology
+              {category}
             </span>
           </div>
         </div>

@@ -124,7 +124,11 @@ export const headerData: HeaderItem[] = [
           description: "Real-world success stories",
           href: "/resources/case-studies",
         },
-        
+        {
+          title: "Careers",
+          description: "Join our team and grow with us",
+          href: "/careers",
+        },
       ],
     },
   },

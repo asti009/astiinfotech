@@ -1,9 +1,10 @@
 import { Metadata } from "next";
 import { BlogHero, BlogGrid } from "@/app/components/Blog";
-import { getAllPosts } from "@/utils/markdown";
+import { getAllBlogPosts } from "@/lib/wordpress";
 import JsonLd from "@/app/components/SEO/JsonLd";
 import { generateBreadcrumbSchema } from "@/lib/seo/schema";
 import { siteConfig } from "@/lib/seo/config";
+import Locations from "@/app/components/Home/Locations";
 
 export const metadata: Metadata = {
   title: "Blog - Technology Insights, Tutorials & Industry News",
@@ -66,8 +67,9 @@ function generateBlogListingSchema(posts: any[]) {
   };
 }
 
-const Blog = () => {
-  const posts = getAllPosts(["title", "date", "excerpt", "coverImage", "slug"]);
+const Blog = async () => {
+  // Fetch posts from WordPress CMS
+  const posts = await getAllBlogPosts();
 
   const breadcrumbs = [
     { name: "Home", url: "/" },
@@ -84,6 +86,7 @@ const Blog = () => {
       <JsonLd data={pageSchemas} />
       <BlogHero />
       <BlogGrid posts={posts} />
+      <Locations />
     </>
   );
 };

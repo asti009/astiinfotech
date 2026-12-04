@@ -153,7 +153,7 @@ const ContactHero = () => {
                 info@astiinfotech.com
               </Link>
               <p className="text-gray-500 text-sm">
-                Ahmedabad · Bangalore · Pune
+                Bengaluru, Karnataka
               </p>
               <div className="flex items-center gap-1 text-sm">
                 <Icon icon="mdi:star" className="w-4 h-4 text-yellow-500" />

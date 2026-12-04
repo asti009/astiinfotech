@@ -1,6 +1,6 @@
 import { Metadata } from "next";
-import { getAllPosts, getPostBySlug } from "@/utils/markdown";
-import markdownToHtml from "@/utils/markdownToHtml";
+import { notFound } from "next/navigation";
+import { getAllBlogPosts, getBlogPostBySlug, getAllBlogSlugs } from "@/lib/wordpress";
 import {
   BlogDetailHeader,
   BlogDetailCover,
@@ -15,17 +15,19 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
+// Generate static paths for all blog posts at build time (SEO optimization)
+export async function generateStaticParams() {
+  const slugs = await getAllBlogSlugs();
+  return slugs.map((slug) => ({
+    slug: slug,
+  }));
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPostBySlug(slug, [
-    "title",
-    "excerpt",
-    "coverImage",
-    "date",
-    "author",
-  ]);
+  const post = await getBlogPostBySlug(slug);
 
-  if (!post || !post.title) {
+  if (!post) {
     return {
       title: "Blog Post Not Found",
       description: "The requested blog post could not be found.",
@@ -37,9 +39,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ? post.coverImage
     : `${siteConfig.url}${post.coverImage}`;
 
+  // Combine post-specific keywords with site keywords
+  const postKeywords = post.tags || [];
+  const allKeywords = Array.isArray(postKeywords) 
+    ? [...postKeywords, ...siteConfig.keywords.slice(0, 5)]
+    : siteConfig.keywords.slice(0, 10);
+
   return {
     title: post.title,
     description: post.excerpt || `Read ${post.title} on Asti Infotech blog.`,
+    keywords: allKeywords,
     authors: [{ name: post.author || "Asti Infotech" }],
     openGraph: {
       title: post.title,
@@ -48,6 +57,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
       publishedTime: post.date,
       authors: [post.author || "Asti Infotech"],
+      section: post.category || "Technology",
+      tags: Array.isArray(postKeywords) ? postKeywords : [],
       images: [
         {
           url: pageImage,
@@ -71,21 +82,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function Post({ params }: Props) {
   const { slug } = await params;
-  const posts = getAllPosts(["title", "date", "excerpt", "coverImage", "slug"]);
-  const post = getPostBySlug(slug, [
-    "title",
-    "author",
-    "authorImage",
-    "content",
-    "coverImage",
-    "date",
-    "excerpt",
+  
+  // Fetch the specific post and all posts in parallel
+  const [post, allPosts] = await Promise.all([
+    getBlogPostBySlug(slug),
+    getAllBlogPosts(),
   ]);
 
-  const content = await markdownToHtml(post.content || "");
+  if (!post) {
+    notFound();
+  }
 
   // Get related posts (exclude current post)
-  const relatedPosts = posts.filter((p) => p.slug !== slug).slice(0, 3);
+  const relatedPosts = allPosts.filter((p) => p.slug !== slug).slice(0, 3);
 
   const pageImage = post.coverImage?.startsWith("http")
     ? post.coverImage
@@ -117,11 +126,12 @@ export default async function Post({ params }: Props) {
         date={post.date}
         author={post.author || "Asti Infotech"}
         authorImage={post.authorImage || "/images/profile.png"}
-        category="Technology"
-        readTime="5 min read"
+        category={post.category || "Technology"}
+        readTime={post.readTime || "5 min read"}
       />
       <BlogDetailCover coverImage={post.coverImage} title={post.title} />
-      <BlogDetailContent content={content} />
+      {/* WordPress returns HTML content directly, no need to convert */}
+      <BlogDetailContent content={post.content || ""} />
       <RelatedPosts posts={relatedPosts} />
     </>
   );

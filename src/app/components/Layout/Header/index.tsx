@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { headerData } from "./Navigation/menuData";
 import Logo from "./Logo";
 import HeaderLink from "./Navigation/HeaderLink";
@@ -26,11 +26,11 @@ const Header: React.FC = () => {
   const signUpRef = useRef<HTMLDivElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
 
-  const handleScroll = () => {
+  const handleScroll = useCallback(() => {
     setSticky(window.scrollY >= 80);
-  };
+  }, []);
 
-  const handleClickOutside = (event: MouseEvent) => {
+  const handleClickOutside = useCallback((event: MouseEvent) => {
     if (
       signInRef.current &&
       !signInRef.current.contains(event.target as Node)
@@ -50,7 +50,7 @@ const Header: React.FC = () => {
     ) {
       setNavbarOpen(false);
     }
-  };
+  }, [navbarOpen]);
 
   useEffect(() => {
     window.addEventListener("scroll", handleScroll);
@@ -61,7 +61,7 @@ const Header: React.FC = () => {
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
-  }, [pathname]);
+  }, [pathname, handleScroll]);
 
   const handleSignOut = () => {
     localStorage.removeItem("user");
@@ -76,15 +76,39 @@ const Header: React.FC = () => {
       window.removeEventListener("scroll", handleScroll);
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, [navbarOpen, isSignInOpen, isSignUpOpen]);
+  }, [navbarOpen, isSignInOpen, isSignUpOpen, handleScroll, handleClickOutside]);
 
+  // Lock body scroll when mobile menu is open
   useEffect(() => {
-    if (isSignInOpen || isSignUpOpen || navbarOpen) {
-      document.body.style.overflow = "hidden";
+    if (navbarOpen || isSignInOpen || isSignUpOpen) {
+      // Save current scroll position
+      const scrollY = window.scrollY;
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${scrollY}px`;
+      document.body.style.left = '0';
+      document.body.style.right = '0';
+      document.body.style.overflow = 'hidden';
     } else {
-      document.body.style.overflow = "";
+      // Restore scroll position
+      const scrollY = document.body.style.top;
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      document.body.style.overflow = '';
+      if (scrollY) {
+        window.scrollTo(0, parseInt(scrollY || '0') * -1);
+      }
     }
-  }, [isSignInOpen, isSignUpOpen, navbarOpen]);
+    
+    return () => {
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      document.body.style.overflow = '';
+    };
+  }, [navbarOpen, isSignInOpen, isSignUpOpen]);
 
   return (
     <header
@@ -210,18 +234,23 @@ const Header: React.FC = () => {
 
       {/* Mobile Menu Overlay */}
       <div 
-        className={`xl:hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-40 transition-opacity duration-300 ${
-          navbarOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
+        className={`xl:hidden fixed inset-0 top-0 left-0 right-0 bottom-0 bg-black/50 backdrop-blur-sm z-[9998] transition-opacity duration-300 ${
+          navbarOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
         }`}
         onClick={() => setNavbarOpen(false)}
+        style={{ touchAction: 'none' }}
       />
 
       {/* Mobile Menu Drawer */}
       <div
         ref={mobileMenuRef}
-        className={`xl:hidden fixed top-0 right-0 h-full w-full max-w-sm bg-white shadow-2xl transform transition-transform duration-300 ease-out z-50 ${
+        className={`xl:hidden fixed top-0 right-0 bottom-0 h-screen w-full max-w-sm bg-white shadow-2xl transform transition-transform duration-300 ease-out z-[9999] ${
           navbarOpen ? "translate-x-0" : "translate-x-full"
         }`}
+        style={{ 
+          overscrollBehavior: 'contain',
+          WebkitOverflowScrolling: 'touch'
+        }}
       >
         {/* Mobile Header */}
         <div className="flex items-center justify-between p-4 border-b border-gray-100">
@@ -236,7 +265,13 @@ const Header: React.FC = () => {
         </div>
 
         {/* Mobile Navigation */}
-        <nav className="flex flex-col p-4 overflow-y-auto max-h-[calc(100vh-180px)]">
+        <nav 
+          className="flex flex-col p-4 overflow-y-auto flex-1"
+          style={{ 
+            maxHeight: 'calc(100vh - 160px)',
+            overscrollBehavior: 'contain'
+          }}
+        >
           {headerData.map((item, index) => (
             <MobileHeaderLink key={index} item={item} onClose={() => setNavbarOpen(false)} />
           ))}
@@ -244,23 +279,18 @@ const Header: React.FC = () => {
 
         {/* Mobile Actions */}
         <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-100 bg-white">
-          <div className="flex gap-3">
-            <Link
-              href="/signin"
-              className="flex-1 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm select-none transition-colors duration-300 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border border-primary bg-transparent text-primary hover:bg-primary hover:text-white font-medium h-10 px-4 text-sm"
-              onClick={() => setNavbarOpen(false)}
-            >
-              <Icon icon="solar:login-2-outline" className="w-5 h-5" />
-              Sign In
-            </Link>
-            <Link
-              href="/contact"
-              className="flex-1 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm select-none transition-colors duration-300 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border border-primary bg-primary text-white hover:bg-white hover:text-primary font-medium h-10 px-4 text-sm"
-              onClick={() => setNavbarOpen(false)}
-            >
-              Contact Us
-            </Link>
-          </div>
+          <Link
+            href="/contact"
+            className="w-full inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-sm select-none transition-all duration-300 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 border border-black bg-black text-white hover:bg-white hover:text-black font-medium h-12 pl-5 pr-2 text-sm"
+            onClick={() => setNavbarOpen(false)}
+          >
+            Contact Us
+            <span className="bg-white group-hover:bg-black rounded-sm p-1.5 flex items-center justify-center transition-colors duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#df0a0a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </span>
+          </Link>
         </div>
       </div>
     </header>

@@ -9,6 +9,7 @@ import Locations from "@/app/components/Home/Locations";
 import JsonLd from "@/app/components/SEO/JsonLd";
 import { generateJobPostingSchema, generateBreadcrumbSchema } from "@/lib/seo/schema";
 import { siteConfig } from "@/lib/seo/config";
+import { getAllCareers } from "@/lib/wordpress";
 
 export const metadata: Metadata = {
   title: "Careers - Join Our Team of Innovators & Builders",
@@ -43,65 +44,31 @@ export const metadata: Metadata = {
   },
 };
 
-// Sample job postings - in production, these would come from a database or API
-const jobOpenings = [
-  {
-    title: "Senior Software Engineer",
-    description: "We are looking for a Senior Software Engineer to design, develop, and maintain scalable web applications using React, Node.js, and cloud technologies. You will work on AI-powered enterprise solutions.",
-    datePosted: "2026-11-01",
-    employmentType: "FULL_TIME",
-    location: "Bangalore, India",
-    salary: { min: 1500000, max: 2500000, currency: "INR" },
-  },
-  {
-    title: "AI/ML Engineer",
-    description: "Join our AI team to build machine learning models for document processing, computer vision, and predictive analytics. Experience with Python, TensorFlow, and PyTorch required.",
-    datePosted: "2026-11-05",
-    employmentType: "FULL_TIME",
-    location: "Bangalore, India",
-    salary: { min: 1800000, max: 3000000, currency: "INR" },
-  },
-  {
-    title: "Product Manager",
-    description: "Lead product strategy and roadmap for our fleet management and enterprise solutions. Work closely with engineering, design, and customers to deliver exceptional products.",
-    datePosted: "2026-11-10",
-    employmentType: "FULL_TIME",
-    location: "Bangalore, India",
-    salary: { min: 2000000, max: 3500000, currency: "INR" },
-  },
-  {
-    title: "UI/UX Designer",
-    description: "Create beautiful and intuitive user experiences for our web and mobile applications. Proficiency in Figma, design systems, and user research required.",
-    datePosted: "2026-11-12",
-    employmentType: "FULL_TIME",
-    location: "Bangalore, India",
-    salary: { min: 1200000, max: 2000000, currency: "INR" },
-  },
-  {
-    title: "DevOps Engineer",
-    description: "Build and maintain CI/CD pipelines, cloud infrastructure on AWS/GCP, and ensure high availability of our production systems. Kubernetes and Terraform experience preferred.",
-    datePosted: "2026-11-15",
-    employmentType: "FULL_TIME",
-    location: "Bangalore, India",
-    salary: { min: 1600000, max: 2800000, currency: "INR" },
-  },
-];
+const CareersPage = async () => {
+  // Fetch careers from WordPress CMS
+  const careers = await getAllCareers();
 
-const CareersPage = () => {
   const breadcrumbs = [
     { name: "Home", url: "/" },
     { name: "Careers", url: "/careers" },
   ];
 
-  // Generate JobPosting schemas for each opening
-  const jobPostingSchemas = jobOpenings.map((job) =>
+  // Generate JobPosting schemas for each opening from WordPress
+  const jobPostingSchemas = careers.map((career) =>
     generateJobPostingSchema({
-      title: job.title,
-      description: job.description,
-      datePosted: job.datePosted,
-      employmentType: job.employmentType,
-      location: job.location,
-      salary: job.salary,
+      title: career.title,
+      description: career.description,
+      datePosted: career.datePosted,
+      employmentType: career.type === "Full-time" ? "FULL_TIME" : 
+                      career.type === "Part-time" ? "PART_TIME" :
+                      career.type === "Contract" ? "CONTRACTOR" :
+                      career.type === "Remote" ? "FULL_TIME" : "FULL_TIME",
+      location: career.location,
+      salary: career.salaryRange ? {
+        min: 0,
+        max: 0,
+        currency: "INR",
+      } : undefined,
     })
   );
 
@@ -114,7 +81,7 @@ const CareersPage = () => {
     <>
       <JsonLd data={pageSchemas} />
       <CareersHero />
-      <CareersOpenings />
+      <CareersOpenings careers={careers} />
       <CareersPerks />
       <CareersCTA />
       <Locations />

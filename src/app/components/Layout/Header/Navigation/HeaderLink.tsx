@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { HeaderItem } from "../../../../types/menu";
@@ -19,6 +19,18 @@ const HeaderLink: React.FC<{ item: HeaderItem }> = ({ item }) => {
     setMenuOpen(false);
   };
 
+  // Close menu on scroll
+  useEffect(() => {
+    const handleScroll = () => {
+      if (menuOpen) {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [menuOpen]);
+
   const path = usePathname();
   const isActive = item.href === path || path.startsWith(`/${item.label.toLowerCase()}`);
   const hasDropdown = item.megaMenu || item.submenu;
@@ -31,7 +43,7 @@ const HeaderLink: React.FC<{ item: HeaderItem }> = ({ item }) => {
     >
       <Link
         href={item.href}
-        className={`flex items-center gap-1.5 text-[15px] font-medium tracking-[-0.1px] py-2 transition-colors duration-200 ${
+        className={`flex items-center gap-1.5 text-[14px] font-medium tracking-[-0.1px] py-2 transition-colors duration-200 ${
           isActive
             ? "text-primary"
             : "text-gray-700 hover:text-primary"
@@ -73,7 +85,7 @@ const HeaderLink: React.FC<{ item: HeaderItem }> = ({ item }) => {
       {/* Simple Dropdown (fallback for items without megaMenu) */}
       {item.submenu && !item.megaMenu && (
         <div
-          className={`absolute left-1/2 -translate-x-1/2 pt-4 transition-all duration-200 ${
+          className={`absolute left-1/2 -translate-x-1/2 pt-4 transition-all duration-200 z-[100] ${
             menuOpen
               ? "opacity-100 visible translate-y-0"
               : "opacity-0 invisible -translate-y-2"

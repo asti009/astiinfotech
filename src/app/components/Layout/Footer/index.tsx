@@ -16,31 +16,26 @@ const Footer: FC = () => {
     { name: "Free AI Consulting", href: "/contact" },
   ];
 
-  const technologiesLeft = [
-    { name: "AI", href: "/technologies/ai" },
-    { name: "Android", href: "/technologies/android" },
-    { name: "Python", href: "/technologies/python" },
-    { name: "Next.js", href: "/technologies/nextjs" },
-    { name: "Node.js", href: "/technologies/nodejs" },
-    { name: "Golang", href: "/technologies/golang" },
+  const productsLeft = [
+    { name: "IMPRINT", href: "/solutions/imprint" },
+    { name: "AFM", href: "/solutions/afm" },
+    { name: "TRAKOM", href: "/solutions/trakom" },
+    { name: "DialTM", href: "/solutions/dialtm" },
   ];
 
-  const technologiesRight = [
-    { name: "iOS", href: "/technologies/ios" },
-    { name: ".NET", href: "/technologies/dotnet" },
-    { name: "React Native", href: "/technologies/react-native" },
-    { name: "Flutter", href: "/technologies/flutter" },
-    { name: "NestJS", href: "/technologies/nestjs" },
-    { name: "Laravel", href: "/technologies/laravel" },
+  const productsRight = [
+    { name: "Video KYC", href: "/solutions/video-kyc" },
+    { name: "Asti AI", href: "/asti-ai" },
+    { name: "All Solutions", href: "/solutions" },
   ];
 
   const quickLinks = [
-    { name: "Press Releases", href: "/resources/press-releases" },
+    { name: "About Us", href: "/about" },
     { name: "Case Studies", href: "/resources/case-studies" },
-    { name: "Open Source", href: "/resources/open-source" },
-    { name: "Testimonials", href: "/testimonials" },
-    { name: "Developer Resources", href: "/resources/developer" },
-    { name: "AI Accelerators", href: "/resources/ai-accelerators" },
+    { name: "Blog", href: "/blogs" },
+    { name: "Careers", href: "/careers" },
+    { name: "FAQs", href: "/resources/faqs" },
+    { name: "Contact", href: "/contact" },
   ];
 
   const socialLinks = [
@@ -138,14 +133,14 @@ const Footer: FC = () => {
             </ul>
           </div>
 
-          {/* Technologies Column */}
+          {/* Our Products Column */}
           <div className="col-span-6 md:col-span-3 lg:col-span-4">
             <h4 className="text-sm font-semibold text-black mb-5">
-              Technologies
+              Our Products
             </h4>
             <div className="grid grid-cols-2 gap-x-8">
               <ul className="space-y-3">
-                {technologiesLeft.map((item, index) => (
+                {productsLeft.map((item, index) => (
                   <li key={index}>
                     <Link
                       href={item.href}
@@ -157,7 +152,7 @@ const Footer: FC = () => {
                 ))}
               </ul>
               <ul className="space-y-3">
-                {technologiesRight.map((item, index) => (
+                {productsRight.map((item, index) => (
                   <li key={index}>
                     <Link
                       href={item.href}

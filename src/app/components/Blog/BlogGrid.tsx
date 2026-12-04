@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { Blog } from "@/app/types/blog";
 import BlogCard from "./BlogCard";
 
@@ -8,20 +8,31 @@ interface BlogGridProps {
   posts: Blog[];
 }
 
-const categories = [
-  "All",
-  "Technology",
-  "Design",
-  "Development",
-  "Mobile",
-  "AI & ML",
-];
-
 const BlogGrid = ({ posts }: BlogGridProps) => {
   const [activeCategory, setActiveCategory] = useState("All");
 
-  const featuredPost = posts[0];
-  const regularPosts = posts.slice(1);
+  // Extract unique categories from posts
+  const categories = useMemo(() => {
+    const uniqueCategories = new Set<string>();
+    uniqueCategories.add("All");
+    posts.forEach((post) => {
+      if (post.category) {
+        uniqueCategories.add(post.category);
+      }
+    });
+    return Array.from(uniqueCategories);
+  }, [posts]);
+
+  // Filter posts by category
+  const filteredPosts = useMemo(() => {
+    if (activeCategory === "All") {
+      return posts;
+    }
+    return posts.filter((post) => post.category === activeCategory);
+  }, [posts, activeCategory]);
+
+  const featuredPost = filteredPosts[0];
+  const regularPosts = filteredPosts.slice(1);
 
   return (
     <section className="bg-gray-50 py-16">
