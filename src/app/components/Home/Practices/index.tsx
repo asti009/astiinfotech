@@ -12,7 +12,7 @@ const practices = [
     description:
       "From AI strategy to production-grade LLM integration, autonomous agents, and intelligent workflows - we take AI from experiment to enterprise.",
     tags: ["Agentic AI", "ML Model Development", "AI Pods", "Digital Transformation", "AI Strategies", "Artificial Intelligence", "AI Developer"],
-    link: "/solutions/ai-intelligent-systems",
+    link: "/services",
   },
   {
     number: "02",
@@ -21,7 +21,7 @@ const practices = [
     description:
       "From idea to prototype to production - we build products at AI speed with the engineering discipline that makes them last.",
     tags: ["Prototype to Production", "AI Native Engineering", "Fractional Engineering Team", "Code Quality", "Engineering Excellence", "Scaling MVP to Market", "Product Studio AI Era"],
-    link: "/solutions/product-engineering",
+    link: "/services",
   },
   {
     number: "03",
@@ -30,7 +30,7 @@ const practices = [
     description:
       "We re-architect legacy systems for AI-readiness, scale, and speed - then stay to manage and evolve them.",
     tags: ["App Modernization", "Data & Integration Modernization", "Process & Delivery Transformation", "Cloud & Infrastructure Modernization", "Performance & Security"],
-    link: "/solutions/enterprise-modernization",
+    link: "/services",
   },
   {
     number: "04",
@@ -39,7 +39,7 @@ const practices = [
     description:
       "We bring engineering, design, and strategy on the same page - ensuring your customer experiences build trust, deliver measurable business outcomes, and work at scale.",
     tags: ["Discovery & Experience Strategy", "Product & Digital Experience Design", "Migration Legacy UX to Modern CX", "AI-Powered & Agentic Experience Design", "Design System & CX Consistency", "Ongoing CX & Design Retainers"],
-    link: "/solutions/digital-experience",
+    link: "/services",
   },
 ];
 

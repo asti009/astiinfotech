@@ -1,6 +1,7 @@
 import { Metadata } from "next";
+import { Suspense } from "react";
 import { BlogHero, BlogGrid } from "@/app/components/Blog";
-import { getAllBlogPosts } from "@/lib/wordpress";
+import { getBlogPostsPaginated } from "@/lib/wordpress";
 import JsonLd from "@/app/components/SEO/JsonLd";
 import { generateBreadcrumbSchema } from "@/lib/seo/schema";
 import { siteConfig } from "@/lib/seo/config";
@@ -67,9 +68,17 @@ function generateBlogListingSchema(posts: any[]) {
   };
 }
 
-const Blog = async () => {
-  // Fetch posts from WordPress CMS
-  const posts = await getAllBlogPosts();
+interface BlogPageProps {
+  searchParams: Promise<{ page?: string }>;
+}
+
+const Blog = async ({ searchParams }: BlogPageProps) => {
+  const params = await searchParams;
+  const currentPage = parseInt(params.page || "1", 10);
+  const postsPerPage = 12;
+
+  // Fetch paginated posts from WordPress CMS
+  const { posts, totalPages, totalPosts } = await getBlogPostsPaginated(currentPage, postsPerPage);
 
   const breadcrumbs = [
     { name: "Home", url: "/" },
@@ -85,7 +94,14 @@ const Blog = async () => {
     <>
       <JsonLd data={pageSchemas} />
       <BlogHero />
-      <BlogGrid posts={posts} />
+      <Suspense fallback={<div className="py-16 text-center">Loading...</div>}>
+        <BlogGrid 
+          posts={posts} 
+          totalPages={totalPages} 
+          currentPage={currentPage}
+          totalPosts={totalPosts}
+        />
+      </Suspense>
       <Locations />
     </>
   );

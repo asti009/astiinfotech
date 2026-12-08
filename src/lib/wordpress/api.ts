@@ -14,6 +14,16 @@ const WP_API_URL =
 const REVALIDATE_TIME = 300;
 
 /**
+ * Paginated response type
+ */
+export interface PaginatedBlogResponse {
+  posts: Blog[];
+  totalPosts: number;
+  totalPages: number;
+  currentPage: number;
+}
+
+/**
  * Strip HTML tags from string
  */
 function stripHtml(html: string): string {
@@ -82,7 +92,43 @@ function transformCareer(post: WPCareer): Career {
 // ============ Blog API Functions ============
 
 /**
- * Fetch all blog posts from WordPress
+ * Fetch blog posts with pagination from WordPress
+ */
+export async function getBlogPostsPaginated(
+  page: number = 1,
+  perPage: number = 12
+): Promise<PaginatedBlogResponse> {
+  try {
+    const response = await fetch(
+      `${WP_API_URL}/posts?_embed&page=${page}&per_page=${perPage}&status=publish`,
+      {
+        next: { revalidate: REVALIDATE_TIME },
+      }
+    );
+
+    if (!response.ok) {
+      console.error("Failed to fetch posts:", response.status);
+      return { posts: [], totalPosts: 0, totalPages: 0, currentPage: page };
+    }
+
+    const totalPosts = parseInt(response.headers.get("X-WP-Total") || "0", 10);
+    const totalPages = parseInt(response.headers.get("X-WP-TotalPages") || "0", 10);
+
+    const posts: WPPost[] = await response.json();
+    return {
+      posts: posts.map(transformPost),
+      totalPosts,
+      totalPages,
+      currentPage: page,
+    };
+  } catch (error) {
+    console.error("Error fetching blog posts:", error);
+    return { posts: [], totalPosts: 0, totalPages: 0, currentPage: page };
+  }
+}
+
+/**
+ * Fetch all blog posts from WordPress (legacy - returns all posts up to limit)
  */
 export async function getAllBlogPosts(
   page: number = 1,
@@ -141,22 +187,37 @@ export async function getBlogPostBySlug(slug: string): Promise<Blog | null> {
 
 /**
  * Get all blog post slugs (for static generation)
+ * Fetches all pages to handle more than 100 posts
+ * Uses smaller batch size to avoid timeout
  */
 export async function getAllBlogSlugs(): Promise<string[]> {
   try {
-    const response = await fetch(
-      `${WP_API_URL}/posts?per_page=100&status=publish&_fields=slug`,
-      {
-        next: { revalidate: REVALIDATE_TIME },
-      }
-    );
+    const allSlugs: string[] = [];
+    let page = 1;
+    let hasMore = true;
 
-    if (!response.ok) {
-      return [];
+    while (hasMore) {
+      const response = await fetch(
+        `${WP_API_URL}/posts?per_page=50&page=${page}&status=publish&_fields=slug`,
+        {
+          next: { revalidate: REVALIDATE_TIME },
+        }
+      );
+
+      if (!response.ok) {
+        break;
+      }
+
+      const totalPages = parseInt(response.headers.get("X-WP-TotalPages") || "1", 10);
+      const posts: { slug: string }[] = await response.json();
+      
+      allSlugs.push(...posts.map((post) => post.slug));
+      
+      hasMore = page < totalPages;
+      page++;
     }
 
-    const posts: { slug: string }[] = await response.json();
-    return posts.map((post) => post.slug);
+    return allSlugs;
   } catch (error) {
     console.error("Error fetching blog slugs:", error);
     return [];

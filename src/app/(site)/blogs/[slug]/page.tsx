@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getAllBlogPosts, getBlogPostBySlug, getAllBlogSlugs } from "@/lib/wordpress";
+import { getBlogPostBySlug, getAllBlogPosts } from "@/lib/wordpress";
 import {
   BlogDetailHeader,
   BlogDetailCover,
@@ -15,11 +15,18 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
-// Generate static paths for all blog posts at build time (SEO optimization)
+// Use dynamic rendering with revalidation instead of static generation
+// This avoids building 246+ pages at build time
+export const dynamicParams = true;
+export const revalidate = 300; // Revalidate every 5 minutes
+
+// Only generate a few popular/recent posts at build time
 export async function generateStaticParams() {
-  const slugs = await getAllBlogSlugs();
-  return slugs.map((slug) => ({
-    slug: slug,
+  // Generate only the first 10 posts at build time
+  // Other pages will be generated on-demand with ISR
+  const recentPosts = await getAllBlogPosts(1, 10);
+  return recentPosts.map((post) => ({
+    slug: post.slug,
   }));
 }
 
@@ -83,18 +90,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Post({ params }: Props) {
   const { slug } = await params;
   
-  // Fetch the specific post and all posts in parallel
-  const [post, allPosts] = await Promise.all([
-    getBlogPostBySlug(slug),
-    getAllBlogPosts(),
-  ]);
+  // Fetch the specific post
+  const post = await getBlogPostBySlug(slug);
 
   if (!post) {
     notFound();
   }
 
-  // Get related posts (exclude current post)
-  const relatedPosts = allPosts.filter((p) => p.slug !== slug).slice(0, 3);
+  // Fetch only a few recent posts for related section (not all posts)
+  const recentPosts = await getAllBlogPosts(1, 6);
+  const relatedPosts = recentPosts.filter((p) => p.slug !== slug).slice(0, 3);
 
   const pageImage = post.coverImage?.startsWith("http")
     ? post.coverImage
@@ -131,7 +136,7 @@ export default async function Post({ params }: Props) {
       />
       <BlogDetailCover coverImage={post.coverImage} title={post.title} />
       {/* WordPress returns HTML content directly, no need to convert */}
-      <BlogDetailContent content={post.content || ""} />
+      <BlogDetailContent content={post.content || ""} tags={post.tags || []} />
       <RelatedPosts posts={relatedPosts} />
     </>
   );
