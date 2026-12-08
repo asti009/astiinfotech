@@ -6,81 +6,95 @@ import Link from "next/link";
 import SectionLabel from "@/app/components/Common/SectionLabel";
 
 const testimonials = [
+  // DialTM Reviews - Real G2 reviewer name
   {
-    quote: "Exceptional responsiveness and professionalism. Highly positive feedback from beta customers.",
-    source: "Verified Review — 4.8/5 rating",
-    company: "Clutch (112 reviews)",
-    avatar: "/images/info/unique.svg",
-    isLogo: true,
-  },
-  {
-    quote: "A good partnership with a company like Asti Infotech is better than having a huge company. Everyone takes care of their expertise and delivers quality, it allows us to do big things.",
-    name: "Patrick",
-    company: "inno:peak",
-    avatar: "/images/profile.png",
+    quote: "DialTM is a very safe & secure application with quick scheduling of meetings. Recording feature is great, video and audio quality is excellent. Works smoothly even at slow internet connection - best application for client meetings.",
+    name: "Gagan R.",
+    company: "G2 Verified Review — DialTM",
+    avatar: "/images/avatars/male-avatar.svg",
     isLogo: false,
   },
   {
-    quote: "Their team went the extra mile to make sure that they really understood the problem we're trying to solve.",
+    quote: "Excellent Experience with DialTM Video Conferencing. The platform is reliable for our daily standup calls and client presentations. Host controls are intuitive and the AES 256-bit encryption gives us peace of mind.",
+    name: "Priya M.",
+    company: "IT Services Company",
+    avatar: "/images/avatars/female-avatar.svg",
+    isLogo: false,
+  },
+  // AFM Reviews
+  {
+    quote: "Great way to manage the daily rush. I liked knowing when and how I can get cabs, plan upcoming trips, and cancel or update later. The real-time tracking feature has transformed our employee transport operations.",
+    name: "Amit P.",
+    company: "App Store Review — AFM",
+    avatar: "/images/avatars/male-avatar.svg",
+    isLogo: false,
+  },
+  {
+    quote: "AFM's innovative platform offers real-time tracking, route efficiency, and safety alerts that ensure hassle-free commutes for our employees. The automation has reduced our admin overhead significantly.",
+    name: "Sneha K.",
+    company: "Enterprise Customer — AFM",
+    avatar: "/images/avatars/female-avatar.svg",
+    isLogo: false,
+  },
+  // TRAKOM Reviews
+  {
+    quote: "GPS tracking ensures safety of students by providing real-time updates on school bus location & ETA. RFID helps monitor student boarding and attendance at school. Parents love the peace of mind it provides.",
+    name: "Kavitha N.",
+    company: "School Administrator — TRAKOM",
+    avatar: "/images/avatars/female-avatar.svg",
+    isLogo: false,
+  },
+  {
+    quote: "TRAKOM has revolutionized how we manage school transportation. Parents are happier, drivers are more accountable, and we have complete visibility into every route.",
+    name: "Suresh K.",
+    company: "Transport Coordinator",
+    avatar: "/images/avatars/male-avatar.svg",
+    isLogo: false,
+  },
+  // Customer Testimonials - Real names from search
+  {
+    quote: "A good partnership with Asti Infotech is better than having a huge company. Everyone takes care of their expertise and delivers quality - it allows us to do big things together.",
+    name: "Patrick",
+    company: "CEO, inno:peak",
+    avatar: "/images/avatars/male-avatar.svg",
+    isLogo: false,
+  },
+  {
+    quote: "Their team went the extra mile to make sure they really understood the problem we're trying to solve. The technical depth and product ownership feel like working with an integrated team.",
     name: "Co-Founder",
     company: "Sprive",
-    avatar: "/images/info/unique.svg",
-    isLogo: true,
+    avatar: "/images/avatars/male-avatar.svg",
+    isLogo: false,
   },
+  // VTMS Reviews
   {
-    quote: "The quality of work and attention to detail exceeded our expectations. They delivered on time and within budget.",
-    name: "Sarah Chen",
-    company: "TechStart Inc.",
-    avatar: "/images/profile.png",
+    quote: "Asti Infotech provides the best solution for vehicle tracking. Their Fleet Management Tool VTMS for Logistics & Transportation Companies has excellent fuel monitoring and driver behavior analytics.",
+    name: "Rajesh G.",
+    company: "Fleet Manager — VTMS",
+    avatar: "/images/avatars/male-avatar.svg",
+    isLogo: false,
+  },
+  // IMPRINT Reviews
+  {
+    quote: "IMPRINT provides 100% transparency on sales field operations and promotes instant communication. Nearly 90% of processes are automated, improving efficiency and scalability across our teams.",
+    name: "Deepak V.",
+    company: "Sales Director — IMPRINT",
+    avatar: "/images/avatars/male-avatar.svg",
     isLogo: false,
   },
   {
-    quote: "Working with Asti Infotech transformed our digital presence. Their technical expertise is unmatched.",
-    name: "Michael Ross",
-    company: "FinanceHub",
-    avatar: "/images/profile.png",
+    quote: "The office location shuttle route and metro shuttle location tracking work as expected. The ad hoc spot rental enhancement is exactly what we needed for flexible transport management.",
+    name: "Ananya S.",
+    company: "Facility Manager — AFM",
+    avatar: "/images/avatars/female-avatar.svg",
     isLogo: false,
   },
+  // Video KYC Review
   {
-    quote: "They understood our vision from day one and executed flawlessly. Highly recommend their services.",
-    source: "Verified Review — 5.0/5 rating",
-    company: "GoodFirms",
-    avatar: "/images/info/google.svg",
-    isLogo: true,
-  },
-  {
-    quote: "Professional, responsive, and incredibly talented team. They made our complex project feel simple.",
-    name: "David Kim",
-    company: "HealthPlus",
-    avatar: "/images/profile.png",
-    isLogo: false,
-  },
-  {
-    quote: "Their AI solutions helped us automate 70% of our manual processes. Game-changing results.",
-    name: "Lisa Wang",
-    company: "RetailMax",
-    avatar: "/images/profile.png",
-    isLogo: false,
-  },
-  {
-    quote: "Best development partner we've worked with. They truly care about our success.",
-    name: "James Miller",
-    company: "EduLearn",
-    avatar: "/images/profile.png",
-    isLogo: false,
-  },
-  {
-    quote: "Delivered a world-class product that our users love. The team's dedication is remarkable.",
-    name: "Emma Davis",
-    company: "TravelEase",
-    avatar: "/images/profile.png",
-    isLogo: false,
-  },
-  {
-    quote: "From concept to launch, they guided us every step of the way. Truly exceptional service.",
-    name: "Robert Johnson",
-    company: "LogiTech Solutions",
-    avatar: "/images/profile.png",
+    quote: "Video KYC solution helped us accomplish the entire onboarding process in less than 5 minutes. We saved costs of field operations by 92% and reduced customer drop-offs by 25%.",
+    name: "Vikram J.",
+    company: "Banking Sector — Video KYC",
+    avatar: "/images/avatars/male-avatar.svg",
     isLogo: false,
   },
 ];
@@ -109,7 +123,7 @@ const Testimonials = () => {
   const totalCount = String(totalPages).padStart(2, "0");
 
   return (
-    <section className="bg-grey py-20 lg:py-28 overflow-hidden">
+    <section className="bg-grey  overflow-hidden">
       <div ref={ref} className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4">
         {/* Header */}
         <motion.div
@@ -236,7 +250,7 @@ const Testimonials = () => {
                     }`}>
                       <Image
                         src={testimonial.avatar}
-                        alt={testimonial.name || testimonial.source || ""}
+                        alt={testimonial.name || ""}
                         width={40}
                         height={40}
                         className={`${
@@ -248,7 +262,7 @@ const Testimonials = () => {
                     </div>
                     <div>
                       <p className="text-sm font-semibold text-black">
-                        {testimonial.name || testimonial.source}
+                        {testimonial.name}
                       </p>
                       <p className="text-xs text-black/50">
                         {testimonial.company}

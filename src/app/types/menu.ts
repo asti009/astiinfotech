@@ -14,12 +14,15 @@ export type SimpleMegaMenuItem = {
   title: string;
   description: string;
   href: string;
+  isNew?: boolean;
+  external?: boolean;
 };
 
 export type HeaderItem = {
   label: string;
   href: string;
   highlight?: boolean;
+  external?: boolean;
   submenu?: SubmenuItem[];
   megaMenu?: {
     layout?: "default" | "simple"; // simple = 2-column grid like About menu

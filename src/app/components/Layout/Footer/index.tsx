@@ -7,45 +7,47 @@ import { Icon } from "@iconify/react";
 const Footer: FC = () => {
   const [email, setEmail] = useState("");
 
-  const services = [
-    { name: "Mobile App Development", href: "/services/mobile-app-development" },
-    { name: "Web App Development", href: "/services/web-app-development" },
-    { name: "AI Development", href: "/services/ai-development" },
-    { name: "Software Development", href: "/services/software-development" },
-    { name: "Offshore Development", href: "/services/offshore-development" },
-    { name: "Free AI Consulting", href: "/contact" },
+  const solutions = [
+    { name: "AFM - Employee Transport", href: "/solutions/afm" },
+    { name: "IMPRINT AI", href: "/solutions/imprint" },
+    { name: "TRAKOM - School Bus Tracking", href: "/solutions/trakom" },
+    { name: "DialTM - Video Conferencing", href: "/solutions/dialtm" },
+    { name: "Workspace Management", href: "/solutions/workspace" },
+    { name: "AI Assist", href: "https://imprintai.astiinfotech.com/chat", external: true },
+    // { name: "All Solutions", href: "/solutions" },
   ];
 
-  const productsLeft = [
-    { name: "IMPRINT", href: "/solutions/imprint" },
-    { name: "AFM", href: "/solutions/afm" },
-    { name: "TRAKOM", href: "/solutions/trakom" },
-    { name: "DialTM", href: "/solutions/dialtm" },
+  const industries = [
+    { name: "Healthcare", href: "/industries/healthcare" },
+    { name: "Education", href: "/industries/education" },
+    { name: "Banking & Finance", href: "/industries/banking-finance" },
+    { name: "E-Commerce", href: "/industries/ecommerce" },
+    { name: "Logistics & Transport", href: "/industries/logistics" },
+    // { name: "Manufacturing", href: "/industries/manufacturing" },
+    // { name: "All Industries", href: "/industries" },
   ];
 
-  const productsRight = [
-    { name: "Video KYC", href: "/solutions/video-kyc" },
-    { name: "Asti AI", href: "/asti-ai" },
-    { name: "All Solutions", href: "/solutions" },
-  ];
-
-  const quickLinks = [
+  const company = [
     { name: "About Us", href: "/about" },
-    { name: "Case Studies", href: "/resources/case-studies" },
-    { name: "Blog", href: "/blogs" },
+    { name: "Our Culture", href: "/about/culture" },
+    { name: "Our Team", href: "/about/team" },
     { name: "Careers", href: "/careers" },
+    { name: "Contact Us", href: "/contact" },
+  ];
+
+  const resources = [
+    { name: "Blog", href: "/blogs" },
+    { name: "Case Studies", href: "/resources/case-studies" },
     { name: "FAQs", href: "/resources/faqs" },
-    { name: "Contact", href: "/contact" },
+    { name: "Testimonials", href: "/testimonials" },
   ];
 
   const socialLinks = [
-    { icon: "ri:linkedin-fill", href: "https://linkedin.com", label: "LinkedIn" },
-    { icon: "ri:twitter-x-fill", href: "https://twitter.com", label: "X (Twitter)" },
-    { icon: "ri:youtube-fill", href: "https://youtube.com", label: "YouTube" },
-    { icon: "ri:instagram-line", href: "https://instagram.com", label: "Instagram" },
-    { icon: "ri:discord-fill", href: "https://discord.com", label: "Discord" },
-    { icon: "ri:github-fill", href: "https://github.com", label: "GitHub" },
-    { icon: "ri:facebook-fill", href: "https://facebook.com", label: "Facebook" },
+    { icon: "ri:linkedin-fill", href: "https://www.linkedin.com/company/asti-infotech-pvt-ltd", label: "LinkedIn" },
+    // { icon: "ri:twitter-x-fill", href: "https://twitter.com/astiinfotech", label: "X (Twitter)" },
+    { icon: "ri:youtube-fill", href: "https://youtube.com/@astiinfotech", label: "YouTube" },
+    { icon: "ri:instagram-line", href: "https://instagram.com/astiinfotech", label: "Instagram" },
+    { icon: "ri:facebook-fill", href: "https://www.facebook.com/astiinfotech1/", label: "Facebook" },
   ];
 
   const handleSubscribe = (e: React.FormEvent) => {
@@ -59,10 +61,10 @@ const Footer: FC = () => {
     <footer className="bg-grey">
       {/* Main Footer */}
       <div className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4 py-12 lg:py-16">
-        <div className="grid grid-cols-12 gap-8 lg:gap-12">
+        <div className="grid grid-cols-12 gap-8 lg:gap-10">
           
           {/* Logo & Social Column */}
-          <div className="col-span-12 md:col-span-6 lg:col-span-3">
+          <div className="col-span-12 lg:col-span-3">
             {/* Logo */}
             <Link href="/" className="inline-block mb-4">
               <Image
@@ -96,12 +98,12 @@ const Footer: FC = () => {
             </div>
 
             {/* Subscribe Form */}
-            <form onSubmit={handleSubscribe} className="relative">
+            {/* <form onSubmit={handleSubscribe} className="relative">
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Subscribe"
+                placeholder="Subscribe to newsletter"
                 className="w-full h-11 pl-4 pr-12 text-sm bg-white border border-black/10 rounded-lg focus:outline-none focus:border-black/30 transition-colors"
               />
               <button
@@ -111,16 +113,37 @@ const Footer: FC = () => {
               >
                 <Icon icon="tabler:arrow-right" width="16" height="16" />
               </button>
-            </form>
+            </form> */}
           </div>
 
-          {/* Our Services Column */}
+          {/* Solutions Column */}
           <div className="col-span-6 md:col-span-3 lg:col-span-2">
             <h4 className="text-sm font-semibold text-black mb-5">
-              Our Services
+              Solutions
             </h4>
             <ul className="space-y-3">
-              {services.map((item, index) => (
+              {solutions.map((item, index) => (
+                <li key={index}>
+                  <Link
+                    href={item.href}
+                    target={item.external ? "_blank" : undefined}
+                    rel={item.external ? "noopener noreferrer" : undefined}
+                    className="text-sm text-black/60 hover:text-black transition-colors"
+                  >
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Industries Column */}
+          <div className="col-span-6 md:col-span-3 lg:col-span-2">
+            <h4 className="text-sm font-semibold text-black mb-5">
+              Industries
+            </h4>
+            <ul className="space-y-3">
+              {industries.map((item, index) => (
                 <li key={index}>
                   <Link
                     href={item.href}
@@ -133,56 +156,53 @@ const Footer: FC = () => {
             </ul>
           </div>
 
-          {/* Our Products Column */}
-          <div className="col-span-6 md:col-span-3 lg:col-span-4">
+          {/* Company Column */}
+          <div className="col-span-6 md:col-span-3 lg:col-span-2">
             <h4 className="text-sm font-semibold text-black mb-5">
-              Our Products
+              Company
             </h4>
-            <div className="grid grid-cols-2 gap-x-8">
-              <ul className="space-y-3">
-                {productsLeft.map((item, index) => (
-                  <li key={index}>
-                    <Link
-                      href={item.href}
-                      className="text-sm text-black/60 hover:text-black transition-colors"
-                    >
-                      {item.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <ul className="space-y-3">
-                {productsRight.map((item, index) => (
-                  <li key={index}>
-                    <Link
-                      href={item.href}
-                      className="text-sm text-black/60 hover:text-black transition-colors"
-                    >
-                      {item.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+            <ul className="space-y-3">
+              {company.map((item, index) => (
+                <li key={index}>
+                  <Link
+                    href={item.href}
+                    className="text-sm text-black/60 hover:text-black transition-colors"
+                  >
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Resources Column */}
+          <div className="col-span-6 md:col-span-3 lg:col-span-3">
+            <h4 className="text-sm font-semibold text-black mb-5">
+              Resources
+            </h4>
+            <ul className="space-y-3">
+              {resources.map((item, index) => (
+                <li key={index}>
+                  <Link
+                    href={item.href}
+                    className="text-sm text-black/60 hover:text-black transition-colors"
+                  >
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            {/* CTA Button */}
+            <div className="mt-6">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 bg-black text-white text-sm font-medium px-4 py-2.5 rounded-lg hover:bg-primary transition-colors"
+              >
+                Get in Touch
+                <Icon icon="tabler:arrow-right" width="16" height="16" />
+              </Link>
             </div>
-          </div>
-
-          {/* Quick Links Column */}
-          <div className="col-span-6 md:col-span-6 lg:col-span-3">
-            <h4 className="text-sm font-semibold text-black mb-5">
-              Quick Links
-            </h4>
-            <ul className="space-y-3">
-              {quickLinks.map((item, index) => (
-                <li key={index}>
-                  <Link
-                    href={item.href}
-                    className="text-sm text-black/60 hover:text-black transition-colors"
-                  >
-                    {item.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </div>
@@ -194,45 +214,26 @@ const Footer: FC = () => {
             
             {/* Copyright */}
             <div>
-              <p className="text-xs text-black/40 mb-1">Copyright</p>
               <p className="text-sm text-black/60">
-                {new Date().getFullYear()} © Asti Infotech. All rights reserved.
+                © {new Date().getFullYear()} Asti Infotech. All rights reserved.
               </p>
             </div>
 
             {/* Legal Links */}
-            <div>
-              <p className="text-xs text-black/40 mb-1">Legal</p>
-              <div className="flex flex-wrap items-center gap-4 text-sm">
-                <Link
-                  href="/privacy-policy"
-                  className="text-black/60 hover:text-black transition-colors"
-                >
-                  Privacy Policy
-                </Link>
-                <Link
-                  href="/terms-conditions"
-                  className="text-black/60 hover:text-black transition-colors"
-                >
-                  Terms & Conditions
-                </Link>
-                <Link
-                  href="/financial-reports"
-                  className="text-black/60 hover:text-black transition-colors"
-                >
-                  Financial Reports
-                </Link>
-              </div>
-            </div>
-
-            {/* Language Selector */}
-            <div>
-              <p className="text-xs text-black/40 mb-1">Language</p>
-              <button className="flex items-center gap-2 text-sm text-black/60 hover:text-black transition-colors">
-                <Icon icon="tabler:world" width="16" height="16" />
-                Global
-                <Icon icon="tabler:chevron-down" width="14" height="14" />
-              </button>
+            <div className="flex flex-wrap items-center gap-4 text-sm">
+              <Link
+                href="/privacy-policy"
+                className="text-black/60 hover:text-black transition-colors"
+              >
+                Privacy Policy
+              </Link>
+              <span className="text-black/20">|</span>
+              <Link
+                href="/terms-conditions"
+                className="text-black/60 hover:text-black transition-colors"
+              >
+                Terms & Conditions
+              </Link>
             </div>
           </div>
         </div>

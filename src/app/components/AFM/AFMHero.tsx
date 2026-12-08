@@ -5,10 +5,11 @@ import Link from "next/link";
 import { Icon } from "@iconify/react";
 
 const stats = [
-  { value: "500+", label: "Enterprises Trust Us" },
-  { value: "50K+", label: "Employees Managed" },
-  { value: "98%", label: "Client Satisfaction" },
-  { value: "24/7", label: "Support Available" },
+  { value: "16+", label: "Cities" },
+  { value: "40K+", label: "Users" },
+  { value: "65+", label: "Clients" },
+  { value: "5,000+", label: "Trips Per Day" },
+  { value: "1,000+", label: "Vehicles" },
 ];
 
 const AFMHero = () => {
@@ -41,19 +42,20 @@ const AFMHero = () => {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Left Content */}
           <div className="max-w-xl">
-            <div className="inline-flex items-center rounded-md gap-2 bg-primary/5 border border-primary/10  px-4 py-2 mb-6">
+            <div className="inline-flex items-center rounded-md gap-2 bg-primary/5 border border-primary/10 px-4 py-2 mb-6">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-              <span className="text-sm font-medium text-primary">Enterprise Solution</span>
+              <span className="text-sm font-medium text-primary">Asti Fleet Management</span>
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-6">
-              Automated
-              <span className="block text-primary">Facility Management</span>
+              Employee Transport
+              <span className="block text-primary">Operations — Redefined!</span>
             </h1>
 
             <p className="text-lg lg:text-xl text-gray-600 mb-8 leading-relaxed">
-              A comprehensive enterprise platform that streamlines employee transport, meal management, 
-              desk booking, and facility operations — all from a single unified dashboard.
+              A comprehensive enterprise platform that streamlines employee transport operations with 
+              smart rostering, real-time tracking, automated compliance, and complete trip visibility — 
+              all from a single unified dashboard.
             </p>
 
             {/* CTA Buttons */}
@@ -87,9 +89,9 @@ const AFMHero = () => {
 
           {/* Right Content - Dashboard Preview */}
           <div className="relative">
-            <div className="absolute -inset-4 bg-gradient-to-br from-primary/20 via-primary/5 to-transparent rounded-3xl blur-2xl"></div>
+            <div className="absolute rounded-md blur-2xl"></div>
             
-            <div className="relative bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden">
+            <div className="relative bg-white rounded-md border border-gray-100 overflow-hidden">
               <div className="bg-gray-50 px-4 py-3 border-b border-gray-100 flex items-center gap-2">
                 <div className="flex gap-1.5">
                   <div className="w-3 h-3 rounded-full bg-red-400"></div>
@@ -109,33 +111,45 @@ const AFMHero = () => {
                     <div className="text-xs text-gray-500">Active Trips</div>
                   </div>
                   <div className="bg-gradient-to-br from-blue-100 to-blue-50 rounded-xl p-4">
-                    <Icon icon="mdi:food" className="w-8 h-8 text-blue-600 mb-2" />
+                    <Icon icon="mdi:account-group" className="w-8 h-8 text-blue-600 mb-2" />
                     <div className="text-2xl font-bold text-gray-900">1.2K</div>
-                    <div className="text-xs text-gray-500">Meals Today</div>
+                    <div className="text-xs text-gray-500">Employees</div>
                   </div>
                   <div className="bg-gradient-to-br from-green-100 to-green-50 rounded-xl p-4">
-                    <Icon icon="mdi:desk" className="w-8 h-8 text-green-600 mb-2" />
-                    <div className="text-2xl font-bold text-gray-900">89%</div>
-                    <div className="text-xs text-gray-500">Desk Occupied</div>
+                    <Icon icon="mdi:map-marker-check" className="w-8 h-8 text-green-600 mb-2" />
+                    <div className="text-2xl font-bold text-gray-900">98%</div>
+                    <div className="text-xs text-gray-500">On-Time</div>
                   </div>
                 </div>
 
                 <div className="bg-gray-50 rounded-xl p-4 mb-4">
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-sm font-medium text-gray-700">Weekly Overview</span>
-                    <span className="text-xs text-gray-400">Last 7 days</span>
+                    <span className="text-sm font-medium text-gray-700">Live Trip Status</span>
+                    <span className="text-xs text-gray-400">Real-time</span>
                   </div>
-                  <div className="flex items-end gap-2 h-24">
-                    {[40, 65, 45, 80, 55, 90, 70].map((height, i) => (
-                      <div key={i} className="flex-1 bg-gradient-to-t from-primary to-primary/60 rounded-t-md" style={{ height: `${height}%` }}></div>
-                    ))}
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-3">
+                      <div className="w-3 h-3 rounded-full bg-green-500 animate-pulse"></div>
+                      <span className="text-sm text-gray-600 flex-1">Route #TR-2847 - Whitefield</span>
+                      <span className="text-xs text-gray-400">ETA: 5m</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <div className="w-3 h-3 rounded-full bg-blue-500 animate-pulse"></div>
+                      <span className="text-sm text-gray-600 flex-1">Route #TR-1923 - Electronic City</span>
+                      <span className="text-xs text-gray-400">In Progress</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
+                      <span className="text-sm text-gray-600 flex-1">Route #TR-3056 - Marathahalli</span>
+                      <span className="text-xs text-gray-400">Scheduled</span>
+                    </div>
                   </div>
                 </div>
 
                 <div className="flex gap-2">
-                  <button className="flex-1 bg-gray-900 text-white text-xs font-medium py-2.5 rounded-lg">Book Transport</button>
-                  <button className="flex-1 bg-gray-100 text-gray-700 text-xs font-medium py-2.5 rounded-lg">Reserve Desk</button>
-                  <button className="flex-1 bg-gray-100 text-gray-700 text-xs font-medium py-2.5 rounded-lg">Order Meal</button>
+                  <button className="flex-1 bg-gray-900 text-white text-xs font-medium py-2.5 rounded-lg">View All Trips</button>
+                  <button className="flex-1 bg-gray-100 text-gray-700 text-xs font-medium py-2.5 rounded-lg">Create Roster</button>
+                  <button className="flex-1 bg-gray-100 text-gray-700 text-xs font-medium py-2.5 rounded-lg">Reports</button>
                 </div>
               </div>
             </div>
@@ -147,8 +161,8 @@ const AFMHero = () => {
                   <Icon icon="mdi:check" className="w-5 h-5 text-green-600" />
                 </div>
                 <div>
-                  <div className="text-xs font-medium text-gray-900">Ride Confirmed</div>
-                  <div className="text-[10px] text-gray-500">ETA: 5 mins</div>
+                  <div className="text-xs font-medium text-gray-900">Trip Started</div>
+                  <div className="text-[10px] text-gray-500">Driver confirmed</div>
                 </div>
               </div>
             </div>
@@ -157,7 +171,7 @@ const AFMHero = () => {
 
         {/* Stats Bar */}
         <div className="mt-16 pt-12 border-t border-gray-100">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
             {stats.map((stat, index) => (
               <div key={index} className="text-center group">
                 <div className="text-3xl lg:text-4xl font-bold text-gray-900 group-hover:text-primary transition-colors">{stat.value}</div>

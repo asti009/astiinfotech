@@ -21,16 +21,21 @@ const Insights = () => {
         );
         if (response.ok) {
           const posts = await response.json();
-          const transformedPosts = posts.map((post: any) => ({
-            id: post.id,
-            title: post.title.rendered,
-            slug: post.slug,
-            excerpt: post.excerpt.rendered.replace(/<[^>]*>/g, "").trim(),
-            coverImage: post._embedded?.["wp:featuredmedia"]?.[0]?.source_url || "/images/blog/blog_1.webp",
-            date: post.date,
-            category: post._embedded?.["wp:term"]?.[0]?.[0]?.name || "Technology",
-            readTime: `${Math.ceil(post.content.rendered.replace(/<[^>]*>/g, "").split(/\s+/).length / 200)} min read`,
-          }));
+          const transformedPosts = posts.map((post: any) => {
+            const author = post._embedded?.author?.[0];
+            return {
+              id: post.id,
+              title: post.title.rendered,
+              slug: post.slug,
+              excerpt: post.excerpt.rendered.replace(/<[^>]*>/g, "").trim(),
+              coverImage: post._embedded?.["wp:featuredmedia"]?.[0]?.source_url || "/images/blog/blog_1.webp",
+              date: post.date,
+              category: post._embedded?.["wp:term"]?.[0]?.[0]?.name || "Technology",
+              readTime: `${Math.ceil(post.content.rendered.replace(/<[^>]*>/g, "").split(/\s+/).length / 200)} min read`,
+              author: author?.name || "Asti Infotech",
+              authorImage: author?.avatar_urls?.[96] || "/images/profile.png",
+            };
+          });
           setBlogs(transformedPosts);
         }
       } catch (error) {
@@ -73,6 +78,8 @@ const Insights = () => {
       date: new Date().toISOString(),
       readTime: "5 min read",
       slug: "generative-ai-product-development",
+      author: "Asti Infotech",
+      authorImage: "/images/profile.png",
     },
     {
       id: 2,
@@ -83,6 +90,8 @@ const Insights = () => {
       date: new Date().toISOString(),
       readTime: "7 min read",
       slug: "cloud-native-architecture",
+      author: "Asti Infotech",
+      authorImage: "/images/profile.png",
     },
     {
       id: 3,
@@ -93,6 +102,8 @@ const Insights = () => {
       date: new Date().toISOString(),
       readTime: "6 min read",
       slug: "continuous-innovation-culture",
+      author: "Asti Infotech",
+      authorImage: "/images/profile.png",
     },
   ];
 
@@ -179,12 +190,28 @@ const Insights = () => {
                     <h3 className="text-lg font-semibold text-black mb-3 group-hover:text-primary transition-colors line-clamp-2">
                       {blog.title}
                     </h3>
-                    <p className="text-black/60 text-sm leading-relaxed line-clamp-2 mb-3">
+                    <p className="text-black/60 text-sm leading-relaxed line-clamp-2 mb-4">
                       {blog.excerpt}
                     </p>
-                    <span className="text-xs text-black/40">
-                      {format(new Date(blog.date), "MMM dd, yyyy")}
-                    </span>
+                    
+                    {/* Author & Date Row */}
+                    <div className="flex items-center justify-between pt-3 border-t border-gray-100">
+                      <div className="flex items-center gap-2">
+                        <Image
+                          src={blog.authorImage || "/images/profile.png"}
+                          alt={blog.author || "Author"}
+                          width={24}
+                          height={24}
+                          className="rounded-full object-cover"
+                        />
+                        <span className="text-xs font-medium text-black/70">
+                          {blog.author || "Asti Infotech"}
+                        </span>
+                      </div>
+                      <span className="text-xs text-black/40">
+                        {format(new Date(blog.date), "MMM dd, yyyy")}
+                      </span>
+                    </div>
                   </div>
                 </Link>
               </motion.article>

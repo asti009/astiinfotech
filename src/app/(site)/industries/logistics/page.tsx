@@ -31,13 +31,6 @@ export const metadata: Metadata = {
   },
 };
 
-const heroStats = [
-  { value: "50,000+", label: "Vehicles Tracked" },
-  { value: "30%", label: "Fuel Cost Savings" },
-  { value: "25%", label: "Faster Deliveries" },
-  { value: "99%", label: "Delivery Accuracy" },
-];
-
 const logisticsProducts = [
   {
     name: "TRAKOM",
@@ -187,7 +180,6 @@ const LogisticsPage = () => {
         title="Optimize Logistics with"
         highlight="Asti's Fleet Solutions"
         description="From fleet tracking to last-mile delivery, our solutions help logistics companies reduce costs, improve efficiency, and delight customers."
-        stats={heroStats}
       />
 
       <IndustryProducts

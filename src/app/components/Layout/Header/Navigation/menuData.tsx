@@ -3,8 +3,9 @@ import { HeaderItem } from "../../../../types/menu";
 export const headerData: HeaderItem[] = [
   {
     label: "Asti AI",
-    href: "/asti-ai",
+    href: "https://imprintai.astiinfotech.com/chat",
     highlight: true,
+    external: true,
   },
   {
     label: "Solutions",
@@ -13,57 +14,82 @@ export const headerData: HeaderItem[] = [
       layout: "simple",
       groups: [],
       simpleItems: [
+        
+         {
+          title: "AFM - Employee Transportation",
+          description: "Manage employee transport efficiently",
+          href: "/solutions/afm",
+        },
         {
-          title: "IMPRINT",
-          description: "Field Force Monitoring & Tracking",
+          title: "IMPRINT AI",
+          description: "Field force performance monitoring",
           href: "/solutions/imprint",
         },
         {
-          title: "AFM",
-          description: "Employee Transport Management",
-          href: "/solutions/afm",
-        },
-        // {
-        //   title: "VTMS",
-        //   description: "Vehicle Tracking & Fleet Management",
-        //   href: "/solutions/vtms",
-        // },
-        {
-          title: "TRAKOM",
-          description: "School Bus Security & Tracking",
+          title: "TRAKOM - School Bus Tracking",
+          description: "Real-time tracking for school buses",
           href: "/solutions/trakom",
         },
-        {
-          title: "DialTM",
-          description: "Video Conferencing Solution",
-          href: "/solutions/dialtm",
-        },
-        {
-          title: "Video KYC",
-          description: "Digital Identity Verification",
-          href: "/solutions/video-kyc",
-        },
+       
         // {
-        //   title: "mShop",
-        //   description: "Live Video Shopping Platform",
+        //   title: "mShop – Video Shopping",
+        //   description: "Live video shopping experiences",
         //   href: "/solutions/mshop",
         // },
-        
+        {
+          title: "RFID Attendance Management",
+          description: "Automated attendance using RFID",
+          href: "/solutions/trakom#rfid-attendance",
+         
+        },
+        {
+          title: "Automated Meal Management",
+          description: "Meal management for workplaces",
+          href: "/solutions/afm#meal-management",
+          isNew: true,
+        },
+        {
+          title: "AI Assist",
+          description: "24×7 intelligent customer support",
+          href: "https://imprintai.astiinfotech.com/chat",
+          external: true,
+        },
         // {
-        //   title: "Workspace",
-        //   description: "Office & Workspace Management",
+        //   title: "Driver Drowsiness Detection",
+        //   description: "Ensure safety with drowsiness detection",
+        //   href: "/solutions/drowsiness-detection",
+        // },
+        {
+          title: "Face Recognition Attendance",
+          description: "Advanced facial recognition",
+          href: "/solutions/imprint#modules",
+        },
+        // {
+        //   title: "Desk & Parking Management",
+        //   description: "Efficient desk and parking allocation",
         //   href: "/solutions/workspace",
         // },
+        {
+          title: "DialTM – Video Conferencing",
+          description: "Reliable video conferencing",
+          href: "/solutions/dialtm",
+        },
         // {
-        //   title: "AI Assist",
-        //   description: "AI-Powered Customer Support",
-        //   href: "/solutions/ai-assist",
+        //   title: "Video KYC",
+        //   description: "Secure video-based KYC verification",
+        //   href: "/solutions/video-kyc",
         // },
         // {
-        //   title: "All Solutions",
-        //   description: "Explore our complete product suite",
-        //   href: "/solutions",
+        //   title: "School ERP",
+        //   description: "ERP for schools",
+        //   href: "/solutions/school-erp",
         // },
+        {
+          title: "Desk & Parking Management",
+          description: "Efficient desk and parking allocation",
+          href: "/solutions/workspace",
+           isNew: true,
+        },
       ],
     },
   },
@@ -99,11 +125,11 @@ export const headerData: HeaderItem[] = [
           description: "Supply chain optimization",
           href: "/industries/logistics",
         },
-        {
-          title: "Manufacturing",
-          description: "Industry 4.0 solutions",
-          href: "/industries/manufacturing",
-        },
+        // {
+        //   title: "Manufacturing",
+        //   description: "Industry 4.0 solutions",
+        //   href: "/industries/manufacturing",
+        // },
       ],
     },
   },

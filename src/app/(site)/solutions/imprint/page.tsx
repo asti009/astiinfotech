@@ -1,16 +1,28 @@
-import ProductPage from "@/app/components/Solutions/ProductPage";
 import { Metadata } from "next";
 import JsonLd from "@/app/components/SEO/JsonLd";
 import { generateProductSchema, generateBreadcrumbSchema, generateFAQSchema } from "@/lib/seo/schema";
 import { siteConfig } from "@/lib/seo/config";
+import {
+  IMPRINTHero,
+  IMPRINTProblems,
+  IMPRINTModules,
+  IMPRINTEcosystem,
+  IMPRINTWorkflow,
+  IMPRINTIndustries,
+  IMPRINTBenefits,
+  IMPRINTCTA,
+  IMPRINTFAQ,
+} from "@/app/components/IMPRINT";
+import Locations from "@/app/components/Home/Locations";
 
 export const metadata: Metadata = {
-  title: "IMPRINT AI - Field Force Automation Powered by AI",
-  description: "IMPRINT AI is an AI-powered field force management software that helps you track field staff in real-time, streamline attendance, plan routes, manage expenses and gain actionable insights. Used by 100+ customers across 3 continents.",
+  title: "IMPRINT AI - AI-Powered Real-Time Field Workforce Management",
+  description: "Turn your field operations from a liability into a competitive advantage. IMPRINT AI is an AI-powered real-time field workforce management platform with GPS tracking, beat planning, expense management, and AI-driven insights.",
   keywords: [
-    "field force management software",
+    "field workforce management",
     "field force automation",
     "AI field tracking",
+    "real-time field tracking",
     "sales team tracking software",
     "field staff GPS tracking",
     "beat planning software",
@@ -18,134 +30,72 @@ export const metadata: Metadata = {
     "field agent app",
     "sales manager app",
     "real-time location tracking",
-    "field workforce management",
     "MOM AI meeting transcription",
     "NLP reporting",
     "AI lead generation",
+    "field operations management",
+    "face recognition attendance",
+    "facial recognition attendance system",
+    "biometric attendance",
+    "anti-buddy punching",
   ],
   openGraph: {
-    title: "IMPRINT AI - Field Force Automation Powered by AI",
-    description: "Track field staff in real-time, streamline attendance, plan routes, manage expenses and gain actionable insights with AI-powered field force management.",
+    title: "IMPRINT AI - AI-Powered Real-Time Field Workforce Management",
+    description: "Turn your field operations from a liability into a competitive advantage. Track field staff in real-time, streamline attendance, plan routes, manage expenses and gain actionable insights.",
     url: `${siteConfig.url}/solutions/imprint`,
     type: "website",
-    images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "IMPRINT AI Field Force Management" }],
+    images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "IMPRINT AI Field Workforce Management" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "IMPRINT AI - Field Force Automation Powered by AI",
-    description: "AI-powered field force management with real-time tracking, beat planning, and performance analytics.",
+    title: "IMPRINT AI - AI-Powered Real-Time Field Workforce Management",
+    description: "AI-powered field workforce management with real-time tracking, beat planning, and performance analytics.",
   },
   alternates: {
     canonical: `${siteConfig.url}/solutions/imprint`,
   },
 };
 
-// Real FAQs from imprintai.us
 const imprintFaqs = [
-  { 
-    question: "What is field force management software?", 
-    answer: "Field force management software helps businesses coordinate employees who work outside a traditional office environment. It supports location tracking, attendance, task assignments, beat planning, customer visits, expense management and performance reporting." 
-  },
-  { 
-    question: "How does IMPRINT help with field operations?", 
-    answer: "IMPRINT provides field visibility through location tracking, attendance information, task management and centralised reporting. Managers can review relevant activity data to understand field progress and coordinate work across their teams." 
-  },
-  { 
-    question: "What features does IMPRINT offer?", 
-    answer: "IMPRINT includes real-time location tracking, attendance management, beat planning, expense and reimbursement management, client and lead management, analytics, dynamic forms, task assignment, campaign management and digital documentation." 
-  },
-  { 
-    question: "Which industries can use IMPRINT?", 
-    answer: "IMPRINT presents solutions for Banking & NBFCs, Pharmaceuticals, FMCG, Telecom, Transport & Supply Chain, and Construction industries. The configuration depends on the team's workflow and operational requirements." 
-  },
-  { 
-    question: "What apps does IMPRINT provide?", 
-    answer: "IMPRINT offers a Field Agent App for field representatives, a Sales Manager App for managers, and a web-based Dynamic Dashboard for comprehensive oversight and reporting." 
-  },
+  { question: "What is field workforce management software?", answer: "Field workforce management software helps businesses coordinate employees who work outside a traditional office environment. It supports real-time location tracking, attendance, task assignments, beat planning, customer visits, expense management and performance reporting." },
+  { question: "How does IMPRINT AI help with field operations?", answer: "IMPRINT AI turns your field operations from a liability into a competitive advantage by providing real-time field visibility through AI-powered location tracking, attendance information, task management and centralised reporting." },
+  { question: "What features does IMPRINT AI offer?", answer: "IMPRINT AI includes real-time location tracking, geo-fenced attendance, face recognition attendance, beat planning, expense management, lead & client management, dynamic forms, task assignment, campaign management, AI meeting transcription (MOM), NLP reporting, and AI lead scoring." },
+  { question: "How does Face Recognition Attendance work?", answer: "IMPRINT's Face Recognition Attendance uses advanced AI to verify employee identity through facial recognition. It includes liveness detection to prevent photo/video spoofing, works offline and syncs when connected, supports multi-face detection for group attendance, and provides 99.9% accuracy with sub-second verification. This eliminates buddy punching and ensures accurate attendance records." },
+  { question: "Which industries can use IMPRINT AI?", answer: "IMPRINT AI serves multiple industries including Banking & NBFCs, Pharmaceuticals, FMCG & Distribution, Telecom, Transport & Supply Chain, and Building & Construction." },
+  { question: "What apps does IMPRINT provide?", answer: "IMPRINT provides three connected apps: Field Agent App for field representatives, Sales Manager App for supervisors, and a comprehensive Web Dashboard for executives and admin teams." },
+  { question: "What AI capabilities does IMPRINT have?", answer: "IMPRINT AI features AI-powered meeting transcription (MOM), NLP reporting that lets you ask questions in plain English, AI lead scoring with intelligent prioritization, and advanced face recognition with liveness detection." },
+  { question: "Does IMPRINT work offline?", answer: "Yes, the IMPRINT mobile apps work offline. Field agents can log visits, capture data, and even use face recognition attendance without internet connectivity. All data syncs automatically when connected." },
+  { question: "What support does IMPRINT provide?", answer: "IMPRINT offers 24/7 technical support across 3 continents. Enterprise customers get dedicated customer success managers and implementation support." },
 ];
 
 const ImprintPage = () => {
-  // Real features from imprintai.us
-  const features = [
-    { 
-      title: "Real-time Location Tracking", 
-      description: "Monitor your field team's location in real-time. Get live updates on agent locations and daily activities for complete field visibility.", 
-      icon: "solar:map-point-wave-bold" 
-    },
-    { 
-      title: "Attendance Management", 
-      description: "Automated geo-tagged attendance tracking with check-ins and check-outs. Eliminate manual paperwork and get accurate time records.", 
-      icon: "solar:clock-circle-bold" 
-    },
-    { 
-      title: "Beat & Route Planning", 
-      description: "Organize appointments, customer visits and daily assignments efficiently with intelligent beat scheduling and route optimization.", 
-      icon: "solar:routing-bold" 
-    },
-    { 
-      title: "Expense Management", 
-      description: "Paperless expense claims and reimbursement approvals. Simplify spending reviews, budget control and financial recordkeeping.", 
-      icon: "solar:wallet-bold" 
-    },
-    { 
-      title: "Lead & Client Management", 
-      description: "Centralized client histories and lead records with geo-tagged information. Access everything needed for effective customer interactions.", 
-      icon: "solar:users-group-rounded-bold" 
-    },
-    { 
-      title: "Dynamic Dashboard", 
-      description: "Bird's eye view of tasks, clients, schedules, expenses and leave plans. Region-wise analysis with detailed reports.", 
-      icon: "solar:chart-square-bold" 
-    },
-    { 
-      title: "AI Meeting Transcription (MOM)", 
-      description: "AI-powered meeting transcription with auto-generated summaries and action items. Never miss important decisions.", 
-      icon: "solar:microphone-bold" 
-    },
-    { 
-      title: "NLP Reporting", 
-      description: "Natural language AI chat interface for generating reports. Ask questions in plain English and get instant insights.", 
-      icon: "solar:chat-round-dots-bold" 
-    },
-    { 
-      title: "AI Lead Generation", 
-      description: "Intelligent lead scoring with potential prospects identification and follow-up recommendations powered by AI.", 
-      icon: "solar:star-bold" 
-    },
-  ];
-
-  // Real stats from imprintai.us
-  const stats = [
-    { value: "100+", label: "Customers Worldwide" },
-    { value: "1000+", label: "Sales Managers" },
-    { value: "3", label: "Continents" },
-    { value: "20-22%", label: "Efficiency Improvement" },
-  ];
-
-  // Real industries from imprintai.us
-  const useCases = [
-    "Banking & NBFC - Coordinate loan sourcing and branch-related visits",
-    "Pharmaceuticals - Organize medical representative visits and territory coverage",
-    "FMCG & Distribution - Coordinate sales beats and order-taking activities",
-    "Building & Construction - Coordinate site visits and field progress updates",
-    "Transport & Supply Chain - Organize field assignments and route information",
-    "Telecom - Coordinate technician visits and service calls",
-  ];
-
-  const integrations = ["Field Agent App", "Sales Manager App", "Web Dashboard", "Google Maps", "CRM Systems", "ERP Integration"];
-
   const breadcrumbs = [
     { name: "Home", url: "/" },
     { name: "Solutions", url: "/solutions" },
     { name: "IMPRINT AI", url: "/solutions/imprint" },
   ];
 
+  const features = [
+    "Real-time Location Tracking",
+    "Geo-fenced Attendance",
+    "Beat & Route Planning",
+    "Expense Management",
+    "Lead & Client Management",
+    "Dynamic Forms",
+    "AI Meeting Transcription (MOM)",
+    "NLP Reporting",
+    "AI Lead Scoring",
+    "Face Recognition Attendance",
+    "Liveness Detection",
+    "Anti-Buddy Punching",
+  ];
+
   const pageSchemas = [
     generateProductSchema({
-      name: "IMPRINT AI - Field Force Automation",
-      description: "AI-powered field force management software with real-time tracking, beat planning, expense management, and AI-driven insights.",
+      name: "IMPRINT AI - AI-Powered Real-Time Field Workforce Management",
+      description: "Turn your field operations from a liability into a competitive advantage. AI-powered field workforce management software with real-time tracking, beat planning, expense management, and AI-driven insights.",
       url: "/solutions/imprint",
-      features: features.map(f => f.title),
+      features: features,
     }),
     generateBreadcrumbSchema(breadcrumbs),
     generateFAQSchema(imprintFaqs),
@@ -154,16 +104,16 @@ const ImprintPage = () => {
   return (
     <>
       <JsonLd data={pageSchemas} />
-      <ProductPage
-        name="IMPRINT AI"
-        tagline="Field Force Automation, Powered by AI"
-        description="Take control of your field operations with AI. Track field staff in real time, streamline attendance, plan routes, manage expenses and gain actionable insights. Used by 100+ customers across 3 continents."
-        heroImage="/images/hero/imprintDashboard.png"
-        features={features}
-        stats={stats}
-        useCases={useCases}
-        integrations={integrations}
-      />
+      <IMPRINTHero />
+      <IMPRINTProblems />
+      <IMPRINTModules />
+      <IMPRINTEcosystem />
+      <IMPRINTWorkflow />
+      <IMPRINTIndustries />
+      <IMPRINTBenefits />
+      <IMPRINTFAQ />
+      <IMPRINTCTA />
+      <Locations />
     </>
   );
 };

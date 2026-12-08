@@ -1,0 +1,9 @@
+export { default as IMPRINTHero } from './IMPRINTHero';
+export { default as IMPRINTProblems } from './IMPRINTProblems';
+export { default as IMPRINTModules } from './IMPRINTModules';
+export { default as IMPRINTEcosystem } from './IMPRINTEcosystem';
+export { default as IMPRINTWorkflow } from './IMPRINTWorkflow';
+export { default as IMPRINTIndustries } from './IMPRINTIndustries';
+export { default as IMPRINTBenefits } from './IMPRINTBenefits';
+export { default as IMPRINTCTA } from './IMPRINTCTA';
+export { default as IMPRINTFAQ } from './IMPRINTFAQ';

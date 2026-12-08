@@ -54,14 +54,14 @@ const industries: Industry[] = [
     href: "/industries/logistics",
     solutions: ["VTMS", "AFM", "IMPRINT"],
   },
-  {
-    id: "manufacturing",
-    title: "Manufacturing",
-    description: "Smart factory solutions for manufacturers to improve productivity, safety, and workforce management.",
-    icon: "mdi:factory",
-    href: "/industries/manufacturing",
-    solutions: ["IMPRINT", "AFM", "Workspace Management"],
-  },
+  // {
+  //   id: "manufacturing",
+  //   title: "Manufacturing",
+  //   description: "Smart factory solutions for manufacturers to improve productivity, safety, and workforce management.",
+  //   icon: "mdi:factory",
+  //   href: "/industries/manufacturing",
+  //   solutions: ["IMPRINT", "AFM", "Workspace Management"],
+  // },
 ];
 
 const IndustriesGrid: React.FC = () => {

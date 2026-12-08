@@ -34,13 +34,11 @@ const Hero: React.FC = () => {
           <div className="lg:col-span-6 col-span-12 px-4">
             <motion.div >
               <h1 className="text-dark mb-0 font-semibold tracking-[-1.2px] text-[32px] leading-[38px] sm:text-[44px] sm:leading-[50px] md:text-[58px] md:leading-[64px]">
-                 Turning Ambitious
-Technology Strategies
-into Production-Grade
-Reality
+                 Future-ready solutions for your business
               </h1>
               <p className="text-lg font-medium text-black/50 sm:py-1.875 py-5">
-                From AI adoption to legacy modernization to product scale - we bring the thinking and the team.
+Simplify operations, enhance visibility, elevate safety, and increase productivity effortlessly with our cutting-edge AI-powered solutions.
+
               </p>
               <Link href="/services" className="group inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-sm select-none transition-all duration-300 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 border border-black bg-black text-white hover:bg-white hover:text-black font-medium h-12 pl-5 pr-2 text-sm">
                 Browse our services

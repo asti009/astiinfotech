@@ -36,12 +36,12 @@ const industries = [
     description: "Supply chain management, fleet tracking, and delivery optimization systems.",
     link: "/industries/logistics",
   },
-  {
-    icon: "tabler:device-tv",
-    title: "Media & Entertainment",
-    description: "Streaming platforms, content management, and digital media solutions.",
-    link: "/industries/media-entertainment",
-  },
+//  {
+//     icon: "tabler:building-factory-2",
+//     title: "Manufacturing",
+//     description: "Smart factory solutions, production tracking, and industrial automation systems.",
+//     link: "/industries/manufacturing",
+//   }, 
 ];
 
 const Industries = () => {
@@ -68,7 +68,7 @@ const Industries = () => {
   };
 
   return (
-    <section className="bg-grey py-20 lg:py-28">
+    <section className="bg-grey py-20">
       <div ref={ref} className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

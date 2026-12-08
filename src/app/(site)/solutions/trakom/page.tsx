@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import JsonLd from "@/app/components/SEO/JsonLd";
 import { generateProductSchema, generateBreadcrumbSchema, generateFAQSchema } from "@/lib/seo/schema";
 import { siteConfig } from "@/lib/seo/config";
+import { TRAKOMRfidAttendance } from "@/app/components/TRAKOM";
 
 export const metadata: Metadata = {
   title: "TRAKOM - School Bus Tracking & Student Safety System",
@@ -18,6 +19,9 @@ export const metadata: Metadata = {
     "student transport safety",
     "school bus monitoring",
     "child safety tracking",
+    "RFID student attendance",
+    "automated attendance system",
+    "school bus RFID",
   ],
   openGraph: {
     title: "TRAKOM - School Bus Tracking & Student Safety | Asti Infotech",
@@ -40,6 +44,8 @@ const trakomFaqs = [
   { question: "What is TRAKOM?", answer: "TRAKOM is a comprehensive school bus tracking and student safety system that provides real-time GPS monitoring, RFID-based attendance, and instant parent notifications." },
   { question: "How does TRAKOM ensure student safety?", answer: "TRAKOM uses RFID cards for student boarding/alighting verification, sends instant notifications to parents, monitors driver behavior, and provides real-time bus location tracking." },
   { question: "Can parents track the school bus?", answer: "Yes, parents can track the school bus in real-time through the TRAKOM mobile app and receive notifications when their child boards or exits the bus." },
+  { question: "How does RFID attendance work?", answer: "Students tap their unique RFID cards on a reader when boarding and exiting the bus. The system instantly records attendance with timestamp and GPS location, and sends automatic notifications to parents." },
+  { question: "What happens if a student forgets their RFID card?", answer: "Teachers or bus attendants can manually mark attendance through the app. The system also supports backup attendance methods like QR codes and mobile verification." },
 ];
 
 const TrakomPage = () => {
@@ -99,6 +105,7 @@ const TrakomPage = () => {
         stats={stats}
         useCases={useCases}
         integrations={integrations}
+        beforeCta={<TRAKOMRfidAttendance />}
       />
     </>
   );

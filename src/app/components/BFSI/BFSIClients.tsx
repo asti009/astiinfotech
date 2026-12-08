@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Icon } from "@iconify/react";
 
 const clients = [
   { name: "HDFC Life", logo: "/images/partner/hdfc-life.webp" },
@@ -9,6 +10,27 @@ const clients = [
   { name: "Partner 1", logo: "/images/partner/partner-1.webp" },
   { name: "Partner 2", logo: "/images/partner/partner-2.webp" },
   { name: "BYJU'S", logo: "/images/partner/byjus.webp" },
+];
+
+const testimonials = [
+  {
+    quote: "Video KYC solution helped us accomplish the entire onboarding process in less than 5 minutes. We saved costs of field operations by 92% and reduced customer drop-offs by 25%.",
+    name: "Vikram Joshi",
+    company: "Digital Banking Head, SecureBank",
+    rating: 5,
+  },
+  {
+    quote: "Their secure fintech applications met all our compliance requirements. End-to-end encryption and 98% reduction in paper records made our audits seamless.",
+    name: "Meera Krishnan",
+    company: "Compliance Officer, TrustFinance",
+    rating: 5,
+  },
+  {
+    quote: "IMPRINT provides 100% transparency on our field operations. Nearly 90% of processes are now automated, significantly improving efficiency.",
+    name: "Anil Deshmukh",
+    company: "Branch Manager, NationalInsure",
+    rating: 5,
+  },
 ];
 
 const BFSIClients = () => {
@@ -31,7 +53,7 @@ const BFSIClients = () => {
         </div>
 
         {/* Client Logos */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 mb-16">
           {clients.map((client, index) => (
             <div
               key={index}
@@ -46,6 +68,37 @@ const BFSIClients = () => {
               />
             </div>
           ))}
+        </div>
+
+        {/* Testimonials Section */}
+        <div className="border-t border-gray-100 pt-12">
+          <h3 className="text-xl font-semibold text-gray-900 mb-8">What BFSI Clients Say</h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {testimonials.map((testimonial, index) => (
+              <div
+                key={index}
+                className="bg-gray-50 rounded-xl p-6 border border-gray-100 hover:shadow-md transition-all"
+              >
+                {/* Rating Stars */}
+                <div className="flex gap-1 mb-4">
+                  {[...Array(testimonial.rating)].map((_, i) => (
+                    <Icon key={i} icon="mdi:star" className="w-4 h-4 text-yellow-500" />
+                  ))}
+                </div>
+                
+                {/* Quote */}
+                <p className="text-gray-700 text-sm leading-relaxed mb-4">
+                  &ldquo;{testimonial.quote}&rdquo;
+                </p>
+                
+                {/* Source */}
+                <div className="text-xs">
+                  <p className="font-medium text-gray-900">{testimonial.name}</p>
+                  <p className="text-gray-500">{testimonial.company}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

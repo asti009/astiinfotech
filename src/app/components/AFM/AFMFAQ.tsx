@@ -6,27 +6,35 @@ import { Icon } from "@iconify/react";
 const faqs = [
   {
     question: "What is AFM and how does it work?",
-    answer: "AFM (Automated Facility Management) is a comprehensive enterprise platform that centralizes all facility operations including employee transport, meal management, desk booking, visitor management, parking, and maintenance into a single unified dashboard. It uses AI and automation to streamline processes, reduce manual work, and provide real-time insights."
+    answer: "AFM (Asti Fleet Management) is a comprehensive employee transport management platform that handles everything from roster creation and route optimization to live tracking and reporting. It includes an Admin Portal, Employee App, Driver App, and Vendor Portal — all working together to streamline transport operations."
+  },
+  {
+    question: "How is AFM different from other transport management solutions?",
+    answer: "AFM is purpose-built for employee transport with features like escort management, compliance tracking, and multi-shift support that generic fleet solutions lack. It's highly configurable at client, branch, shift, and module levels, ensuring it adapts to your operations."
   },
   {
     question: "How long does implementation take?",
-    answer: "Typical implementation takes 4-8 weeks depending on the number of modules and complexity of your existing systems. We follow an agile approach with phased rollouts, ensuring minimal disruption to your operations. Our dedicated implementation team handles data migration, integration, and training."
+    answer: "Typical implementation takes 4-6 weeks depending on the number of locations and complexity of your operations. We follow a proven 9-stage process including gap analysis, configuration, testing, training, and post-launch support."
   },
   {
-    question: "Can AFM integrate with our existing HR and ERP systems?",
-    answer: "Yes, AFM offers native integrations with major platforms including SAP, Oracle, Workday, Microsoft 365, Google Workspace, and many more. We also provide RESTful APIs for custom integrations. Our team will work with you to ensure seamless data flow between systems."
+    question: "Can AFM integrate with our existing HR and attendance systems?",
+    answer: "Yes, AFM offers native integrations with major HR platforms including SAP, Oracle, Workday, and others. We also support custom integrations via APIs. Employee data syncs automatically, eliminating manual data entry."
   },
   {
-    question: "Is AFM suitable for multi-location organizations?",
-    answer: "Absolutely. AFM is designed for enterprise scale and supports multiple locations, campuses, buildings, and geographies from a single platform. Each location can have its own configurations while maintaining centralized reporting and control."
+    question: "How does AFM handle female employee safety?",
+    answer: "AFM includes comprehensive safety features: escort management for night shifts, in-app SOS button with instant alerts, live tracking shared with family, driver verification, and automatic compliance checks for female-only cabs."
   },
   {
-    question: "What security certifications does AFM have?",
-    answer: "AFM is SOC 2 Type II certified, ISO 27001 compliant, and GDPR ready. We employ end-to-end encryption, role-based access control, SSO integration, comprehensive audit trails, and regular security assessments to ensure your data is protected."
+    question: "What kind of reports and analytics does AFM provide?",
+    answer: "AFM offers 50+ pre-built reports covering trip efficiency, cost analysis, vendor performance, compliance status, and more. Custom dashboards and scheduled report delivery are also available. All data can be exported to Excel or PDF."
+  },
+  {
+    question: "Is AFM suitable for multi-city operations?",
+    answer: "Absolutely. AFM is designed for enterprise scale and supports multiple cities, locations, and vendors from a single platform. Each location can have its own configurations while maintaining centralized visibility and control."
   },
   {
     question: "What kind of support do you provide?",
-    answer: "We offer 24/7 technical support via phone, email, and chat. Enterprise customers get dedicated account managers and priority support. We also provide comprehensive documentation, video tutorials, and regular training sessions for your team."
+    answer: "We offer 24/7 technical support via phone, email, and in-app chat. Enterprise customers get a dedicated account manager and customer success representative. We also provide comprehensive documentation, training, and regular check-ins."
   },
 ];
 
@@ -47,7 +55,7 @@ const AFMFAQ = () => {
               Frequently Asked <span className="text-primary">Questions</span>
             </h2>
             <p className="text-lg text-gray-600 mb-8">
-              Everything you need to know about AFM. Can't find the answer you're looking for? Feel free to contact our team.
+              Everything you need to know about AFM. Can&apos;t find the answer you&apos;re looking for? Feel free to contact our team.
             </p>
             <a
               href="/contact"

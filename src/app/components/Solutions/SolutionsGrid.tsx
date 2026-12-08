@@ -54,14 +54,14 @@ const solutions: Solution[] = [
     icon: "mdi:video-box",
     href: "/solutions/dialtm",
   },
-  {
-    id: "mshop",
-    title: "mShop",
-    shortName: "Live Video Shopping",
-    description: "Live video shopping experience through video calls between buyers and sellers. Revolutionizing e-commerce with personalized experience.",
-    icon: "mdi:shopping",
-    href: "/solutions/mshop",
-  },
+  // {
+  //   id: "mshop",
+  //   title: "mShop",
+  //   shortName: "Live Video Shopping",
+  //   description: "Live video shopping experience through video calls between buyers and sellers. Revolutionizing e-commerce with personalized experience.",
+  //   icon: "mdi:shopping",
+  //   href: "/solutions/mshop",
+  // },
   {
     id: "vtms",
     title: "VTMS",

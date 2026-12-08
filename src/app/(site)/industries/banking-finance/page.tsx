@@ -31,13 +31,6 @@ export const metadata: Metadata = {
   },
 };
 
-const heroStats = [
-  { value: "5M+", label: "KYC Verifications" },
-  { value: "60%", label: "Faster Onboarding" },
-  { value: "100%", label: "RBI Compliant" },
-  { value: "₹500Cr+", label: "Collections Managed" },
-];
-
 const bankingProducts = [
   {
     name: "Video KYC",
@@ -187,7 +180,6 @@ const BankingFinancePage = () => {
         title="Accelerate Banking with"
         highlight="Asti's Fintech Solutions"
         description="From digital KYC to collections management, our solutions help banks and NBFCs onboard faster, collect better, and stay compliant."
-        stats={heroStats}
       />
 
       <IndustryProducts

@@ -23,6 +23,8 @@ interface ProductPageProps {
   stats?: Stat[];
   useCases?: string[];
   integrations?: string[];
+  externalUrl?: string;
+  beforeCta?: React.ReactNode;
 }
 
 const ProductPage: React.FC<ProductPageProps> = ({
@@ -34,6 +36,8 @@ const ProductPage: React.FC<ProductPageProps> = ({
   stats,
   useCases,
   integrations,
+  externalUrl,
+  beforeCta,
 }) => {
   return (
     <>
@@ -94,12 +98,24 @@ const ProductPage: React.FC<ProductPageProps> = ({
                     </svg>
                   </span>
                 </Link>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm border border-gray-300 bg-white text-gray-900 hover:border-gray-900 font-medium h-12 px-6 text-sm transition-colors"
-                >
-                  Contact Sales
-                </Link>
+                {externalUrl ? (
+                  <a
+                    href={externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm border border-primary bg-primary/10 text-primary hover:bg-primary hover:text-white font-medium h-12 px-6 text-sm transition-colors"
+                  >
+                    Visit Website
+                    <Icon icon="tabler:external-link" className="w-4 h-4" />
+                  </a>
+                ) : (
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm border border-gray-300 bg-white text-gray-900 hover:border-gray-900 font-medium h-12 px-6 text-sm transition-colors"
+                  >
+                    Contact Sales
+                  </Link>
+                )}
               </div>
             </div>
 
@@ -242,6 +258,9 @@ const ProductPage: React.FC<ProductPageProps> = ({
           </div>
         </section>
       )}
+
+      {/* Custom Section Before CTA */}
+      {beforeCta}
 
       {/* CTA Section */}
       <section className="bg-gray-900 py-16 lg:py-24">

@@ -4,7 +4,7 @@ import Hero from "@/app/components/Home/Hero";
 import Partners from "@/app/components/Home/Partner";
 import WhyNow from "@/app/components/Home/WhyNow";
 import FeaturedProduct from "@/app/components/Home/FeaturedProduct";
-import Practices from "@/app/components/Home/Practices";
+import Benefits from "@/app/components/Home/Benefits";
 import Industries from "@/app/components/Home/Industries";
 import PointOfView from "@/app/components/Home/PointOfView";
 import Insights from "@/app/components/Home/Insights";
@@ -101,26 +101,27 @@ export default function Home() {
       {/* Featured Product - Asti AI */}
       <FeaturedProduct />
       
-      {/* Our Practices */}
-      <Practices />
+      {/* Benefits Section */}
+      <Benefits />
       
       {/* Industries We Serve */}
       <Industries />
       
       {/* Point of View - Perspectives */}
-      <PointOfView /> 
-      
-      {/* Insights - Blog Preview */}
-      <Insights />
+      {/* <PointOfView />  */}
+   
       
       {/* Recognition - Awards */}
       <Recognition />
       
       {/* Partners Section */}
-      <Clients />
+      {/* <Clients /> */}
       
       {/* Client Testimonials */}
       <Testimonials />
+         
+      {/* Insights - Blog Preview */}
+      <Insights />
       
       {/* Office Locations - Just above footer */}
       <Locations />

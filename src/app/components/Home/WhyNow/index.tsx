@@ -4,10 +4,11 @@ import { useRef } from "react";
 import SectionLabel from "@/app/components/Common/SectionLabel";
 
 const stats = [
-  { value: "20+", label: "Years of Experience" },
-  { value: "1000+", label: "Products Delivered" },
-  { value: "600+", label: "Projects Completed" },
-  { value: "350+", label: "Expert Engineers" },
+  { value: "16+", label: "Cities" },
+  { value: "40k+", label: "Users" },
+  { value: "65+", label: "Clients" },
+  { value: "5,000+", label: "Trips Per Day" },
+  { value: "1,000+", label: "Vehicles" },
 ];
 
 const WhyNow = () => {
@@ -42,9 +43,9 @@ const WhyNow = () => {
           transition={{ duration: 0.6 }}
           className="mb-16"
         >
-          <SectionLabel number="01" label="Why Now" variant="dark" />
+          <SectionLabel number="01" label="Our Impact" variant="dark" />
           <h2 className="font-semibold md:text-5xl sm:text-4xl text-3xl text-white max-w-3xl leading-tight">
-            Transforming businesses with cutting-edge technology and decades of expertise
+            Powering success every day
           </h2>
         </motion.div>
 
@@ -52,7 +53,7 @@ const WhyNow = () => {
           variants={containerVariants}
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12"
+          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-10"
         >
           {stats.map((stat, index) => (
             <motion.div

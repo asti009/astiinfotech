@@ -31,13 +31,6 @@ export const metadata: Metadata = {
   },
 };
 
-const heroStats = [
-  { value: "500+", label: "Healthcare Clients" },
-  { value: "2M+", label: "Patient Verifications" },
-  { value: "99.9%", label: "Verification Accuracy" },
-  { value: "60%", label: "Faster Onboarding" },
-];
-
 const healthcareProducts = [
   {
     name: "Video KYC",
@@ -187,7 +180,6 @@ const HealthcarePage = () => {
         title="Transform Healthcare with"
         highlight="Asti's Digital Solutions"
         description="From patient verification to pharma field force management, our products help healthcare organizations deliver better care, ensure compliance, and optimize operations."
-        stats={heroStats}
       />
 
       <IndustryProducts

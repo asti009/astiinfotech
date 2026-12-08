@@ -30,11 +30,11 @@ const AFMCTA = () => {
                 </div>
 
                 <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight">
-                  Ready to Transform Your <span className="text-primary">Facility Operations?</span>
+                  Ready to Transform Your <span className="text-primary">Transport Operations?</span>
                 </h2>
 
                 <p className="text-lg text-gray-300 mb-8 leading-relaxed">
-                  Join 500+ enterprises that have streamlined their operations with AFM. 
+                  Join 65+ enterprises that have streamlined their employee transport with AFM. 
                   Schedule a personalized demo to see how AFM can work for your organization.
                 </p>
 
@@ -81,10 +81,10 @@ const AFMCTA = () => {
               <div className="hidden lg:block">
                 <div className="grid grid-cols-2 gap-4">
                   {[
-                    { icon: "mdi:bus-multiple", title: "Transport", desc: "Smart routing & tracking" },
-                    { icon: "mdi:food-fork-drink", title: "Meals", desc: "Digital cafeteria" },
-                    { icon: "mdi:desk-lamp", title: "Desk Booking", desc: "Hybrid workspace" },
-                    { icon: "mdi:badge-account", title: "Visitors", desc: "Secure check-in" },
+                    { icon: "mdi:calendar-multiselect", title: "Smart Roster", desc: "AI-powered planning" },
+                    { icon: "mdi:crosshairs-gps", title: "Live Tracking", desc: "Real-time visibility" },
+                    { icon: "mdi:cellphone", title: "Mobile Apps", desc: "For all stakeholders" },
+                    { icon: "mdi:chart-areaspline", title: "Analytics", desc: "Actionable insights" },
                   ].map((item, i) => (
                     <div key={i} className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-md p-5 hover:bg-white/10 transition-colors group">
                       <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center mb-4 group-hover:bg-primary/30 transition-colors">

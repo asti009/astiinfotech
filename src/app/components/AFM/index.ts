@@ -1,7 +1,13 @@
 export { default as AFMHero } from './AFMHero';
+export { default as AFMProblems } from './AFMProblems';
 export { default as AFMModules } from './AFMModules';
+export { default as AFMEcosystem } from './AFMEcosystem';
+export { default as AFMWorkflow } from './AFMWorkflow';
 export { default as AFMFeatures } from './AFMFeatures';
+export { default as AFMConfiguration } from './AFMConfiguration';
+export { default as AFMImplementation } from './AFMImplementation';
 export { default as AFMBenefits } from './AFMBenefits';
 export { default as AFMIntegrations } from './AFMIntegrations';
 export { default as AFMCTA } from './AFMCTA';
 export { default as AFMFAQ } from './AFMFAQ';
+export { default as AFMMealManagement } from './AFMMealManagement';

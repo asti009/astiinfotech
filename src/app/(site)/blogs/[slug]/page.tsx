@@ -136,7 +136,12 @@ export default async function Post({ params }: Props) {
       />
       <BlogDetailCover coverImage={post.coverImage} title={post.title} />
       {/* WordPress returns HTML content directly, no need to convert */}
-      <BlogDetailContent content={post.content || ""} tags={post.tags || []} />
+      <BlogDetailContent 
+        content={post.content || ""} 
+        category={post.category || "Technology"}
+        excerpt={post.excerpt || ""}
+        tags={post.tags || []}
+      />
       <RelatedPosts posts={relatedPosts} />
     </>
   );

@@ -22,7 +22,7 @@ const FeaturedProduct = () => {
   };
 
   return (
-    <section className="bg-black py-20 lg:py-28 overflow-hidden">
+    <section className="bg-black py-20  overflow-hidden">
       <div ref={ref} className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4">
         {/* Header with animated text */}
         <motion.div

@@ -101,7 +101,7 @@ const Locations = () => {
           {/* Right - CTA */}
           <motion.div variants={itemVariants} className="lg:text-right">
             <p className="text-white/70 text-lg mb-6">
-              Have a project in mind? Let's discuss how we can help bring your ideas to life.
+              Have a project in mind? <br></br> Let's discuss how we can help bring your ideas to life.
             </p>
             <Link
               href="/contact"

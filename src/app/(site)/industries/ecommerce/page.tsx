@@ -31,13 +31,6 @@ export const metadata: Metadata = {
   },
 };
 
-const heroStats = [
-  { value: "10M+", label: "Deliveries Tracked" },
-  { value: "40%", label: "Faster Delivery Times" },
-  { value: "99.5%", label: "Delivery Success Rate" },
-  { value: "4.8/5", label: "Customer Satisfaction" },
-];
-
 const ecommerceProducts = [
   {
     name: "AFM",
@@ -187,7 +180,6 @@ const EcommercePage = () => {
         title="Scale E-Commerce with"
         highlight="Asti's Delivery Solutions"
         description="From last-mile delivery to seller verification, our solutions help e-commerce companies deliver faster and build customer trust."
-        stats={heroStats}
       />
 
       <IndustryProducts

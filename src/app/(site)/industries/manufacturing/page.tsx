@@ -31,13 +31,6 @@ export const metadata: Metadata = {
   },
 };
 
-const heroStats = [
-  { value: "200+", label: "Manufacturing Clients" },
-  { value: "40%", label: "Service Efficiency Gain" },
-  { value: "25%", label: "Fleet Cost Reduction" },
-  { value: "99%", label: "On-Time Service" },
-];
-
 const manufacturingProducts = [
   {
     name: "AFM",
@@ -187,7 +180,6 @@ const ManufacturingPage = () => {
         title="Optimize Manufacturing with"
         highlight="Asti's Smart Solutions"
         description="From field service management to supply chain logistics, our solutions help manufacturers improve efficiency and reduce costs."
-        stats={heroStats}
       />
 
       <IndustryProducts

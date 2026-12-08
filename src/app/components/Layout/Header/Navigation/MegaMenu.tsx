@@ -15,39 +15,59 @@ const MegaMenu: React.FC<MegaMenuProps> = ({ item, isOpen }) => {
   const isSingleGroup = groups.length === 1;
   const isSimpleLayout = layout === "simple" && simpleItems;
 
-  // Simple layout (2-column grid with arrow icons - like About menu)
+  // Simple layout (3-column grid with arrow icons - like About menu)
   if (isSimpleLayout) {
+    // Use 3 columns for more items, 2 columns for fewer
+    const columnCount = simpleItems.length > 8 ? 3 : 2;
+    const gridCols = columnCount === 3 ? "grid-cols-3" : "grid-cols-2";
+    const menuWidth = columnCount === 3 ? "w-[1000px]" : "w-[800px]";
+    
     return (
       <div
-        className={`absolute left-1/2 -translate-x-1/2 w-[800px] pt-4 transition-all duration-300 z-[100] ${
+        className={`absolute left-1/2 -translate-x-1/2 ${menuWidth} pt-4 transition-all duration-300 z-[100] ${
           isOpen
             ? "opacity-100 visible translate-y-0"
             : "opacity-0 invisible -translate-y-2 pointer-events-none"
         }`}
       >
         <div className="bg-white rounded-xl shadow-2xl border border-gray-200 overflow-hidden">
-          <div className="grid grid-cols-2">
-            {simpleItems.map((menuItem, index) => (
-              <Link
-                key={index}
-                href={menuItem.href}
-                className="group flex items-start justify-between p-5 hover:bg-gray-50 transition-colors duration-200 border-b border-r border-gray-100 last:border-r-0 [&:nth-child(2n)]:border-r-0 [&:nth-last-child(-n+2)]:border-b-0"
-              >
-                <div className="flex-1 pr-4">
-                  <span className="block text-sm font-semibold text-gray-900 mb-1 group-hover:text-primary transition-colors">
-                    {menuItem.title}
+          <div className={`grid ${gridCols}`}>
+            {simpleItems.map((menuItem, index) => {
+              const LinkComponent = menuItem.external ? 'a' : Link;
+              const linkProps = menuItem.external 
+                ? { href: menuItem.href, target: "_blank", rel: "noopener noreferrer" }
+                : { href: menuItem.href };
+              
+              return (
+                <LinkComponent
+                  key={index}
+                  {...linkProps}
+                  className="group flex items-start justify-between p-4 hover:bg-gray-50 transition-colors duration-200 border-b border-r border-gray-100 last:border-r-0 [&:nth-child(3n)]:border-r-0"
+                >
+                  <div className="flex-1 pr-3">
+                    <span className="flex items-center gap-2 text-sm font-semibold text-gray-900 mb-1 group-hover:text-primary transition-colors">
+                      {menuItem.title}
+                      {menuItem.isNew && (
+                        <span className="inline-flex items-center px-1.5 py-0.5 text-[10px] font-bold bg-red-500 text-white rounded uppercase tracking-wide">
+                          NEW
+                        </span>
+                      )}
+                      {menuItem.external && (
+                        <Icon icon="tabler:external-link" className="w-3 h-3 text-gray-400" />
+                      )}
+                    </span>
+                    <span className="block text-xs text-gray-500 leading-relaxed">
+                      {menuItem.description}
+                    </span>
+                  </div>
+                  <span className="flex-shrink-0 mt-0.5 text-gray-300 group-hover:text-primary transition-colors">
+                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M17 7H7M17 7V17" />
+                    </svg>
                   </span>
-                  <span className="block text-xs text-gray-500 leading-relaxed">
-                    {menuItem.description}
-                  </span>
-                </div>
-                <span className="flex-shrink-0 mt-0.5 text-gray-300 group-hover:text-primary transition-colors">
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M17 7H7M17 7V17" />
-                  </svg>
-                </span>
-              </Link>
-            ))}
+                </LinkComponent>
+              );
+            })}
           </div>
         </div>
       </div>
