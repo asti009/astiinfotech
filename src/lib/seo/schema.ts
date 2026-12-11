@@ -30,22 +30,49 @@ export function generateOrganizationSchema() {
       siteConfig.links.twitter,
       siteConfig.links.linkedin,
       siteConfig.links.facebook,
+      siteConfig.links.youtube,
+      siteConfig.links.instagram,
     ],
-    foundingDate: "2015",
+    foundingDate: siteConfig.foundingDate,
+    foundingLocation: {
+      "@type": "Place",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Bengaluru",
+        addressRegion: "Karnataka",
+        addressCountry: "India",
+      },
+    },
     numberOfEmployees: {
       "@type": "QuantitativeValue",
       minValue: 50,
       maxValue: 200,
     },
-    areaServed: {
-      "@type": "GeoCircle",
-      geoMidpoint: {
-        "@type": "GeoCoordinates",
-        latitude: 12.9716,
-        longitude: 77.5946,
+    areaServed: [
+      {
+        "@type": "Country",
+        name: "India",
       },
-      geoRadius: "50000",
-    },
+      {
+        "@type": "GeoCircle",
+        geoMidpoint: {
+          "@type": "GeoCoordinates",
+          latitude: siteConfig.geo.latitude,
+          longitude: siteConfig.geo.longitude,
+        },
+        geoRadius: "50000",
+      },
+    ],
+    knowsAbout: [
+      "Fleet Management Software",
+      "Field Force Management",
+      "School Bus Tracking",
+      "Employee Transport Management",
+      "AI-Powered Solutions",
+      "Enterprise Software Development",
+      "Mobile App Development",
+      "Workspace Management",
+    ],
   };
 }
 
@@ -61,11 +88,12 @@ export function generateWebSiteSchema() {
     publisher: {
       "@id": `${siteConfig.url}/#organization`,
     },
+    inLanguage: "en-US",
     potentialAction: {
       "@type": "SearchAction",
       target: {
         "@type": "EntryPoint",
-        urlTemplate: `${siteConfig.url}/search?q={search_term_string}`,
+        urlTemplate: `${siteConfig.url}/blogs?search={search_term_string}`,
       },
       "query-input": "required name=search_term_string",
     },
@@ -76,13 +104,14 @@ export function generateWebSiteSchema() {
 export function generateLocalBusinessSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": "ProfessionalService",
     "@id": `${siteConfig.url}/#localbusiness`,
     name: siteConfig.name,
     image: `${siteConfig.url}/images/logo/asti-logo.svg`,
     url: siteConfig.url,
     telephone: siteConfig.contact.phone,
     email: siteConfig.contact.email,
+    description: siteConfig.description,
     address: {
       "@type": "PostalAddress",
       streetAddress: siteConfig.contact.address.street,
@@ -93,8 +122,8 @@ export function generateLocalBusinessSchema() {
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: 12.9716,
-      longitude: 77.5946,
+      latitude: siteConfig.geo.latitude,
+      longitude: siteConfig.geo.longitude,
     },
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
@@ -103,6 +132,12 @@ export function generateLocalBusinessSchema() {
       closes: "18:00",
     },
     priceRange: "$$",
+    sameAs: [
+      siteConfig.links.linkedin,
+      siteConfig.links.facebook,
+      siteConfig.links.youtube,
+      siteConfig.links.instagram,
+    ],
   };
 }
 
@@ -156,19 +191,21 @@ export function generateServiceSchema({
   };
 }
 
-// Product Schema (for Solutions)
+// Product Schema (for Solutions) - SoftwareApplication
 export function generateProductSchema({
   name,
   description,
   url,
   image,
   features,
+  applicationCategory = "BusinessApplication",
 }: {
   name: string;
   description: string;
   url: string;
   image?: string;
   features?: string[];
+  applicationCategory?: string;
 }) {
   return {
     "@context": "https://schema.org",
@@ -177,26 +214,29 @@ export function generateProductSchema({
     description,
     url: `${siteConfig.url}${url}`,
     image: image || siteConfig.ogImage,
-    applicationCategory: "BusinessApplication",
+    applicationCategory,
     operatingSystem: "Web, iOS, Android",
     offers: {
       "@type": "Offer",
-      price: "0",
-      priceCurrency: "INR",
       availability: "https://schema.org/InStock",
-    },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.8",
-      ratingCount: "150",
-      bestRating: "5",
-      worstRating: "1",
+      priceCurrency: "INR",
+      price: "0",
+      priceValidUntil: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+      seller: {
+        "@type": "Organization",
+        name: siteConfig.name,
+        url: siteConfig.url,
+      },
     },
     featureList: features?.join(", "),
     provider: {
       "@type": "Organization",
       name: siteConfig.name,
       url: siteConfig.url,
+    },
+    creator: {
+      "@type": "Organization",
+      name: siteConfig.name,
     },
   };
 }
@@ -210,6 +250,7 @@ export function generateArticleSchema({
   datePublished,
   dateModified,
   author = "Asti Infotech",
+  keywords,
 }: {
   title: string;
   description: string;
@@ -218,6 +259,7 @@ export function generateArticleSchema({
   datePublished: string;
   dateModified?: string;
   author?: string;
+  keywords?: string[];
 }) {
   return {
     "@context": "https://schema.org",
@@ -245,7 +287,46 @@ export function generateArticleSchema({
       "@type": "WebPage",
       "@id": `${siteConfig.url}${url}`,
     },
+    inLanguage: "en-US",
+    keywords: keywords?.join(", "),
   };
+}
+
+// WebPage Schema - for individual pages
+export function generateWebPageSchema({
+  name,
+  description,
+  url,
+  breadcrumb,
+}: {
+  name: string;
+  description: string;
+  url: string;
+  breadcrumb?: { name: string; url: string }[];
+}) {
+  const schema: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${siteConfig.url}${url}#webpage`,
+    name,
+    description,
+    url: `${siteConfig.url}${url}`,
+    isPartOf: {
+      "@id": `${siteConfig.url}/#website`,
+    },
+    about: {
+      "@id": `${siteConfig.url}/#organization`,
+    },
+    inLanguage: "en-US",
+  };
+
+  if (breadcrumb && breadcrumb.length > 0) {
+    schema.breadcrumb = {
+      "@id": `${siteConfig.url}${url}#breadcrumb`,
+    };
+  }
+
+  return schema;
 }
 
 // JobPosting Schema

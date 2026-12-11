@@ -1,9 +1,33 @@
 import { Metadata } from "next";
 import HeroSub from "@/app/components/SharedComponent/HeroSub";
+import JsonLd from "@/app/components/SEO/JsonLd";
+import { generateBreadcrumbSchema, generateWebPageSchema } from "@/lib/seo/schema";
+import { siteConfig } from "@/lib/seo/config";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Asti Infotech",
-  description: "Learn how Asti Infotech collects, uses, and protects your personal information.",
+  title: "Privacy Policy - Data Protection & Information Security",
+  description: "Learn how Asti Infotech collects, uses, and protects your personal information. Our commitment to data privacy and security for all users and customers.",
+  keywords: [
+    "privacy policy",
+    "data protection",
+    "information security",
+    "GDPR compliance",
+    "data privacy",
+  ],
+  openGraph: {
+    title: "Privacy Policy | Asti Infotech",
+    description: "Learn how Asti Infotech collects, uses, and protects your personal information.",
+    url: `${siteConfig.url}/privacy-policy`,
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Privacy Policy | Asti Infotech",
+    description: "Learn how Asti Infotech collects, uses, and protects your personal information.",
+  },
+  alternates: {
+    canonical: `${siteConfig.url}/privacy-policy`,
+  },
 };
 
 const PrivacyPolicyPage = () => {
@@ -12,8 +36,24 @@ const PrivacyPolicyPage = () => {
     { href: "/privacy-policy", text: "Privacy Policy" },
   ];
 
+  const breadcrumbs = [
+    { name: "Home", url: "/" },
+    { name: "Privacy Policy", url: "/privacy-policy" },
+  ];
+
+  const pageSchemas = [
+    generateWebPageSchema({
+      name: "Privacy Policy",
+      description: "Learn how Asti Infotech collects, uses, and protects your personal information.",
+      url: "/privacy-policy",
+      breadcrumb: breadcrumbs,
+    }),
+    generateBreadcrumbSchema(breadcrumbs),
+  ];
+
   return (
     <>
+      <JsonLd data={pageSchemas} />
       <HeroSub
         title="Privacy Policy"
         description="Your privacy is important to us. This policy explains how we collect, use, and protect your information."

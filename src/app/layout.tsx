@@ -12,11 +12,14 @@ import JsonLd from "@/app/components/SEO/JsonLd";
 import { generateOrganizationSchema, generateWebSiteSchema } from "@/lib/seo/schema";
 import { siteConfig } from "@/lib/seo/config";
 
+// Optimize font loading - only load weights actually used
 const figtree = Figtree({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-figtree",
   display: "swap",
+  preload: true,
+  fallback: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
 });
 
 // Global metadata configuration
@@ -71,9 +74,11 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  verification: {
-    google: "your-google-verification-code",
-  },
+  // Add verification codes after setting up Search Console/Bing Webmaster
+  // verification: {
+  //   google: "your-google-verification-code",
+  //   bing: "your-bing-verification-code",
+  // },
   alternates: {
     canonical: siteConfig.url,
   },
@@ -91,15 +96,17 @@ export const metadata: Metadata = {
   },
 };
 
-// Viewport configuration
+// Viewport configuration for Core Web Vitals
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
+  userScalable: true,
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
     { media: "(prefers-color-scheme: dark)", color: "#950404" },
   ],
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -116,23 +123,46 @@ export default function RootLayout({
   return (
     <html lang="en" className={figtree.variable}>
       <head>
-        {/* Preconnect to important domains */}
+        {/* Preconnect to important domains for faster resource loading */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         
-        {/* DNS Prefetch */}
+        {/* DNS Prefetch for third-party domains */}
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+        <link rel="dns-prefetch" href="https://blog.astiinfotech.com" />
+        
+        {/* Preload critical assets for LCP improvement */}
+        <link 
+          rel="preload" 
+          href="/images/logo/asti-logo.svg" 
+          as="image" 
+          type="image/svg+xml"
+        />
         
         {/* Global JSON-LD Schema */}
         <JsonLd data={globalSchemas} />
       </head>
-      <body className={`${figtree.className}`}>
-        <NextTopLoader color="#950404" />
+      <body className={`${figtree.className} antialiased`}>
+        {/* Skip to main content link for accessibility */}
+        <a 
+          href="#main-content" 
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-white focus:rounded-md"
+        >
+          Skip to main content
+        </a>
+        
+        <NextTopLoader 
+          color="#950404" 
+          showSpinner={false}
+          height={3}
+          shadow="0 0 10px #950404,0 0 5px #950404"
+        />
         <LenisProvider>
           <AuthDialogProvider>
             <SessionProviderComp>
               <Header />
-              <main id="main-content" role="main">
+              <main id="main-content" role="main" tabIndex={-1}>
                 {children}
               </main>
               <Footer />

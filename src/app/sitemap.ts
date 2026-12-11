@@ -1,210 +1,237 @@
 import { MetadataRoute } from "next";
-import { getAllPosts } from "@/utils/markdown";
+import { siteConfig } from "@/lib/seo/config";
 
-const baseUrl = "https://astiinfotech.com";
+const baseUrl = siteConfig.url;
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  // Get all blog posts
-  const posts = getAllPosts(["slug", "date"]);
-  const blogUrls = posts.map((post) => ({
-    url: `${baseUrl}/blogs/${post.slug}`,
-    lastModified: new Date(post.date),
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const currentDate = new Date();
 
-  // Static pages
-  const staticPages = [
-    // Main pages
+  // Static pages with priority and change frequency
+  const staticPages: MetadataRoute.Sitemap = [
+    // Main pages - highest priority
     {
       url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "weekly" as const,
+      lastModified: currentDate,
+      changeFrequency: "weekly",
       priority: 1.0,
     },
     {
       url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/about/culture`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${baseUrl}/about/team`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/careers`,
-      lastModified: new Date(),
-      changeFrequency: "weekly" as const,
+      lastModified: currentDate,
+      changeFrequency: "weekly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/blogs`,
-      lastModified: new Date(),
-      changeFrequency: "daily" as const,
+      lastModified: currentDate,
+      changeFrequency: "daily",
       priority: 0.8,
     },
 
-    // Solutions pages
+    // Solutions pages - high priority product pages
     {
       url: `${baseUrl}/solutions`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/solutions/afm`,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/solutions/imprint`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/solutions/vtms`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/solutions/trakom`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/solutions/dialtm`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/solutions/video-kyc`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/solutions/mshop`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/solutions/afm`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
+      priority: 0.7,
     },
     {
       url: `${baseUrl}/solutions/workspace`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
       priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/solutions/vms`,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/solutions/video-kyc`,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/solutions/mshop`,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
+      priority: 0.6,
     },
     {
       url: `${baseUrl}/solutions/ai-assist`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
+      priority: 0.7,
     },
 
-    // Industries pages
+    // Industries pages - high priority vertical pages
     {
       url: `${baseUrl}/industries`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/industries/healthcare`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/industries/banking-finance`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/industries/logistics`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/industries/ecommerce`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/industries/education`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/industries/manufacturing`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
+      url: `${baseUrl}/industries/corporate-transport`,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
       priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/industries/ecommerce`,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/industries/manufacturing`,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
+      priority: 0.7,
     },
 
     // Resources pages
     {
-      url: `${baseUrl}/resources`,
-      lastModified: new Date(),
-      changeFrequency: "weekly" as const,
-      priority: 0.7,
-    },
-    {
       url: `${baseUrl}/resources/case-studies`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${baseUrl}/resources/faqs`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: `${baseUrl}/testimonials`,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
       priority: 0.6,
     },
 
-    // Other pages
+    // Legal pages - lower priority but required
     {
-      url: `${baseUrl}/services`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
+      url: `${baseUrl}/privacy-policy`,
+      lastModified: currentDate,
+      changeFrequency: "yearly",
+      priority: 0.3,
     },
     {
-      url: `${baseUrl}/portfolio`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/pricing`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
+      url: `${baseUrl}/terms-conditions`,
+      lastModified: currentDate,
+      changeFrequency: "yearly",
+      priority: 0.3,
     },
   ];
+
+  // Dynamically fetch blog posts (if WordPress integration works)
+  let blogUrls: MetadataRoute.Sitemap = [];
+  try {
+    const { getAllBlogPosts } = await import("@/lib/wordpress");
+    const posts = await getAllBlogPosts(1, 100);
+    blogUrls = posts.map((post) => ({
+      url: `${baseUrl}/blogs/${post.slug}`,
+      lastModified: new Date(post.date),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    }));
+  } catch {
+    // Fallback: If WordPress fails, try local markdown posts
+    try {
+      const { getAllPosts } = await import("@/utils/markdown");
+      const posts = getAllPosts(["slug", "date"]);
+      blogUrls = posts.map((post) => ({
+        url: `${baseUrl}/blogs/${post.slug}`,
+        lastModified: new Date(post.date),
+        changeFrequency: "monthly" as const,
+        priority: 0.6,
+      }));
+    } catch {
+      // No blog posts available
+      blogUrls = [];
+    }
+  }
 
   return [...staticPages, ...blogUrls];
 }

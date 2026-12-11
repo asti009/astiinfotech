@@ -2,12 +2,14 @@
 export const siteConfig = {
   name: "Asti Infotech",
   description: "Asti Infotech is an AI-powered digital product engineering and consulting company. We design, build, and scale innovative solutions for businesses across Healthcare, BFSI, Logistics, E-Commerce, Education, and Manufacturing industries.",
-  url: "https://astiinfotech.com",
-  ogImage: "https://astiinfotech.com/images/og-image.jpg",
+  url: "https://www.astiinfotech.com",
+  ogImage: "https://www.astiinfotech.com/images/og-image.jpg",
   links: {
     twitter: "https://twitter.com/astiinfotech",
-    linkedin: "https://www.linkedin.com/company/astiinfotech",
-    facebook: "https://www.facebook.com/astiinfotech",
+    linkedin: "https://www.linkedin.com/company/asti-infotech-pvt-ltd",
+    facebook: "https://www.facebook.com/astiinfotech1/",
+    youtube: "https://youtube.com/@astiinfotech",
+    instagram: "https://instagram.com/astiinfotech",
   },
   creator: "Asti Infotech",
   keywords: [
@@ -16,40 +18,48 @@ export const siteConfig = {
     "software development",
     "fleet management",
     "vehicle tracking",
-    "school security",
-    "video KYC",
-    "field force monitoring",
-    "employee transport",
+    "school bus tracking",
+    "field force management",
+    "employee transport management",
     "enterprise software",
     "mobile app development",
     "web development",
     "healthcare IT",
     "fintech solutions",
     "logistics software",
-    "e-commerce solutions",
+    "BFSI technology solutions",
     "edtech solutions",
-    "manufacturing software",
+    "pharma field force",
+    "workspace management",
   ],
   authors: [
     {
       name: "Asti Infotech",
-      url: "https://astiinfotech.com",
+      url: "https://www.astiinfotech.com",
     },
   ],
   contact: {
     email: "info@astiinfotech.com",
     phone: "+91-8043058884",
     address: {
-      street: "123 Tech Park",
-      city: "Bangalore",
+      street: "Ground Floor, Sri Varu Plaza, Hustle Hub 1905, 1779, 19th Main Rd, 1st Sector, HSR Layout",
+      city: "Bengaluru",
       state: "Karnataka",
-      postalCode: "560001",
+      postalCode: "560102",
       country: "India",
     },
   },
   social: {
     twitter: "@astiinfotech",
   },
+  // Geo coordinates for LocalBusiness schema
+  geo: {
+    latitude: 12.9121,
+    longitude: 77.6446,
+  },
+  // Founding information
+  foundingDate: "2015",
+  foundingLocation: "Bengaluru, India",
 };
 
 // Default metadata for pages
@@ -104,9 +114,9 @@ export const defaultMetadata = {
       "max-snippet": -1,
     },
   },
+  // Add your verification codes here after setting up Search Console
   verification: {
-    google: "your-google-verification-code",
-    // yandex: "your-yandex-verification-code",
+    // google: "your-google-site-verification-code",
     // bing: "your-bing-verification-code",
   },
   alternates: {

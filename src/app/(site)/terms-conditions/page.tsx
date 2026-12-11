@@ -1,9 +1,33 @@
 import { Metadata } from "next";
 import HeroSub from "@/app/components/SharedComponent/HeroSub";
+import JsonLd from "@/app/components/SEO/JsonLd";
+import { generateBreadcrumbSchema, generateWebPageSchema } from "@/lib/seo/schema";
+import { siteConfig } from "@/lib/seo/config";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | Asti Infotech",
-  description: "Read the terms and conditions for using Asti Infotech's website and services.",
+  title: "Terms & Conditions - Service Agreement & Usage Policy",
+  description: "Read the terms and conditions for using Asti Infotech's website and services. Understand our service agreement, usage policies, and legal guidelines.",
+  keywords: [
+    "terms and conditions",
+    "service agreement",
+    "usage policy",
+    "legal terms",
+    "user agreement",
+  ],
+  openGraph: {
+    title: "Terms & Conditions | Asti Infotech",
+    description: "Read the terms and conditions for using Asti Infotech's website and services.",
+    url: `${siteConfig.url}/terms-conditions`,
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Terms & Conditions | Asti Infotech",
+    description: "Read the terms and conditions for using Asti Infotech's website and services.",
+  },
+  alternates: {
+    canonical: `${siteConfig.url}/terms-conditions`,
+  },
 };
 
 const TermsConditionsPage = () => {
@@ -12,8 +36,24 @@ const TermsConditionsPage = () => {
     { href: "/terms-conditions", text: "Terms & Conditions" },
   ];
 
+  const breadcrumbs = [
+    { name: "Home", url: "/" },
+    { name: "Terms & Conditions", url: "/terms-conditions" },
+  ];
+
+  const pageSchemas = [
+    generateWebPageSchema({
+      name: "Terms & Conditions",
+      description: "Read the terms and conditions for using Asti Infotech's website and services.",
+      url: "/terms-conditions",
+      breadcrumb: breadcrumbs,
+    }),
+    generateBreadcrumbSchema(breadcrumbs),
+  ];
+
   return (
     <>
+      <JsonLd data={pageSchemas} />
       <HeroSub
         title="Terms & Conditions"
         description="Please read these terms carefully before using our website and services."

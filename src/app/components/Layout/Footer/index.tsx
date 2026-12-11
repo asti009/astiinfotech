@@ -9,7 +9,7 @@ const Footer: FC = () => {
 
   const solutions = [
     { name: "AFM - Employee Transport", href: "/solutions/afm" },
-    { name: "IMPRINT AI", href: "/solutions/imprint" },
+    { name: "IMPRINT", href: "/solutions/imprint" },
     { name: "TRAKOM - School Bus Tracking", href: "/solutions/trakom" },
     { name: "DialTM - Video Conferencing", href: "/solutions/dialtm" },
     { name: "Workspace Management", href: "/solutions/workspace" },
@@ -18,11 +18,12 @@ const Footer: FC = () => {
   ];
 
   const industries = [
-    { name: "Healthcare", href: "/industries/healthcare" },
+    { name: "Pharma", href: "/industries/healthcare" },
     { name: "Education", href: "/industries/education" },
-    { name: "Banking & Finance", href: "/industries/banking-finance" },
-    { name: "E-Commerce", href: "/industries/ecommerce" },
-    { name: "Logistics & Transport", href: "/industries/logistics" },
+    { name: "Banks & NBFCs", href: "/industries/banking-finance" },
+    { name: "Logistics", href: "/industries/logistics" },
+    { name: "Corporate Transport", href: "/industries/corporate-transport" },
+    // { name: "E-Commerce", href: "/industries/ecommerce" },
     // { name: "Manufacturing", href: "/industries/manufacturing" },
     // { name: "All Industries", href: "/industries" },
   ];
@@ -58,7 +59,7 @@ const Footer: FC = () => {
   };
 
   return (
-    <footer className="bg-grey">
+    <footer className="bg-grey" role="contentinfo" aria-label="Site footer">
       {/* Main Footer */}
       <div className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4 py-12 lg:py-16">
         <div className="grid grid-cols-12 gap-8 lg:gap-10">
@@ -66,7 +67,7 @@ const Footer: FC = () => {
           {/* Logo & Social Column */}
           <div className="col-span-12 lg:col-span-3">
             {/* Logo */}
-            <Link href="/" className="inline-block mb-4">
+            <Link href="/" className="inline-block mb-4" aria-label="Asti Infotech - Go to homepage">
               <Image
                 src="/images/logo/asti-logo.svg"
                 alt="Asti Infotech"
@@ -82,20 +83,22 @@ const Footer: FC = () => {
             </p>
 
             {/* Social Icons */}
-            <div className="flex flex-wrap gap-2 mb-8">
-              {socialLinks.map((social, index) => (
-                <Link
-                  key={index}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                  className="w-9 h-9 flex items-center justify-center rounded-lg border border-black/10 text-black/60 hover:bg-black hover:text-white hover:border-black transition-all duration-200"
-                >
-                  <Icon icon={social.icon} width="18" height="18" />
-                </Link>
-              ))}
-            </div>
+            <nav aria-label="Social media links">
+              <div className="flex flex-wrap gap-2 mb-8">
+                {socialLinks.map((social, index) => (
+                  <Link
+                    key={index}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Follow us on ${social.label}`}
+                    className="w-9 h-9 flex items-center justify-center rounded-lg border border-black/10 text-black/60 hover:bg-black hover:text-white hover:border-black transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+                  >
+                    <Icon icon={social.icon} width="18" height="18" aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>
+            </nav>
 
             {/* Subscribe Form */}
             {/* <form onSubmit={handleSubscribe} className="relative">
@@ -117,7 +120,7 @@ const Footer: FC = () => {
           </div>
 
           {/* Solutions Column */}
-          <div className="col-span-6 md:col-span-3 lg:col-span-2">
+          <nav className="col-span-6 md:col-span-3 lg:col-span-2" aria-label="Solutions">
             <h4 className="text-sm font-semibold text-black mb-5">
               Solutions
             </h4>
@@ -128,17 +131,17 @@ const Footer: FC = () => {
                     href={item.href}
                     target={item.external ? "_blank" : undefined}
                     rel={item.external ? "noopener noreferrer" : undefined}
-                    className="text-sm text-black/60 hover:text-black transition-colors"
+                    className="text-sm text-black/60 hover:text-black transition-colors focus:outline-none focus:text-primary"
                   >
                     {item.name}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           {/* Industries Column */}
-          <div className="col-span-6 md:col-span-3 lg:col-span-2">
+          <nav className="col-span-6 md:col-span-3 lg:col-span-2" aria-label="Industries">
             <h4 className="text-sm font-semibold text-black mb-5">
               Industries
             </h4>
@@ -147,17 +150,17 @@ const Footer: FC = () => {
                 <li key={index}>
                   <Link
                     href={item.href}
-                    className="text-sm text-black/60 hover:text-black transition-colors"
+                    className="text-sm text-black/60 hover:text-black transition-colors focus:outline-none focus:text-primary"
                   >
                     {item.name}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           {/* Company Column */}
-          <div className="col-span-6 md:col-span-3 lg:col-span-2">
+          <nav className="col-span-6 md:col-span-3 lg:col-span-2" aria-label="Company">
             <h4 className="text-sm font-semibold text-black mb-5">
               Company
             </h4>
@@ -166,17 +169,17 @@ const Footer: FC = () => {
                 <li key={index}>
                   <Link
                     href={item.href}
-                    className="text-sm text-black/60 hover:text-black transition-colors"
+                    className="text-sm text-black/60 hover:text-black transition-colors focus:outline-none focus:text-primary"
                   >
                     {item.name}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           {/* Resources Column */}
-          <div className="col-span-6 md:col-span-3 lg:col-span-3">
+          <nav className="col-span-6 md:col-span-3 lg:col-span-3" aria-label="Resources">
             <h4 className="text-sm font-semibold text-black mb-5">
               Resources
             </h4>
@@ -185,7 +188,7 @@ const Footer: FC = () => {
                 <li key={index}>
                   <Link
                     href={item.href}
-                    className="text-sm text-black/60 hover:text-black transition-colors"
+                    className="text-sm text-black/60 hover:text-black transition-colors focus:outline-none focus:text-primary"
                   >
                     {item.name}
                   </Link>
@@ -197,13 +200,13 @@ const Footer: FC = () => {
             <div className="mt-6">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 bg-black text-white text-sm font-medium px-4 py-2.5 rounded-lg hover:bg-primary transition-colors"
+                className="inline-flex items-center gap-2 bg-black text-white text-sm font-medium px-4 py-2.5 rounded-lg hover:bg-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
               >
                 Get in Touch
-                <Icon icon="tabler:arrow-right" width="16" height="16" />
+                <Icon icon="tabler:arrow-right" width="16" height="16" aria-hidden="true" />
               </Link>
             </div>
-          </div>
+          </nav>
         </div>
       </div>
 
@@ -220,21 +223,23 @@ const Footer: FC = () => {
             </div>
 
             {/* Legal Links */}
-            <div className="flex flex-wrap items-center gap-4 text-sm">
-              <Link
-                href="/privacy-policy"
-                className="text-black/60 hover:text-black transition-colors"
-              >
-                Privacy Policy
-              </Link>
-              <span className="text-black/20">|</span>
-              <Link
-                href="/terms-conditions"
-                className="text-black/60 hover:text-black transition-colors"
-              >
-                Terms & Conditions
-              </Link>
-            </div>
+            <nav aria-label="Legal links">
+              <div className="flex flex-wrap items-center gap-4 text-sm">
+                <Link
+                  href="/privacy-policy"
+                  className="text-black/60 hover:text-black transition-colors focus:outline-none focus:text-primary"
+                >
+                  Privacy Policy
+                </Link>
+                <span className="text-black/20" aria-hidden="true">|</span>
+                <Link
+                  href="/terms-conditions"
+                  className="text-black/60 hover:text-black transition-colors focus:outline-none focus:text-primary"
+                >
+                  Terms & Conditions
+                </Link>
+              </div>
+            </nav>
           </div>
         </div>
       </div>

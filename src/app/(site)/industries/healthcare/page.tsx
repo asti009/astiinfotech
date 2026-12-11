@@ -7,23 +7,38 @@ import {
   IndustryCTA,
 } from "@/app/components/Industry";
 import JsonLd from "@/app/components/SEO/JsonLd";
+import { RelatedContent } from "@/app/components/SEO";
 import { generateServiceSchema, generateBreadcrumbSchema } from "@/lib/seo/schema";
+import { industryLinks } from "@/lib/seo/internal-links";
 import { siteConfig } from "@/lib/seo/config";
 import Location from "@/app/components/Contact/OfficeLocation";
+import {
+  PharmaProblem,
+  PharmaStats,
+  PharmaWhyImprint,
+  PharmaHowItWorks,
+  PharmaPlatform,
+  PharmaCapabilities,
+  PharmaAudience,
+} from "@/app/components/Pharma";
 
 export const metadata: Metadata = {
-  title: "Healthcare Solutions - Video KYC, Patient Verification & AI Analytics",
-  description: "Transform healthcare operations with Asti Infotech's products. Video KYC for patient onboarding, AI-powered analytics, field force management for medical reps, and secure digital verification solutions.",
+  title: "Pharma Field Force Management Software | IMPRINT for Pharma",
+  description: "Empower medical representatives with IMPRINT field force management software. Plan doctor visits, track field activities, manage territories, and capture feedback through one connected platform.",
   keywords: [
-    "healthcare video KYC",
-    "patient identity verification",
-    "medical rep tracking",
-    "healthcare AI solutions",
     "pharma field force management",
+    "medical representative tracking",
+    "doctor visit management",
+    "pharma sales software",
+    "MR tracking software",
+    "healthcare field force",
+    "territory management pharma",
+    "pharmaceutical sales tracking",
+    "field force automation",
   ],
   openGraph: {
-    title: "Healthcare Solutions | Asti Infotech",
-    description: "Video KYC, AI analytics, and field force solutions for healthcare providers and pharma companies.",
+    title: "Pharma Field Force Management | Asti Infotech",
+    description: "Every doctor visit planned. Every field activity tracked. Transform your pharma sales operations with IMPRINT.",
     url: `${siteConfig.url}/industries/healthcare`,
   },
   alternates: {
@@ -31,141 +46,102 @@ export const metadata: Metadata = {
   },
 };
 
-const healthcareProducts = [
+const pharmaProducts = [
   {
-    name: "Video KYC",
-    tagline: "HIPAA-Compliant Patient Verification",
-    description: "Streamline patient onboarding with secure video-based identity verification. Reduce registration time from hours to minutes while maintaining complete regulatory compliance.",
-    icon: "mdi:video-account",
-    features: [
-      "Live video patient verification",
-      "AI-powered document validation",
-      "Aadhaar & insurance card verification",
-      "Secure audit trails for compliance",
-    ],
-    link: "/solutions/video-kyc",
-  },
-  {
-    name: "Asti AI",
-    tagline: "Intelligent Healthcare Analytics",
-    description: "Leverage AI to analyze patient data, predict health trends, and optimize hospital operations. Make data-driven decisions with real-time insights.",
-    icon: "mdi:brain",
-    features: [
-      "Predictive patient flow analytics",
-      "Resource utilization optimization",
-      "Clinical decision support",
-      "Real-time operational dashboards",
-    ],
-    link: "/solutions/ai-assist",
-  },
-  {
-    name: "AFM",
-    tagline: "Pharma Field Force Management",
-    description: "Track and manage your pharmaceutical sales representatives with GPS tracking, visit verification, and real-time reporting.",
+    name: "IMPRINT",
+    tagline: "Complete Pharma Field Force Platform",
+    description: "IMPRINT transforms how pharmaceutical companies manage medical representatives. Plan doctor visits with structured beat planning, verify every meeting with geo-tagged proof, capture feedback digitally, and give sales managers real-time visibility into territory coverage — all from one connected platform.",
     icon: "mdi:map-marker-account",
     features: [
-      "Medical rep GPS tracking",
-      "Doctor visit verification",
-      "Sample distribution tracking",
-      "Territory coverage analytics",
+      "Live MR location tracking with real-time territory visibility",
+      "Geo-tagged doctor visit verification with photo proof",
+      "Smart beat planning for optimized daily schedules",
+      "Digital feedback capture with configurable forms",
     ],
-    link: "/solutions/afm",
-  },
-  {
-    name: "DialTM",
-    tagline: "Healthcare Communication Hub",
-    description: "Unified communication platform for patient engagement, appointment reminders, and follow-up management.",
-    icon: "mdi:phone-message",
-    features: [
-      "Automated appointment reminders",
-      "Patient follow-up campaigns",
-      "Multi-channel communication",
-      "Healthcare call analytics",
-    ],
-    link: "/solutions/dialtm",
+    link: "/solutions/imprint",
   },
 ];
 
-const healthcareUseCases = [
+const pharmaUseCases = [
   {
-    title: "Patient Onboarding",
-    challenge: "A multi-specialty hospital was spending 45+ minutes per patient on registration, with manual document verification causing long wait times.",
-    solution: "Implemented Video KYC for instant patient verification, integrating with their HMS for seamless data flow. Patients can now complete registration from home.",
-    product: "Video KYC",
-    results: [
-      "Registration time reduced from 45 minutes to 8 minutes",
-      "Patient satisfaction scores improved by 40%",
-      "Front desk staff productivity increased by 3x",
-      "Zero compliance issues in regulatory audits",
-    ],
-    icon: "mdi:shield-check",
-  },
-  {
-    title: "Pharma Sales Tracking",
-    challenge: "A pharmaceutical company had no visibility into their 500+ medical reps' field activities. Fake visit reports were affecting sales integrity.",
-    solution: "Deployed AFM with geo-fenced visit verification, real-time tracking, and digital expense management.",
-    product: "AFM",
+    title: "Doctor Visit Management",
+    challenge: "Sales managers lacked reliable information about planned appointments, completed visits, and territory coverage. Manual reporting caused delays in collecting doctor feedback.",
+    solution: "Deployed IMPRINT with geo-tagged visit verification, digital forms for capturing feedback, and real-time dashboards for managers to monitor field activities.",
+    product: "IMPRINT",
     results: [
       "Visit authenticity improved to 98%",
-      "Field productivity increased by 35%",
-      "Expense fraud reduced by 90%",
-      "Territory coverage optimized by 25%",
+      "Feedback collection time reduced by 70%",
+      "Territory visibility increased by 100%",
+      "Same-day access to field reports",
+    ],
+    icon: "mdi:doctor",
+  },
+  {
+    title: "Beat Planning & Territory Coverage",
+    challenge: "Medical representatives struggled to coordinate multiple doctor appointments across different locations. Unstructured planning led to inefficient routes and missed appointments.",
+    solution: "Implemented structured beat planning with appointment scheduling, route organization, and daily schedule management through IMPRINT mobile app.",
+    product: "IMPRINT",
+    results: [
+      "20-22% improvement in workforce efficiency",
+      "30% more doctor visits per day",
+      "Reduced travel time between appointments",
+      "Better territory coverage analytics",
     ],
     icon: "mdi:map-marker-path",
   },
   {
-    title: "Hospital Operations",
-    challenge: "A hospital chain was struggling with unpredictable patient volumes, leading to staff shortages during peak hours.",
-    solution: "Implemented Asti AI for predictive analytics, analyzing historical data to forecast patient flow and optimize resource allocation.",
-    product: "Asti AI",
+    title: "Paperless Field Operations",
+    challenge: "Recording visit details, maintaining customer information, and preparing daily reports manually created significant administrative burden and repetitive documentation.",
+    solution: "Replaced paper-based workflows with dynamic digital forms, mobile document capture, and automated report generation through IMPRINT.",
+    product: "IMPRINT",
     results: [
-      "Patient wait times reduced by 50%",
-      "Staff utilization improved by 30%",
-      "Operational costs reduced by ₹2 Cr annually",
-      "Emergency response time improved by 40%",
+      "16% time saved through automation",
+      "Zero paper-based documentation",
+      "Instant access to visit history",
+      "Standardized field reporting",
     ],
-    icon: "mdi:chart-timeline-variant",
+    icon: "mdi:file-document-check",
   },
 ];
 
-const healthcareBenefits = [
+const pharmaBenefits = [
   {
-    title: "Faster Patient Care",
-    description: "Reduce administrative time and get patients to care faster with automated verification.",
-    metric: "60%",
-    icon: "mdi:lightning-bolt",
-  },
-  {
-    title: "Compliance Ready",
-    description: "Built-in HIPAA, NABH, and regulatory compliance with complete audit trails.",
+    title: "Field Visibility",
+    description: "Real-time visibility into medical representatives' field activities with live tracking and centralized reporting.",
     metric: "100%",
-    icon: "mdi:shield-check",
+    icon: "mdi:eye-outline",
   },
   {
-    title: "Cost Reduction",
-    description: "Lower operational costs through automation and optimized resource allocation.",
-    metric: "40%",
-    icon: "mdi:trending-down",
+    title: "Workforce Efficiency",
+    description: "Structured beat planning and appointment scheduling improve field team productivity.",
+    metric: "22%↑",
+    icon: "mdi:trending-up",
   },
   {
-    title: "Data-Driven Insights",
-    description: "Make informed decisions with AI-powered analytics and real-time dashboards.",
-    metric: "3x",
-    icon: "mdi:chart-areaspline",
+    title: "Time Saved",
+    description: "Automate data management and eliminate paper documentation with digital workflows.",
+    metric: "16%",
+    icon: "mdi:clock-fast",
+  },
+  {
+    title: "Visit Verification",
+    description: "Geo-tagged records with timestamps, photographs, and location data ensure authentic visits.",
+    metric: "98%",
+    icon: "mdi:map-marker-check",
   },
 ];
 
-const HealthcarePage = () => {
+const PharmaPage = () => {
   const breadcrumbs = [
     { name: "Home", url: "/" },
     { name: "Industries", url: "/industries" },
-    { name: "Healthcare", url: "/industries/healthcare" },
+    { name: "Pharma", url: "/industries/healthcare" },
   ];
 
   const pageSchemas = [
     generateServiceSchema({
-      name: "Healthcare Solutions",
-      description: "Video KYC, AI analytics, and field force management solutions for healthcare providers.",
+      name: "Pharma Field Force Management",
+      description: "IMPRINT field force management software for pharmaceutical companies to track medical representatives, manage doctor visits, and optimize territory coverage.",
       url: "/industries/healthcare",
     }),
     generateBreadcrumbSchema(breadcrumbs),
@@ -175,41 +151,69 @@ const HealthcarePage = () => {
     <>
       <JsonLd data={pageSchemas} />
       
+      {/* Hero - Same as other industry pages */}
       <IndustryHero
-        badge="Healthcare"
-        title="Transform Healthcare with"
-        highlight="Asti's Digital Solutions"
-        description="From patient verification to pharma field force management, our products help healthcare organizations deliver better care, ensure compliance, and optimize operations."
+        badge="Pharma"
+        title="IMPRINT Field Force Management"
+        highlight="Configured for Pharma"
+        description="Every doctor visit planned. Every field activity tracked. Empower medical representatives to plan visits, manage territories, capture feedback, and record field activities through one connected platform."
+
       />
 
+      {/* The Problem - 5 Challenges */}
+      <PharmaProblem />
+
+      {/* Stats Section */}
+      <PharmaStats />
+
+      {/* Why IMPRINT - 5 Solutions */}
+      <PharmaWhyImprint />
+
+      {/* How It Works - 7 Steps */}
+      <PharmaHowItWorks />
+
+      {/* Core Platform Features */}
+      <PharmaPlatform />
+
+      {/* Additional Capabilities */}
+      <PharmaCapabilities />
+
+      {/* How IMPRINT Helps Pharma */}
       <IndustryProducts
-        title="Products for Healthcare"
-        subtitle="Purpose-built solutions addressing the unique challenges of hospitals, clinics, and pharmaceutical companies."
-        products={healthcareProducts}
+        title="How IMPRINT Helps Pharma Companies"
+        subtitle="IMPRINT is specifically configured for pharmaceutical field operations — giving you complete control over medical representatives. Track every doctor visit, verify meetings with geo-tagged proof, plan efficient territory coverage, and eliminate manual reporting with digital workflows that capture feedback in real-time."
+        products={pharmaProducts}
       />
 
-      <IndustryUseCases
-        title="Real Healthcare Transformations"
-        subtitle="See how healthcare organizations are achieving measurable results with our solutions."
-        useCases={healthcareUseCases}
-      />
+      {/* Who It's For */}
+      <PharmaAudience />
 
+      {/* Benefits */}
       <IndustryBenefits
-        title="The Asti Healthcare Advantage"
-        subtitle="Measurable improvements across your healthcare operations."
-        benefits={healthcareBenefits}
+        title="The IMPRINT Pharma Advantage"
+        subtitle="Measurable improvements across your pharmaceutical field operations."
+        benefits={pharmaBenefits}
       />
 
+      {/* Related Solutions */}
+      <RelatedContent 
+        links={industryLinks.healthcare} 
+        title="Explore Related Solutions"
+        variant="list"
+      />
+
+      {/* CTA */}
       <IndustryCTA
-        title="Ready to Transform Your Healthcare Operations?"
-        description="Join 500+ healthcare organizations using Asti products. Schedule a demo to see how our solutions can help you."
+        title="Bring Your Pharma Field Team Together"
+        description="Book a personalized walkthrough to explore IMPRINT against your team's territory structure, reporting requirements, and field management workflows."
         primaryCTA={{ text: "Schedule Demo", href: "/contact" }}
-        secondaryCTA={{ text: "View All Products", href: "/solutions" }}
+        secondaryCTA={{ text: "Explore IMPRINT", href: "/solutions/imprint" }}
       />
 
-      <Location />
+      {/* Office Location */}
+      {/* <Location /> */}
     </>
   );
 };
 
-export default HealthcarePage;
+export default PharmaPage;

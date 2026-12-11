@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useId } from "react";
 import Link from "next/link";
 import { Icon } from "@iconify/react";
 import Image from "next/image";
@@ -21,6 +21,7 @@ const processSteps = [
 ];
 
 const ContactHero = () => {
+  const formId = useId();
   const [formData, setFormData] = useState({
     requirement: "",
     expectations: "",
@@ -35,6 +36,7 @@ const ContactHero = () => {
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -58,9 +60,12 @@ const ContactHero = () => {
 
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
-    if (!formData.requirement) newErrors.requirement = "Requirement is required";
-    if (!formData.fullName) newErrors.fullName = "Full name is required";
-    if (!formData.email) newErrors.email = "Email is required";
+    if (!formData.requirement) newErrors.requirement = "Please select a requirement";
+    if (!formData.fullName) newErrors.fullName = "Please enter your full name";
+    if (!formData.email) newErrors.email = "Please enter your email address";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      newErrors.email = "Please enter a valid email address";
+    }
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -68,7 +73,15 @@ const ContactHero = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!validateForm()) return;
+    if (!validateForm()) {
+      // Focus the first field with an error
+      const firstErrorField = Object.keys(errors)[0];
+      if (firstErrorField) {
+        const element = document.getElementById(`${formId}-${firstErrorField}`);
+        element?.focus();
+      }
+      return;
+    }
     
     setIsSubmitting(true);
 
@@ -110,19 +123,19 @@ const ContactHero = () => {
   };
 
   return (
-    <section className="bg-white min-h-screen">
+    <section className="bg-white min-h-screen" aria-labelledby="contact-heading">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 pt-28 lg:pt-36 pb-20 lg:pb-28">
           {/* Left Side - Content */}
           <div className="lg:pr-8">
             {/* Label */}
             <div className="flex items-center gap-2 mb-8">
-              <span className="w-2 h-2 rounded-full bg-primary"></span>
+              <span className="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
               <span className="text-sm font-medium text-primary uppercase tracking-wide">Contact</span>
             </div>
 
             {/* Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-gray-900 leading-tight mb-6">
+            <h1 id="contact-heading" className="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-gray-900 leading-tight mb-6">
               Turn your Vision<br />
               into <span className="text-primary">Production-<br />grade Reality</span>
             </h1>
@@ -156,7 +169,7 @@ const ContactHero = () => {
                 Bengaluru, Karnataka
               </p>
               <div className="flex items-center gap-1 text-sm">
-                <Icon icon="mdi:star" className="w-4 h-4 text-yellow-500" />
+                <Icon icon="mdi:star" className="w-4 h-4 text-yellow-500" aria-hidden="true" />
                 <span className="text-gray-700 font-medium">4.9</span>
                 <span className="text-gray-500">on Clutch</span>
               </div>
@@ -197,9 +210,13 @@ const ContactHero = () => {
           {/* Right Side - Form */}
           <div className="lg:pl-8">
             {submitted ? (
-              <div className="bg-green-50 border border-green-200 rounded-2xl p-8 text-center">
+              <div 
+                className="bg-green-50 border border-green-200 rounded-2xl p-8 text-center"
+                role="alert"
+                aria-live="polite"
+              >
                 <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Icon icon="mdi:check-circle" className="w-8 h-8 text-green-600" />
+                  <Icon icon="mdi:check-circle" className="w-8 h-8 text-green-600" aria-hidden="true" />
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-2">Thank you for reaching out!</h3>
                 <p className="text-gray-600">We'll get back to you within 24 hours.</p>
@@ -210,17 +227,22 @@ const ContactHero = () => {
                   Tell Us How We Can Help
                 </h2>
 
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form ref={formRef} onSubmit={handleSubmit} className="space-y-6" noValidate>
                   {/* Requirement Dropdown */}
                   <div>
-                    <label htmlFor="requirement" className="block text-sm font-medium text-gray-700 mb-2">
-                      Requirement
+                    <label htmlFor={`${formId}-requirement`} className="block text-sm font-medium text-gray-700 mb-2">
+                      Requirement <span className="text-primary" aria-hidden="true">*</span>
+                      <span className="sr-only">(required)</span>
                     </label>
                     <select
-                      id="requirement"
+                      id={`${formId}-requirement`}
                       name="requirement"
                       value={formData.requirement}
                       onChange={handleChange}
+                      required
+                      aria-required="true"
+                      aria-invalid={errors.requirement ? "true" : "false"}
+                      aria-describedby={errors.requirement ? `${formId}-requirement-error` : undefined}
                       className={`w-full px-4 py-3.5 border ${errors.requirement ? 'border-primary' : 'border-gray-200'} rounded-lg text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors appearance-none cursor-pointer`}
                       style={{
                         backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E")`,
@@ -229,7 +251,7 @@ const ContactHero = () => {
                         backgroundSize: "20px",
                       }}
                     >
-                      <option value=""></option>
+                      <option value="">Select a requirement</option>
                       <option value="Fleet Management Solution">Fleet Management Solution</option>
                       <option value="Field Force Tracking">Field Force Tracking</option>
                       <option value="Video KYC Solution">Video KYC Solution</option>
@@ -242,55 +264,62 @@ const ContactHero = () => {
                       <option value="Other">Other</option>
                     </select>
                     {errors.requirement && (
-                      <p className="mt-1 text-sm text-primary">{errors.requirement}</p>
+                      <p id={`${formId}-requirement-error`} className="mt-1 text-sm text-primary" role="alert">{errors.requirement}</p>
                     )}
                   </div>
 
                   {/* Write your expectations */}
                   <div>
-                    <label htmlFor="expectations" className="block text-sm font-medium text-gray-700 mb-2">
+                    <label htmlFor={`${formId}-expectations`} className="block text-sm font-medium text-gray-700 mb-2">
                       Write your expectations
                     </label>
                     <textarea
-                      id="expectations"
+                      id={`${formId}-expectations`}
                       name="expectations"
                       value={formData.expectations}
                       onChange={handleChange}
                       rows={4}
                       className="w-full px-4 py-3 border border-gray-200 rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors resize-none"
-                      placeholder=""
+                      placeholder="Describe your project requirements..."
                     />
                   </div>
 
                   {/* Company Name & Full Name */}
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="companyName" className="block text-sm font-medium text-gray-700 mb-2">
+                      <label htmlFor={`${formId}-companyName`} className="block text-sm font-medium text-gray-700 mb-2">
                         Company Name
                       </label>
                       <input
                         type="text"
-                        id="companyName"
+                        id={`${formId}-companyName`}
                         name="companyName"
                         value={formData.companyName}
                         onChange={handleChange}
+                        autoComplete="organization"
                         className="w-full px-4 py-3.5 border border-gray-200 rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
                       />
                     </div>
                     <div>
-                      <label htmlFor="fullName" className="block text-sm font-medium text-gray-700 mb-2">
-                        Full Name
+                      <label htmlFor={`${formId}-fullName`} className="block text-sm font-medium text-gray-700 mb-2">
+                        Full Name <span className="text-primary" aria-hidden="true">*</span>
+                        <span className="sr-only">(required)</span>
                       </label>
                       <input
                         type="text"
-                        id="fullName"
+                        id={`${formId}-fullName`}
                         name="fullName"
                         value={formData.fullName}
                         onChange={handleChange}
+                        required
+                        aria-required="true"
+                        aria-invalid={errors.fullName ? "true" : "false"}
+                        aria-describedby={errors.fullName ? `${formId}-fullName-error` : undefined}
+                        autoComplete="name"
                         className={`w-full px-4 py-3.5 border ${errors.fullName ? 'border-primary' : 'border-gray-200'} rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors`}
                       />
                       {errors.fullName && (
-                        <p className="mt-1 text-sm text-primary">{errors.fullName}</p>
+                        <p id={`${formId}-fullName-error`} className="mt-1 text-sm text-primary" role="alert">{errors.fullName}</p>
                       )}
                     </div>
                   </div>
@@ -298,31 +327,38 @@ const ContactHero = () => {
                   {/* Email & Phone */}
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                        Email
+                      <label htmlFor={`${formId}-email`} className="block text-sm font-medium text-gray-700 mb-2">
+                        Email <span className="text-primary" aria-hidden="true">*</span>
+                        <span className="sr-only">(required)</span>
                       </label>
                       <input
                         type="email"
-                        id="email"
+                        id={`${formId}-email`}
                         name="email"
                         value={formData.email}
                         onChange={handleChange}
+                        required
+                        aria-required="true"
+                        aria-invalid={errors.email ? "true" : "false"}
+                        aria-describedby={errors.email ? `${formId}-email-error` : undefined}
+                        autoComplete="email"
                         className={`w-full px-4 py-3.5 border ${errors.email ? 'border-primary' : 'border-gray-200'} rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors`}
                       />
                       {errors.email && (
-                        <p className="mt-1 text-sm text-primary">{errors.email}</p>
+                        <p id={`${formId}-email-error`} className="mt-1 text-sm text-primary" role="alert">{errors.email}</p>
                       )}
                     </div>
                     <div>
-                      <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">
+                      <label htmlFor={`${formId}-phone`} className="block text-sm font-medium text-gray-700 mb-2">
                         Phone
                       </label>
                       <input
                         type="tel"
-                        id="phone"
+                        id={`${formId}-phone`}
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
+                        autoComplete="tel"
                         className="w-full px-4 py-3.5 border border-gray-200 rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
                       />
                     </div>
@@ -330,14 +366,15 @@ const ContactHero = () => {
 
                   {/* Country */}
                   <div>
-                    <label htmlFor="country" className="block text-sm font-medium text-gray-700 mb-2">
+                    <label htmlFor={`${formId}-country`} className="block text-sm font-medium text-gray-700 mb-2">
                       Country
                     </label>
                     <select
-                      id="country"
+                      id={`${formId}-country`}
                       name="country"
                       value={formData.country}
                       onChange={handleChange}
+                      autoComplete="country-name"
                       className="w-full px-4 py-3.5 border border-gray-200 rounded-lg text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors appearance-none cursor-pointer"
                       style={{
                         backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E")`,
@@ -346,7 +383,7 @@ const ContactHero = () => {
                         backgroundSize: "20px",
                       }}
                     >
-                      <option value=""></option>
+                      <option value="">Select a country</option>
                       <option value="India">India</option>
                       <option value="United States">United States</option>
                       <option value="United Kingdom">United Kingdom</option>
@@ -365,21 +402,24 @@ const ContactHero = () => {
                     <input
                       ref={fileInputRef}
                       type="file"
+                      id={`${formId}-file`}
                       onChange={handleFileChange}
                       accept=".pdf,.png,.jpg,.jpeg"
-                      className="hidden"
+                      className="sr-only"
+                      aria-describedby={`${formId}-file-hint`}
                     />
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="w-full py-6 border border-dashed border-gray-300 rounded-lg flex flex-col items-center justify-center hover:border-gray-400 transition-colors cursor-pointer"
+                      aria-describedby={`${formId}-file-hint`}
+                      className="w-full py-6 border border-dashed border-gray-300 rounded-lg flex flex-col items-center justify-center hover:border-gray-400 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
                     >
                       <div className="flex items-center gap-2 text-primary">
-                        <Icon icon="mdi:paperclip" className="w-5 h-5" />
+                        <Icon icon="mdi:paperclip" className="w-5 h-5" aria-hidden="true" />
                         <span className="font-medium">Choose file (20MB max)</span>
                       </div>
-                      <span className="text-sm text-gray-400 mt-1">
-                        {file ? file.name : "format (pdf, png, jpg)"}
+                      <span id={`${formId}-file-hint`} className="text-sm text-gray-400 mt-1">
+                        {file ? file.name : "Accepted formats: PDF, PNG, JPG"}
                       </span>
                     </button>
                   </div>
@@ -388,17 +428,18 @@ const ContactHero = () => {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full group inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-lg select-none transition-all duration-300 ease-in-out bg-gray-900 text-white hover:bg-gray-800 font-medium h-14 px-8 text-base disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full group inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-lg select-none transition-all duration-300 ease-in-out bg-gray-900 text-white hover:bg-gray-800 font-medium h-14 px-8 text-base disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2"
                   >
                     {isSubmitting ? (
                       <>
-                        <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+                        <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" aria-hidden="true"></span>
                         <span>Sending...</span>
+                        <span className="sr-only">Please wait while your message is being sent</span>
                       </>
                     ) : (
                       <>
                         <span>Send Message</span>
-                        <svg className="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg className="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                         </svg>
                       </>

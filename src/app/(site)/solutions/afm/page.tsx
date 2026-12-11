@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import JsonLd from "@/app/components/SEO/JsonLd";
+import { RelatedContent } from "@/app/components/SEO";
 import { generateProductSchema, generateBreadcrumbSchema, generateFAQSchema } from "@/lib/seo/schema";
+import { solutionLinks } from "@/lib/seo/internal-links";
 import { siteConfig } from "@/lib/seo/config";
 import {
   AFMHero,
@@ -119,6 +121,11 @@ const AfmPage = () => {
       {/* <AFMIntegrations /> */}
       <AFMMealManagement />
       <AFMFAQ />
+      <RelatedContent 
+        links={solutionLinks.afm} 
+        title="Explore Related Solutions"
+        showCTA={true}
+      />
       <AFMCTA />
       <Locations />
     </>

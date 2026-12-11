@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback, useId } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { HeaderItem } from "../../../../types/menu";
@@ -8,6 +8,7 @@ import MegaMenu from "./MegaMenu";
 
 const HeaderLink: React.FC<{ item: HeaderItem }> = ({ item }) => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuId = useId();
 
   const handleMouseEnter = () => {
     if (item.megaMenu || item.submenu) {
@@ -18,6 +19,18 @@ const HeaderLink: React.FC<{ item: HeaderItem }> = ({ item }) => {
   const handleMouseLeave = () => {
     setMenuOpen(false);
   };
+
+  // Handle keyboard navigation
+  const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
+    if (item.megaMenu || item.submenu) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        setMenuOpen(!menuOpen);
+      } else if (e.key === 'Escape' && menuOpen) {
+        setMenuOpen(false);
+      }
+    }
+  }, [item.megaMenu, item.submenu, menuOpen]);
 
   // Close menu on scroll
   useEffect(() => {
@@ -64,20 +77,29 @@ const HeaderLink: React.FC<{ item: HeaderItem }> = ({ item }) => {
           className={`w-4 h-4 transition-transform duration-200 ${
             menuOpen ? "rotate-180" : ""
           }`}
+          aria-hidden="true"
         />
       )}
     </>
   );
 
-  const linkClassName = `flex items-center gap-1.5 text-[14px] font-medium tracking-[-0.1px] py-2 transition-colors duration-200 ${
+  const linkClassName = `flex items-center gap-1.5 text-[14px] font-medium tracking-[-0.1px] py-2 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded ${
     isActive
       ? "text-primary"
       : "text-gray-700 hover:text-primary"
   }`;
 
+  // Accessibility attributes for dropdown triggers
+  const dropdownA11yProps = hasDropdown ? {
+    'aria-expanded': menuOpen,
+    'aria-haspopup': 'menu' as const,
+    'aria-controls': menuId,
+  } : {};
+
   return (
     <li
       className="relative"
+      role="none"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
@@ -87,24 +109,35 @@ const HeaderLink: React.FC<{ item: HeaderItem }> = ({ item }) => {
           target="_blank"
           rel="noopener noreferrer"
           className={linkClassName}
+          role="menuitem"
+          onKeyDown={handleKeyDown}
+          {...dropdownA11yProps}
         >
           {linkContent}
+          <span className="sr-only">(opens in new tab)</span>
         </a>
       ) : (
         <Link
           href={item.href}
           className={linkClassName}
+          role="menuitem"
+          onKeyDown={handleKeyDown}
+          aria-current={isActive ? 'page' : undefined}
+          {...dropdownA11yProps}
         >
           {linkContent}
         </Link>
       )}
 
       {/* Mega Menu */}
-      {item.megaMenu && <MegaMenu item={item} isOpen={menuOpen} />}
+      {item.megaMenu && <MegaMenu item={item} isOpen={menuOpen} menuId={menuId} />}
 
       {/* Simple Dropdown (fallback for items without megaMenu) */}
       {item.submenu && !item.megaMenu && (
         <div
+          id={menuId}
+          role="menu"
+          aria-label={`${item.label} submenu`}
           className={`absolute left-1/2 -translate-x-1/2 pt-4 transition-all duration-200 z-[100] ${
             menuOpen
               ? "opacity-100 visible translate-y-0"
@@ -117,7 +150,8 @@ const HeaderLink: React.FC<{ item: HeaderItem }> = ({ item }) => {
                 <Link
                   key={index}
                   href={subItem.href}
-                  className="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors duration-150"
+                  role="menuitem"
+                  className="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors duration-150 focus:outline-none focus-visible:bg-primary/5 focus-visible:text-primary"
                 >
                   <span className="text-sm font-medium">{subItem.label}</span>
                 </Link>
