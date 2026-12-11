@@ -22,24 +22,24 @@ const FeaturedProduct = () => {
   };
 
   return (
-    <section className="bg-black py-20  overflow-hidden">
+    <section className="bg-black py-16 lg:py-20 overflow-hidden">
       <div ref={ref} className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4">
         {/* Header with animated text */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="mb-8"
+          className="mb-6 sm:mb-8"
         >
           {/* Product Label */}
-          <div className="flex items-center gap-3 mb-6">
-            <span className="text-white/60 text-sm">Asti Infotech</span>
+          <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
+            <span className="text-white/60 text-xs sm:text-sm">Asti Infotech</span>
             <span className="text-white/30">·</span>
-            <span className="text-white/60 text-sm">Our flagship products</span>
+            <span className="text-white/60 text-xs sm:text-sm">Our flagship products</span>
           </div>
 
           {/* Main Headline with gradient animation */}
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-orange-400 animate-gradient-x">
               AFM · IMPRINT · TRAKOM
             </span>
@@ -53,7 +53,7 @@ const FeaturedProduct = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-white/60 text-lg max-w-2xl mb-10"
+          className="text-white/60 text-base sm:text-lg max-w-2xl mb-8 sm:mb-10"
         >
           From employee transport management (AFM) to field force monitoring (IMPRINT) and school bus tracking (TRAKOM) — our integrated solutions help organizations streamline operations, ensure safety, and boost productivity.
         </motion.p>

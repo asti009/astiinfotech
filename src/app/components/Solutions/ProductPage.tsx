@@ -233,31 +233,7 @@ const ProductPage: React.FC<ProductPageProps> = ({
         </section>
       )}
 
-      {/* Integrations Section */}
-      {integrations && integrations.length > 0 && (
-        <section className="bg-white py-16 lg:py-24">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
-                Integrations
-              </h2>
-              <p className="text-lg text-gray-600">
-                Seamlessly connect with your existing tools and systems.
-              </p>
-            </div>
-            <div className="flex flex-wrap justify-center gap-4">
-              {integrations.map((integration, index) => (
-                <div
-                  key={index}
-                  className="px-6 py-3 bg-gray-50 rounded-full text-gray-700 font-medium text-sm"
-                >
-                  {integration}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      
 
       {/* Custom Section Before CTA */}
       {beforeCta}

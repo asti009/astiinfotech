@@ -6,24 +6,36 @@ import {
   IndustryBenefits,
   IndustryCTA,
 } from "@/app/components/Industry";
+import {
+  BFSIProblem,
+  BFSIStats,
+  BFSIWhyImprint,
+  BFSIHowItWorks,
+  BFSIPlatform,
+  BFSICapabilities,
+  BFSIAudience,
+} from "@/app/components/BFSI";
 import JsonLd from "@/app/components/SEO/JsonLd";
 import { generateServiceSchema, generateBreadcrumbSchema } from "@/lib/seo/schema";
 import { siteConfig } from "@/lib/seo/config";
 import Location from "@/app/components/Contact/OfficeLocation";
 
 export const metadata: Metadata = {
-  title: "Banking & Finance Solutions - Video KYC, Digital Onboarding & Field Verification",
-  description: "Accelerate banking operations with Asti's Video KYC for digital onboarding, DialTM for collections, and AFM for field verification. RBI-compliant fintech solutions.",
+  title: "Field Force Management for Banks & NBFCs | IMPRINT for Lending",
+  description: "Manage loan sourcing, borrower verification, customer onboarding and field collections with IMPRINT. Track field agents, plan daily visits, digitise documentation and monitor operations.",
   keywords: [
-    "video KYC banking India",
-    "digital onboarding NBFC",
-    "RBI compliant KYC",
+    "bank field force management",
+    "NBFC field tracking",
+    "loan sourcing software",
+    "borrower verification system",
+    "collection beat planning",
     "field verification software",
-    "loan collection management",
+    "lending field operations",
+    "loan officer tracking",
   ],
   openGraph: {
-    title: "Banking & Finance Solutions | Asti Infotech",
-    description: "Video KYC, digital onboarding, and field verification solutions for banks and NBFCs.",
+    title: "Banks & NBFCs Field Force Management | Asti Infotech",
+    description: "Every loan officer visible. Every borrower visit verified. Transform your lending field operations with IMPRINT.",
     url: `${siteConfig.url}/industries/banking-finance`,
   },
   alternates: {
@@ -31,127 +43,88 @@ export const metadata: Metadata = {
   },
 };
 
-const bankingProducts = [
+const bfsiProducts = [
   {
-    name: "Video KYC",
-    tagline: "RBI-Compliant Digital Onboarding",
-    description: "Instant customer verification with live video KYC, Aadhaar authentication, and AI-powered document validation.",
-    icon: "mdi:video-account",
+    name: "IMPRINT",
+    tagline: "Complete Banking Field Force Platform",
+    description: "IMPRINT transforms how banks and NBFCs manage field operations. From loan sourcing to collections, get real-time visibility into every field agent, verify every borrower visit with geo-tagged proof, plan optimized collection beats, and connect field data with your existing CRM and LOS systems — all from one platform.",
+    icon: "mdi:bank-outline",
     features: [
-      "Live video customer verification",
-      "Aadhaar-based authentication",
-      "PAN & document validation",
-      "Complete audit trail for RBI",
+      "Live field agent tracking with real-time location visibility",
+      "Geo-tagged visit verification with photo proof & timestamps",
+      "Smart collection beat planning for overdue accounts",
+      "Seamless CRM & Loan Origination System integration",
     ],
-    link: "/solutions/video-kyc",
-  },
-  {
-    name: "DialTM",
-    tagline: "Collections & Customer Communication",
-    description: "Automated calling for loan collections, payment reminders, and customer engagement campaigns.",
-    icon: "mdi:phone-outgoing",
-    features: [
-      "Automated collection calls",
-      "Payment reminder campaigns",
-      "EMI due notifications",
-      "Call analytics & reporting",
-    ],
-    link: "/solutions/dialtm",
-  },
-  {
-    name: "AFM",
-    tagline: "Field Verification & Collections",
-    description: "Track and manage field verification officers and collection agents with GPS tracking and visit verification.",
-    icon: "mdi:clipboard-account",
-    features: [
-      "Field verification tracking",
-      "Geo-tagged documentation",
-      "Collection agent monitoring",
-      "Visit proof & reporting",
-    ],
-    link: "/solutions/afm",
-  },
-  {
-    name: "Asti AI",
-    tagline: "Financial Risk & Analytics",
-    description: "AI-powered risk assessment, fraud detection, and customer analytics for smarter lending decisions.",
-    icon: "mdi:brain",
-    features: [
-      "Credit risk scoring",
-      "Fraud detection algorithms",
-      "Customer behavior analytics",
-      "Predictive collection models",
-    ],
-    link: "/solutions/ai-assist",
+    link: "/solutions/imprint",
   },
 ];
 
-const bankingUseCases = [
+const bfsiUseCases = [
   {
-    title: "Digital Account Opening",
-    challenge: "A leading NBFC was losing 40% of loan applicants due to lengthy KYC processes requiring branch visits.",
-    solution: "Implemented Video KYC for instant customer verification, integrating with Aadhaar and PAN databases.",
-    product: "Video KYC",
+    title: "Loan Sourcing & Lead Management",
+    challenge: "Loan applications frequently moved between sourcing officers, verification teams and credit departments causing information gaps and leads being lost between teams.",
+    solution: "Deployed IMPRINT with structured lead allocation, field visibility, and connected workflows to track leads from capture to disbursement.",
+    product: "IMPRINT",
     results: [
-      "Account opening reduced to 15 minutes",
-      "Customer acquisition up by 60%",
-      "KYC cost reduced by 70%",
-      "Zero RBI compliance issues",
+      "Lead leakage reduced by 85%",
+      "Sourcing officer productivity up 30%",
+      "Complete lead journey visibility",
+      "Faster lead-to-disbursement cycle",
     ],
-    icon: "mdi:account-check",
+    icon: "mdi:account-plus",
   },
   {
-    title: "Loan Collections",
-    challenge: "A microfinance institution with ₹200Cr in outstanding loans had a 15% NPA rate. Manual collection calls were inefficient.",
-    solution: "Deployed DialTM for automated collection reminders and AFM for field collection agent tracking.",
-    product: "DialTM + AFM",
+    title: "Borrower Verification",
+    challenge: "Managers depended on field agent updates to confirm completed borrower visits without reliable verification. Documentation delays were increasing loan processing time.",
+    solution: "Implemented geo-tagged visit verification with digital forms, photo capture, and timestamp recording for all borrower verification visits.",
+    product: "IMPRINT",
     results: [
-      "Collection efficiency improved by 35%",
-      "NPA reduced to 8%",
-      "Field agent productivity up by 50%",
-      "₹15 Cr additional recovery in Year 1",
+      "Visit authenticity improved to 98%",
+      "Verification TAT reduced by 60%",
+      "Zero fake verification reports",
+      "Complete audit trail for compliance",
+    ],
+    icon: "mdi:clipboard-check",
+  },
+  {
+    title: "Collection Beat Planning",
+    challenge: "Without planned collection beats, field executives struggled to prioritise overdue accounts, organise borrower visits and maintain consistent follow-up schedules.",
+    solution: "Deployed collection beat planning with structured daily schedules, overdue account prioritisation, and visit outcome recording.",
+    product: "IMPRINT",
+    results: [
+      "Collection efficiency up by 35%",
+      "Overdue account coverage improved 50%",
+      "Better follow-up consistency",
+      "Real-time collection activity visibility",
     ],
     icon: "mdi:cash-multiple",
   },
-  {
-    title: "Field Verification",
-    challenge: "A bank's loan verification process had no visibility into agent activities. Fake verification reports led to bad loans.",
-    solution: "Implemented AFM for in-house verification teams with geo-tagged photos and digital verification forms.",
-    product: "AFM",
-    results: [
-      "Verification fraud eliminated",
-      "TAT reduced from 5 days to 1 day",
-      "Bad loan rate down by 40%",
-      "Complete audit trail for all verifications",
-    ],
-    icon: "mdi:file-document-check",
-  },
 ];
 
-const bankingBenefits = [
+const bfsiBenefits = [
   {
-    title: "Faster Onboarding",
-    description: "Reduce customer onboarding time from days to minutes with digital KYC.",
-    metric: "60%",
-    icon: "mdi:lightning-bolt",
-  },
-  {
-    title: "RBI Compliance",
-    description: "Built-in compliance with RBI V-CIP guidelines and audit trails.",
+    title: "Field Visibility",
+    description: "Real-time visibility into loan officers and collection executives' field activities with live tracking.",
     metric: "100%",
-    icon: "mdi:shield-check",
+    icon: "mdi:eye-outline",
   },
   {
-    title: "Better Collections",
-    description: "Improve collection rates with automated reminders and smart prioritization.",
-    metric: "35%↑",
-    icon: "mdi:cash-check",
+    title: "Workforce Efficiency",
+    description: "Structured beat planning and lead allocation improve field team productivity.",
+    metric: "22%↑",
+    icon: "mdi:trending-up",
   },
   {
-    title: "Fraud Prevention",
-    description: "AI-powered verification and tracking eliminate fake documents and fraud.",
-    metric: "90%↓",
-    icon: "mdi:shield-lock",
+    title: "Time Saved",
+    description: "Automate documentation and eliminate paper-based verification with digital workflows.",
+    metric: "16%",
+    icon: "mdi:clock-fast",
+  },
+  {
+    title: "Visit Verification",
+    description: "Geo-tagged records with timestamps, photographs, and location data ensure authentic visits.",
+    metric: "98%",
+    icon: "mdi:map-marker-check",
   },
 ];
 
@@ -159,13 +132,13 @@ const BankingFinancePage = () => {
   const breadcrumbs = [
     { name: "Home", url: "/" },
     { name: "Industries", url: "/industries" },
-    { name: "Banking & Finance", url: "/industries/banking-finance" },
+    { name: "Banks & NBFCs", url: "/industries/banking-finance" },
   ];
 
   const pageSchemas = [
     generateServiceSchema({
-      name: "Banking & Finance Solutions",
-      description: "Video KYC, digital onboarding, and field verification solutions for banks and NBFCs.",
+      name: "Banks & NBFCs Field Force Management",
+      description: "IMPRINT field force management software for banks and NBFCs to manage loan sourcing, borrower verification, and collection operations.",
       url: "/industries/banking-finance",
     }),
     generateBreadcrumbSchema(breadcrumbs),
@@ -175,39 +148,72 @@ const BankingFinancePage = () => {
     <>
       <JsonLd data={pageSchemas} />
       
+      {/* Hero - Same as other industry pages */}
       <IndustryHero
-        badge="Banking & Finance"
-        title="Accelerate Banking with"
-        highlight="Asti's Fintech Solutions"
-        description="From digital KYC to collections management, our solutions help banks and NBFCs onboard faster, collect better, and stay compliant."
+        badge="Banks & NBFCs"
+        title="Every Loan Officer Visible."
+        highlight="Every Borrower Visit Verified."
+        description="Manage loan sourcing, borrower verification, customer onboarding and field collections with IMPRINT. Track field agents, plan daily visits, digitise documentation and monitor operational activities through a connected mobile and web-based platform."
+        // stats={[
+        //   { value: "20-22%", label: "Efficiency Improvement" },
+        //   { value: "16%", label: "Time Saved" },
+        //   { value: "70-80%", label: "Revenue from Field Teams" },
+        //   { value: "98%", label: "Visit Accuracy" },
+        // ]}
       />
 
+      {/* The Problem - 5 Challenges */}
+      <BFSIProblem />
+
+      {/* Stats Section */}
+      <BFSIStats />
+
+      {/* Why IMPRINT - 5 Solutions */}
+      <BFSIWhyImprint />
+
+      {/* How It Works - 7 Steps */}
+      <BFSIHowItWorks />
+
+      {/* Core Platform Features */}
+      <BFSIPlatform />
+
+      {/* Additional Capabilities */}
+      <BFSICapabilities />
+
+      {/* Products for BFSI */}
       <IndustryProducts
-        title="Products for Banking"
-        subtitle="RBI-compliant solutions for digital onboarding, customer verification, and field operations."
-        products={bankingProducts}
+        title="How IMPRINT Helps Banks & NBFCs"
+        subtitle="IMPRINT is specifically configured for lending operations — giving you complete control over loan sourcing teams, verification officers, and collection executives. Track every field visit, verify borrower meetings with geo-tagged proof, plan efficient collection routes, and eliminate documentation delays with digital workflows."
+        products={bfsiProducts}
       />
 
-      <IndustryUseCases
-        title="Banking Transformations"
-        subtitle="See how financial institutions are achieving results with our solutions."
-        useCases={bankingUseCases}
-      />
+      {/* Use Cases */}
+      {/* <IndustryUseCases
+        title="Banking Field Force Transformations"
+        subtitle="See how banks and NBFCs are achieving measurable improvements with IMPRINT."
+        useCases={bfsiUseCases}
+      /> */}
 
+      {/* Who It's For */}
+      <BFSIAudience />
+
+      {/* Benefits */}
       <IndustryBenefits
-        title="The Asti Banking Advantage"
-        subtitle="Measurable improvements in onboarding, compliance, and collections."
-        benefits={bankingBenefits}
+        title="The IMPRINT Banking Advantage"
+        subtitle="Measurable improvements across your lending field operations."
+        benefits={bfsiBenefits}
       />
 
+      {/* CTA */}
       <IndustryCTA
-        title="Ready to Transform Your Banking Operations?"
-        description="Join 100+ banks and NBFCs using Asti solutions. Schedule a demo to see Video KYC and DialTM in action."
+        title="Bring Your NBFC Field Team Onto One Live Map"
+        description="See how IMPRINT tracks visits, speeds up verification and keeps collections on schedule — in a 30-minute walkthrough built around your loan products."
         primaryCTA={{ text: "Schedule Demo", href: "/contact" }}
-        secondaryCTA={{ text: "View Fintech Solutions", href: "/solutions" }}
+        secondaryCTA={{ text: "Explore IMPRINT", href: "/solutions/imprint" }}
       />
 
-      <Location />
+      {/* Office Location */}
+      {/* <Location /> */}
     </>
   );
 };

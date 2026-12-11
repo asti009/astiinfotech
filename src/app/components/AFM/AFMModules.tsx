@@ -137,29 +137,7 @@ const AFMModules = () => {
           </div>
         </div>
 
-        {/* All Modules Overview */}
-        <div className="mt-16 pt-12 border-t border-gray-100">
-          <div className="text-center mb-8">
-            <h3 className="text-xl font-semibold text-gray-900 mb-2">All 13 Modules at a Glance</h3>
-            <p className="text-gray-500">Comprehensive coverage for your transport operations</p>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
-            {moduleGroups.flatMap((group) =>
-              group.modules.map((module, idx) => {
-                const groupColors = colorClasses[group.color];
-                return (
-                  <div
-                    key={`${group.id}-${idx}`}
-                    className={`${groupColors.light} rounded-lg p-3 text-center hover:shadow-md transition-shadow cursor-pointer`}
-                  >
-                    <Icon icon={module.icon} className={`w-6 h-6 ${groupColors.text} mx-auto mb-2`} />
-                    <span className="text-xs font-medium text-gray-700 line-clamp-2">{module.name}</span>
-                  </div>
-                );
-              })
-            )}
-          </div>
-        </div>
+        
       </div>
     </section>
   );

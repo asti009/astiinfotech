@@ -21,7 +21,7 @@ export const headerData: HeaderItem[] = [
           href: "/solutions/afm",
         },
         {
-          title: "IMPRINT AI",
+          title: "IMPRINT",
           description: "Field force performance monitoring",
           href: "/solutions/imprint",
         },
@@ -90,6 +90,12 @@ export const headerData: HeaderItem[] = [
           href: "/solutions/workspace",
            isNew: true,
         },
+        {
+          title: "Visitor Management System",
+          description: "Digital visitor check-in & badge printing",
+          href: "/solutions/vms",
+          isNew: true,
+        },
       ],
     },
   },
@@ -101,8 +107,8 @@ export const headerData: HeaderItem[] = [
       groups: [],
       simpleItems: [
         {
-          title: "Healthcare",
-          description: "Digital solutions for healthcare providers",
+          title: "Pharma",
+          description: "Field force management for pharma sales",
           href: "/industries/healthcare",
         },
         {
@@ -111,19 +117,24 @@ export const headerData: HeaderItem[] = [
           href: "/industries/education",
         },
         {
-          title: "Banking & Finance",
-          description: "Secure fintech applications",
+          title: "Banks & NBFCs",
+          description: "Field force management for lending operations",
           href: "/industries/banking-finance",
         },
+        // {
+        //   title: "E-Commerce",
+        //   description: "Scalable retail platforms",
+        //   href: "/industries/ecommerce",
+        // },
         {
-          title: "E-Commerce",
-          description: "Scalable retail platforms",
-          href: "/industries/ecommerce",
+          title: "Logistics",
+          description: "Fleet tracking & delivery management",
+          href: "/industries/logistics",
         },
         {
-          title: "Logistics & Transport",
-          description: "Supply chain optimization",
-          href: "/industries/logistics",
+          title: "Corporate Transport",
+          description: "Employee transportation management",
+          href: "/industries/corporate-transport",
         },
         // {
         //   title: "Manufacturing",

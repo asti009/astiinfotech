@@ -2,7 +2,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import Link from "next/link";
-import SectionLabel from "@/app/components/Common/SectionLabel";
 
 const perspectives = [
   {
@@ -71,7 +70,6 @@ const PointOfView = () => {
           transition={{ duration: 0.6 }}
           className="mb-16"
         >
-          <SectionLabel number="05" label="Point of View" variant="dark" />
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
             <h2 className="font-semibold md:text-5xl sm:text-4xl text-3xl text-white max-w-3xl leading-tight">
               Our perspective on building great products

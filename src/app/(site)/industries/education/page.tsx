@@ -35,75 +35,33 @@ export const metadata: Metadata = {
   },
 };
 
-// Products for Education
+// Products for Education - Only TRAKOM
 const educationProducts = [
   {
-    name: "IMPRINT",
-    tagline: "Complete School Security Platform",
-    description:
-      "End-to-end school security solution with GPS tracking, RFID attendance, real-time alerts, and parent mobile apps. Ensure every child's safety from pickup to drop-off.",
-    icon: "mdi:shield-check",
-    features: [
-      "RFID-based student attendance",
-      "Real-time parent notifications",
-      "Driver behavior monitoring",
-      "Emergency SOS alerts",
-    ],
-    link: "/solutions/imprint",
-  },
-  {
     name: "TRAKOM",
-    tagline: "School Bus Fleet Management",
+    tagline: "Complete School Bus Safety Platform",
     description:
-      "Comprehensive fleet management for school transport with route optimization, live tracking, and maintenance scheduling. Ensure safe, efficient school transportation.",
-    icon: "mdi:map-marker-path",
+      "End-to-end school bus tracking and student safety solution with GPS tracking, RFID attendance, real-time parent notifications, route optimization, and driver behavior monitoring. Ensure every child's safety from pickup to drop-off.",
+    icon: "mdi:bus-school",
     features: [
       "Live GPS bus tracking",
-      "Route optimization",
-      "Fuel consumption monitoring",
-      "Maintenance alerts",
+      "RFID-based student attendance",
+      "Real-time parent app notifications",
+      "Route optimization & fuel monitoring",
     ],
     link: "/solutions/trakom",
   },
-  {
-    name: "AFM",
-    tagline: "Campus Staff Management",
-    description:
-      "Track and manage school staff, security personnel, and maintenance teams. Ensure complete campus coverage with real-time location tracking and task management.",
-    icon: "mdi:account-group",
-    features: [
-      "Security guard tracking",
-      "Maintenance staff management",
-      "Geo-fenced attendance",
-      "Duty schedule management",
-    ],
-    link: "/solutions/afm",
-  },
-  {
-    name: "DialTM",
-    tagline: "School Communication Platform",
-    description:
-      "Unified communication for schools with automated parent notifications, emergency broadcasts, and fee reminders. Keep parents informed and engaged.",
-    icon: "mdi:phone-message",
-    features: [
-      "Automated parent notifications",
-      "Emergency alert broadcasts",
-      "Fee reminder campaigns",
-      "Event announcements",
-    ],
-    link: "/solutions/dialtm",
-  },
 ];
 
-// Use Cases
+// Use Cases - Only TRAKOM
 const educationUseCases = [
   {
-    title: "School Bus Safety",
+    title: "School Bus Safety & Tracking",
     challenge:
       "A school with 50 buses had no real-time visibility into bus locations. Parents constantly called the school asking about delays, and there were concerns about student safety during transit.",
     solution:
-      "Implemented IMPRINT with GPS trackers on all buses, RFID cards for students, and a parent mobile app. Parents now track their child's bus in real-time and receive instant boarding notifications.",
-    product: "IMPRINT",
+      "Implemented TRAKOM with GPS trackers on all buses, RFID cards for students, and a parent mobile app. Parents now track their child's bus in real-time and receive instant boarding notifications.",
+    product: "TRAKOM",
     results: [
       "Parent complaint calls reduced by 95%",
       "Zero safety incidents in 2 years",
@@ -113,7 +71,7 @@ const educationUseCases = [
     icon: "mdi:bus-school",
   },
   {
-    title: "Fleet Optimization",
+    title: "Fleet Optimization & Cost Savings",
     challenge:
       "A school chain with 200 buses across 15 campuses was spending excessively on fuel and maintenance. There was no centralized view of fleet health or driver behavior.",
     solution:
@@ -128,19 +86,19 @@ const educationUseCases = [
     icon: "mdi:chart-line",
   },
   {
-    title: "Campus Security",
+    title: "RFID Student Attendance",
     challenge:
-      "A large university campus had difficulty ensuring security guard coverage across all areas. Manual check-in systems were unreliable, and patrol compliance was low.",
+      "A school had difficulty tracking which students boarded and exited buses. Manual headcounts were unreliable and time-consuming, leading to safety concerns.",
     solution:
-      "Implemented AFM for security staff with geo-fenced checkpoints, real-time tracking, and automated patrol verification. Guards must physically visit checkpoints to log attendance.",
-    product: "AFM",
+      "Implemented TRAKOM's RFID attendance system with card-based check-in/check-out. Parents receive instant notifications when their child boards or exits the bus.",
+    product: "TRAKOM",
     results: [
-      "Patrol compliance increased to 98%",
-      "Security incidents reduced by 60%",
-      "Guard productivity improved by 40%",
-      "Response time to emergencies cut by 50%",
+      "100% accurate student boarding records",
+      "Instant parent notifications",
+      "Boarding time reduced by 50%",
+      "Complete audit trail for all trips",
     ],
-    icon: "mdi:shield-lock",
+    icon: "mdi:card-account-details",
   },
 ];
 
@@ -194,22 +152,22 @@ const EducationPage = () => {
       
       <IndustryHero
         badge="Education Industry"
-        title="Secure Schools with"
-        highlight="Asti's Safety Solutions"
-        description="From school bus tracking to campus security, our products protect students and give parents peace of mind. Trusted by 1,500+ schools across India."
+        title="Secure School Transport with"
+        highlight="TRAKOM Bus Tracking"
+        description="Complete school bus safety with GPS tracking, RFID student attendance, real-time parent notifications, and route optimization. Trusted by 1,500+ schools across India."
       />
 
       <IndustryProducts
-        title="Products for Education"
-        subtitle="Comprehensive safety and management solutions designed specifically for schools, colleges, and educational institutions."
+        title="How TRAKOM Helps Schools"
+        subtitle="TRAKOM is the complete school bus safety platform — giving you real-time visibility into every bus, every student, and every trip. Track buses live, verify student attendance with RFID, notify parents instantly, and optimize routes for efficiency."
         products={educationProducts}
       />
 
-      <IndustryUseCases
+      {/* <IndustryUseCases
         title="Schools Achieving Results"
         subtitle="See how educational institutions are enhancing student safety and operational efficiency."
         useCases={educationUseCases}
-      />
+      /> */}
 
       <IndustryBenefits
         title="The Asti Education Advantage"
@@ -218,13 +176,13 @@ const EducationPage = () => {
       />
 
       <IndustryCTA
-        title="Ready to Secure Your School?"
-        description="Join 1,500+ schools using Asti's safety solutions. Schedule a demo to see IMPRINT and TRAKOM in action."
+        title="Ready to Secure Your School Transport?"
+        description="Join 1,500+ schools using TRAKOM for school bus safety. Schedule a demo to see live tracking, RFID attendance, and parent notifications in action."
         primaryCTA={{ text: "Schedule School Demo", href: "/contact" }}
-        secondaryCTA={{ text: "View Safety Solutions", href: "/solutions" }}
+        secondaryCTA={{ text: "Explore TRAKOM", href: "/solutions/trakom" }}
       />
 
-      <Location />
+      {/* <Location /> */}
     </>
   );
 };

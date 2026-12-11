@@ -4,7 +4,6 @@ import { Icon } from "@iconify/react";
 import Link from "next/link";
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import SectionLabel from "@/app/components/Common/SectionLabel";
 
 const Features = () => {
   const ref = useRef(null);
@@ -38,7 +37,6 @@ const Features = () => {
           </div>
           <div className="lg:col-span-6 col-span-12 px-3">
             <motion.div {...rightAnimation}>
-              <SectionLabel number="10" label="Why Choose Us" />
               <h3 className="md:text-6xl sm:text-40 text-3xl font-semibold text-dark pb-8">
                 Top Features That Set Us Apart
               </h3>

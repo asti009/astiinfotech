@@ -4,7 +4,6 @@ import { useRef, useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { format } from "date-fns";
-import SectionLabel from "@/app/components/Common/SectionLabel";
 import { Blog } from "@/lib/wordpress/types";
 
 const Insights = () => {
@@ -108,22 +107,21 @@ const Insights = () => {
   ];
 
   return (
-    <section className="bg-white py-20 lg:py-28">
+    <section className="bg-white py-16 lg:py-24">
       <div ref={ref} className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="mb-16"
+          className="mb-10 lg:mb-16"
         >
-          <SectionLabel number="06" label="Insights" />
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
-            <h2 className="font-semibold md:text-5xl sm:text-4xl text-3xl text-black max-w-2xl leading-tight">
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 sm:gap-6">
+            <h2 className="font-semibold text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-black max-w-2xl leading-tight">
               Thoughts and perspectives from our team
             </h2>
             <Link
               href="/blogs"
-              className="group inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-sm select-none transition-all duration-300 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 border border-black bg-black text-white hover:bg-white hover:text-black font-medium h-10 pl-4 pr-1.5 text-sm w-fit"
+              className="group inline-flex items-center justify-center gap-2 sm:gap-3 whitespace-nowrap rounded-sm select-none transition-all duration-300 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 border border-black bg-black text-white hover:bg-white hover:text-black font-medium h-10 pl-4 pr-1.5 text-sm w-fit"
             >
               View All Articles
               <span className="bg-white group-hover:bg-black rounded-sm p-1.5 flex items-center justify-center transition-colors duration-300">
@@ -146,12 +144,12 @@ const Insights = () => {
         </motion.div>
 
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {[1, 2, 3].map((i) => (
               <div key={i} className="animate-pulse">
-                <div className="bg-gray-200 rounded-lg h-52 mb-5"></div>
-                <div className="h-4 bg-gray-200 rounded w-1/3 mb-3"></div>
-                <div className="h-6 bg-gray-200 rounded mb-3"></div>
+                <div className="bg-gray-200 rounded-lg h-40 sm:h-52 mb-4 sm:mb-5"></div>
+                <div className="h-4 bg-gray-200 rounded w-1/3 mb-2 sm:mb-3"></div>
+                <div className="h-5 sm:h-6 bg-gray-200 rounded mb-2 sm:mb-3"></div>
                 <div className="h-4 bg-gray-200 rounded w-2/3"></div>
               </div>
             ))}
@@ -161,7 +159,7 @@ const Insights = () => {
             variants={containerVariants}
             initial="hidden"
             animate={inView ? "visible" : "hidden"}
-            className="grid grid-cols-1 md:grid-cols-3 gap-8"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
           >
             {displayBlogs.map((blog, index) => (
               <motion.article
@@ -170,27 +168,27 @@ const Insights = () => {
                 className="group"
               >
                 <Link href={`/blogs/${blog.slug}`} className="block">
-                  <div className="relative overflow-hidden rounded-lg mb-5">
+                  <div className="relative overflow-hidden rounded-lg mb-4 sm:mb-5">
                     <Image
                       src={blog.coverImage}
                       alt={blog.title}
                       width={400}
                       height={250}
-                      className="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="w-full h-40 sm:h-52 object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
                   <div>
-                    <div className="flex items-center gap-3 mb-3">
+                    <div className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3">
                       <span className="text-xs font-medium text-primary uppercase tracking-wider">
                         {blog.category}
                       </span>
                       <span className="text-black/30">•</span>
                       <span className="text-xs text-black/50">{blog.readTime}</span>
                     </div>
-                    <h3 className="text-lg font-semibold text-black mb-3 group-hover:text-primary transition-colors line-clamp-2">
+                    <h3 className="text-base sm:text-lg font-semibold text-black mb-2 sm:mb-3 group-hover:text-primary transition-colors line-clamp-2">
                       {blog.title}
                     </h3>
-                    <p className="text-black/60 text-sm leading-relaxed line-clamp-2 mb-4">
+                    <p className="text-black/60 text-sm leading-relaxed line-clamp-2 mb-3 sm:mb-4">
                       {blog.excerpt}
                     </p>
                     

@@ -1,7 +1,6 @@
 "use client";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import SectionLabel from "@/app/components/Common/SectionLabel";
 
 const stats = [
   { value: "16+", label: "Cities" },
@@ -35,16 +34,15 @@ const WhyNow = () => {
   };
 
   return (
-    <section className="bg-black py-20 lg:py-28">
+    <section className="bg-white py-16 lg:py-24">
       <div ref={ref} className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="mb-16"
+          className="mb-10 lg:mb-16"
         >
-          <SectionLabel number="01" label="Our Impact" variant="dark" />
-          <h2 className="font-semibold md:text-5xl sm:text-4xl text-3xl text-white max-w-3xl leading-tight">
+          <h2 className="font-semibold text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-black max-w-3xl leading-tight">
             Powering success every day
           </h2>
         </motion.div>
@@ -53,21 +51,29 @@ const WhyNow = () => {
           variants={containerVariants}
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
-          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-10"
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 lg:gap-10"
         >
           {stats.map((stat, index) => (
             <motion.div
               key={index}
               variants={itemVariants}
-              className="text-center lg:text-left"
+              className="text-center sm:text-left"
             >
-              <h3 className="text-5xl lg:text-6xl font-bold text-white mb-2">
+              <h3 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-black mb-1 lg:mb-2">
                 {stat.value}
               </h3>
-              <p className="text-white/60 text-lg">{stat.label}</p>
+              <p className="text-black/60 text-sm sm:text-base lg:text-lg">{stat.label}</p>
             </motion.div>
           ))}
         </motion.div>
+
+        {/* Decorative border */}
+        <motion.div
+          initial={{ scaleX: 0 }}
+          animate={inView ? { scaleX: 1 } : {}}
+          transition={{ duration: 0.8, delay: 0.5 }}
+          className="mt-12 lg:mt-16 h-px bg-black/10 origin-left"
+        />
       </div>
     </section>
   );

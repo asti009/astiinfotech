@@ -3,7 +3,6 @@ import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import SingleService from "./SingleService";
-import SectionLabel from "@/app/components/Common/SectionLabel";
 
 const Services = () => {
   const [services, setServices] = useState<any[]>([])
@@ -37,7 +36,6 @@ const Services = () => {
         className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4"
       >
         <motion.div {...TopAnimation} className="mb-17">
-          <SectionLabel number="09" label="Services" />
           <div className="flex lg:flex-row flex-col lg:gap-0 gap-10 justify-between items-center mt-5">
             <h2 className="font-semibold md:text-6xl sm:text-40 text-3xl text-black lg:text-start text-center">
               Innovative Apps for <br /> Your Business Needs

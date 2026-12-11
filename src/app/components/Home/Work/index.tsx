@@ -3,7 +3,6 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import SectionLabel from "@/app/components/Common/SectionLabel";
 
 const caseStudies = [
   {
@@ -76,7 +75,6 @@ const Work = () => {
           transition={{ duration: 0.6 }}
           className="mb-16"
         >
-          <SectionLabel number="03" label="Our Work" />
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
             <h2 className="font-semibold md:text-5xl sm:text-4xl text-3xl text-black max-w-2xl leading-tight">
               Delivering impactful solutions across industries

@@ -3,25 +3,9 @@ import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import SectionLabel from "@/app/components/Common/SectionLabel";
 
 const testimonials = [
-  // DialTM Reviews - Real G2 reviewer name
-  {
-    quote: "DialTM is a very safe & secure application with quick scheduling of meetings. Recording feature is great, video and audio quality is excellent. Works smoothly even at slow internet connection - best application for client meetings.",
-    name: "Gagan R.",
-    company: "G2 Verified Review — DialTM",
-    avatar: "/images/avatars/male-avatar.svg",
-    isLogo: false,
-  },
-  {
-    quote: "Excellent Experience with DialTM Video Conferencing. The platform is reliable for our daily standup calls and client presentations. Host controls are intuitive and the AES 256-bit encryption gives us peace of mind.",
-    name: "Priya M.",
-    company: "IT Services Company",
-    avatar: "/images/avatars/female-avatar.svg",
-    isLogo: false,
-  },
-  // AFM Reviews
+  // 1. AFM Reviews (First)
   {
     quote: "Great way to manage the daily rush. I liked knowing when and how I can get cabs, plan upcoming trips, and cancel or update later. The real-time tracking feature has transformed our employee transport operations.",
     name: "Amit P.",
@@ -36,7 +20,29 @@ const testimonials = [
     avatar: "/images/avatars/female-avatar.svg",
     isLogo: false,
   },
-  // TRAKOM Reviews
+  {
+    quote: "The office location shuttle route and metro shuttle location tracking work as expected. The ad hoc spot rental enhancement is exactly what we needed for flexible transport management.",
+    name: "Ananya S.",
+    company: "Facility Manager — AFM",
+    avatar: "/images/avatars/female-avatar.svg",
+    isLogo: false,
+  },
+  // 2. IMPRINT Reviews (Second)
+  {
+    quote: "IMPRINT provides 100% transparency on sales field operations and promotes instant communication. Nearly 90% of processes are automated, improving efficiency and scalability across our teams.",
+    name: "Deepak V.",
+    company: "Sales Director — IMPRINT",
+    avatar: "/images/avatars/male-avatar.svg",
+    isLogo: false,
+  },
+  {
+    quote: "The geo-tagged visit verification has eliminated fake reporting completely. Our field team productivity improved by 25% within the first quarter of implementation.",
+    name: "Rahul M.",
+    company: "Regional Manager — IMPRINT",
+    avatar: "/images/avatars/male-avatar.svg",
+    isLogo: false,
+  },
+  // 3. TRAKOM Reviews (Third)
   {
     quote: "GPS tracking ensures safety of students by providing real-time updates on school bus location & ETA. RFID helps monitor student boarding and attendance at school. Parents love the peace of mind it provides.",
     name: "Kavitha N.",
@@ -47,26 +53,25 @@ const testimonials = [
   {
     quote: "TRAKOM has revolutionized how we manage school transportation. Parents are happier, drivers are more accountable, and we have complete visibility into every route.",
     name: "Suresh K.",
-    company: "Transport Coordinator",
+    company: "Transport Coordinator — TRAKOM",
     avatar: "/images/avatars/male-avatar.svg",
     isLogo: false,
   },
-  // Customer Testimonials - Real names from search
+  // 4. Other Products (DialTM, VTMS, Video KYC, General)
   {
-    quote: "A good partnership with Asti Infotech is better than having a huge company. Everyone takes care of their expertise and delivers quality - it allows us to do big things together.",
-    name: "Patrick",
-    company: "CEO, inno:peak",
+    quote: "DialTM is a very safe & secure application with quick scheduling of meetings. Recording feature is great, video and audio quality is excellent. Works smoothly even at slow internet connection - best application for client meetings.",
+    name: "Gagan R.",
+    company: "G2 Verified Review — DialTM",
     avatar: "/images/avatars/male-avatar.svg",
     isLogo: false,
   },
   {
-    quote: "Their team went the extra mile to make sure they really understood the problem we're trying to solve. The technical depth and product ownership feel like working with an integrated team.",
-    name: "Co-Founder",
-    company: "Sprive",
-    avatar: "/images/avatars/male-avatar.svg",
+    quote: "Excellent Experience with DialTM Video Conferencing. The platform is reliable for our daily standup calls and client presentations. Host controls are intuitive and the AES 256-bit encryption gives us peace of mind.",
+    name: "Priya M.",
+    company: "IT Services Company — DialTM",
+    avatar: "/images/avatars/female-avatar.svg",
     isLogo: false,
   },
-  // VTMS Reviews
   {
     quote: "Asti Infotech provides the best solution for vehicle tracking. Their Fleet Management Tool VTMS for Logistics & Transportation Companies has excellent fuel monitoring and driver behavior analytics.",
     name: "Rajesh G.",
@@ -74,26 +79,17 @@ const testimonials = [
     avatar: "/images/avatars/male-avatar.svg",
     isLogo: false,
   },
-  // IMPRINT Reviews
-  {
-    quote: "IMPRINT provides 100% transparency on sales field operations and promotes instant communication. Nearly 90% of processes are automated, improving efficiency and scalability across our teams.",
-    name: "Deepak V.",
-    company: "Sales Director — IMPRINT",
-    avatar: "/images/avatars/male-avatar.svg",
-    isLogo: false,
-  },
-  {
-    quote: "The office location shuttle route and metro shuttle location tracking work as expected. The ad hoc spot rental enhancement is exactly what we needed for flexible transport management.",
-    name: "Ananya S.",
-    company: "Facility Manager — AFM",
-    avatar: "/images/avatars/female-avatar.svg",
-    isLogo: false,
-  },
-  // Video KYC Review
   {
     quote: "Video KYC solution helped us accomplish the entire onboarding process in less than 5 minutes. We saved costs of field operations by 92% and reduced customer drop-offs by 25%.",
     name: "Vikram J.",
     company: "Banking Sector — Video KYC",
+    avatar: "/images/avatars/male-avatar.svg",
+    isLogo: false,
+  },
+  {
+    quote: "A good partnership with Asti Infotech is better than having a huge company. Everyone takes care of their expertise and delivers quality - it allows us to do big things together.",
+    name: "Patrick",
+    company: "CEO, inno:peak",
     avatar: "/images/avatars/male-avatar.svg",
     isLogo: false,
   },
@@ -123,26 +119,25 @@ const Testimonials = () => {
   const totalCount = String(totalPages).padStart(2, "0");
 
   return (
-    <section className="bg-grey  overflow-hidden">
+    <section className="bg-grey py-16 lg:py-24 overflow-hidden">
       <div ref={ref} className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="mb-12"
+          className="mb-8 sm:mb-12"
         >
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 sm:gap-6">
             <div>
-              <SectionLabel number="11" label="Clients" />
-              <h2 className="font-semibold md:text-5xl sm:text-4xl text-3xl text-black leading-tight">
-                What our clients say about<br />
+              <h2 className="font-semibold text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-black leading-tight">
+                What our clients say about<br className="hidden sm:block" />
                 working with us<span className="text-primary">.</span>
               </h2>
             </div>
 
             {/* More testimonials link & Navigation */}
-            <div className="flex flex-col items-end gap-4">
+            <div className="flex flex-row sm:flex-col items-center sm:items-end justify-between sm:justify-start gap-4">
               <Link
                 href="/testimonials"
                 className="inline-flex items-center gap-2 text-sm font-medium text-black hover:text-primary transition-colors"
@@ -164,7 +159,7 @@ const Testimonials = () => {
               </Link>
 
               {/* Counter & Navigation */}
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-3 sm:gap-4">
                 <span className="text-sm text-black/50">
                   <span className="text-black font-medium">{displayedCount}</span>
                   {" / "}
@@ -173,13 +168,13 @@ const Testimonials = () => {
                 <div className="flex gap-2">
                   <button
                     onClick={prevPage}
-                    className="w-10 h-10 rounded-full border border-black/20 flex items-center justify-center hover:bg-black hover:text-white hover:border-black transition-all duration-300"
+                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-black/20 flex items-center justify-center hover:bg-black hover:text-white hover:border-black transition-all duration-300"
                     aria-label="Previous testimonials"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
-                      width="18"
-                      height="18"
+                      width="16"
+                      height="16"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
@@ -192,13 +187,13 @@ const Testimonials = () => {
                   </button>
                   <button
                     onClick={nextPage}
-                    className="w-10 h-10 rounded-full border border-black/20 flex items-center justify-center hover:bg-black hover:text-white hover:border-black transition-all duration-300"
+                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-black/20 flex items-center justify-center hover:bg-black hover:text-white hover:border-black transition-all duration-300"
                     aria-label="Next testimonials"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
-                      width="18"
-                      height="18"
+                      width="16"
+                      height="16"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
@@ -216,7 +211,7 @@ const Testimonials = () => {
         </motion.div>
 
         {/* Testimonial Cards */}
-        <div className="relative min-h-[320px]">
+        <div className="relative min-h-[280px] sm:min-h-[320px]">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentPage}
@@ -224,7 +219,7 @@ const Testimonials = () => {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -50 }}
               transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
-              className="grid grid-cols-1 md:grid-cols-3 gap-6"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"
             >
               {currentTestimonials.map((testimonial, index) => (
                 <motion.div
@@ -232,11 +227,11 @@ const Testimonials = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: index * 0.1 }}
-                  className="bg-white rounded-2xl p-6 lg:p-8 shadow-sm hover:shadow-lg transition-shadow duration-300 flex flex-col justify-between h-full"
+                  className="bg-white rounded-xl sm:rounded-2xl p-5 sm:p-6 lg:p-8 shadow-sm hover:shadow-lg transition-shadow duration-300 flex flex-col justify-between h-full"
                 >
                   {/* Quote */}
-                  <div className="mb-6">
-                    <p className="text-black/80 text-base leading-relaxed">
+                  <div className="mb-4 sm:mb-6">
+                    <p className="text-black/80 text-sm sm:text-base leading-relaxed line-clamp-5 sm:line-clamp-none">
                       <span className="text-primary">"</span>
                       {testimonial.quote}
                       <span className="text-primary">"</span>
@@ -244,8 +239,8 @@ const Testimonials = () => {
                   </div>
 
                   {/* Author */}
-                  <div className="flex items-center gap-3 mt-auto pt-4 border-t border-black/5">
-                    <div className={`w-10 h-10 rounded-full overflow-hidden flex items-center justify-center ${
+                  <div className="flex items-center gap-3 mt-auto pt-3 sm:pt-4 border-t border-black/5">
+                    <div className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden flex items-center justify-center flex-shrink-0 ${
                       testimonial.isLogo ? "bg-grey p-2" : "bg-grey"
                     }`}>
                       <Image
@@ -255,16 +250,16 @@ const Testimonials = () => {
                         height={40}
                         className={`${
                           testimonial.isLogo 
-                            ? "w-6 h-6 object-contain" 
+                            ? "w-5 h-5 sm:w-6 sm:h-6 object-contain" 
                             : "w-full h-full object-cover rounded-full"
                         }`}
                       />
                     </div>
-                    <div>
-                      <p className="text-sm font-semibold text-black">
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-black truncate">
                         {testimonial.name}
                       </p>
-                      <p className="text-xs text-black/50">
+                      <p className="text-xs text-black/50 truncate">
                         {testimonial.company}
                       </p>
                     </div>

@@ -10,7 +10,7 @@ interface HeroSubProps {
 
 const HeroSub: FC<HeroSubProps> = ({ title, description, breadcrumbLinks }) => {
   return (
-    <section className="bg-white pt-32 pb-16 lg:pt-40 lg:pb-20">
+    <section className="bg-white pt-32 pb-16 lg:pt-40">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         {breadcrumbLinks && breadcrumbLinks.length > 0 && (

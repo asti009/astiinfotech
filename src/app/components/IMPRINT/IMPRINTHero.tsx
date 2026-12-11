@@ -48,8 +48,8 @@ const IMPRINTHero = () => {
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-6">
-              Real-Time Field
-              <span className="block text-primary">Workforce Management</span>
+              Real-Time
+              <span className="block text-primary"> Field Workforce Management</span>
             </h1>
 
             <p className="text-lg lg:text-xl text-gray-600 mb-4 leading-relaxed">
@@ -76,17 +76,7 @@ const IMPRINTHero = () => {
               </Link>
             </div>
 
-            {/* Trust Indicators */}
-            <div className="flex items-center gap-6 text-sm text-gray-500">
-              <div className="flex items-center gap-2">
-                <Icon icon="mdi:shield-check" className="w-5 h-5 text-green-600" />
-                <span>SOC 2 Compliant</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Icon icon="mdi:earth" className="w-5 h-5 text-blue-600" />
-                <span>3 Continents</span>
-              </div>
-            </div>
+            
           </div>
 
           {/* Right Content - Dashboard Preview */}

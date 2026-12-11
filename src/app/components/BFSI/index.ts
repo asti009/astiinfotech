@@ -12,3 +12,12 @@ export { default as BFSIPartners } from "./BFSIPartners";
 export { default as BFSIJourney } from "./BFSIJourney";
 export { default as BFSIInsights } from "./BFSIInsights";
 export { default as BFSIFAQ } from "./BFSIFAQ";
+
+// New IMPRINT-based components
+export { default as BFSIProblem } from "./BFSIProblem";
+export { default as BFSIStats } from "./BFSIStats";
+export { default as BFSIWhyImprint } from "./BFSIWhyImprint";
+export { default as BFSIHowItWorks } from "./BFSIHowItWorks";
+export { default as BFSIPlatform } from "./BFSIPlatform";
+export { default as BFSICapabilities } from "./BFSICapabilities";
+export { default as BFSIAudience } from "./BFSIAudience";

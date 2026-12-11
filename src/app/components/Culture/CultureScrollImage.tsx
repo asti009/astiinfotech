@@ -43,7 +43,7 @@ const CultureScrollImage = () => {
      
 
       {/* Horizontal Scroll Image - Full Width */}
-      <div className="relative overflow-hidden">
+      {/* <div className="relative overflow-hidden">
         <div
           className="transition-transform duration-75 ease-out"
           style={{
@@ -56,11 +56,11 @@ const CultureScrollImage = () => {
             className="w-auto h-[300px] sm:h-[400px] lg:h-[500px] max-w-none object-cover"
           />
         </div>
-      </div>
+      </div> */}
        {/* Scroll to Explore - Full Width Centered */}
-      <div className="w-full border-t border-gray-200 py-4 mb-8">
+      {/* <div className="w-full border-t border-gray-200 py-4 mb-8">
         <p className="text-center text-sm text-gray-500">Scroll to Explore</p>
-      </div>
+      </div> */}
     </section>
   );
 };

@@ -2,7 +2,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import Image from "next/image";
-import SectionLabel from "@/app/components/Common/SectionLabel";
 
 const partners = [
   {
@@ -70,7 +69,6 @@ const Clients = () => {
           transition={{ duration: 0.6 }}
           className="mb-16"
         >
-          <SectionLabel number="08" label="Partners" variant="dark" />
           <h2 className="font-semibold md:text-5xl sm:text-4xl text-3xl text-white leading-tight">
             Partnered With the Platforms That Power Modern Enterprise.
           </h2>

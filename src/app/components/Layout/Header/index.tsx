@@ -115,8 +115,9 @@ const Header: React.FC = () => {
       className={`fixed top-0 z-50 w-full transition-all duration-300 ${
         sticky 
           ? "bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100" 
-          : "bg-transparent"
+          : "bg-transparent border-b border-dashed border-black/10"
       }`}
+      role="banner"
     >
       <div className="container mx-auto px-4 lg:px-6">
         <div
@@ -130,8 +131,12 @@ const Header: React.FC = () => {
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden xl:flex items-center justify-center flex-1 px-8">
-            <ul className="flex items-center gap-8">
+          <nav 
+            className="hidden xl:flex items-center justify-center flex-1 px-8"
+            role="navigation"
+            aria-label="Main navigation"
+          >
+            <ul className="flex items-center gap-8" role="menubar">
               {headerData.map((item, index) => (
                 <HeaderLink key={index} item={item} />
               ))}
@@ -221,12 +226,14 @@ const Header: React.FC = () => {
             {/* Mobile Menu Toggle */}
             <button
               onClick={() => setNavbarOpen(!navbarOpen)}
-              className="xl:hidden flex flex-col items-center justify-center w-10 h-10 rounded-lg hover:bg-gray-100 transition-colors duration-200"
-              aria-label="Toggle mobile menu"
+              className="xl:hidden flex flex-col items-center justify-center w-10 h-10 rounded-lg hover:bg-gray-100 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+              aria-label={navbarOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={navbarOpen}
+              aria-controls="mobile-menu"
             >
-              <span className={`block w-5 h-0.5 bg-gray-700 transition-all duration-300 ${navbarOpen ? 'rotate-45 translate-y-1.5' : ''}`}></span>
-              <span className={`block w-5 h-0.5 bg-gray-700 my-1 transition-all duration-300 ${navbarOpen ? 'opacity-0' : ''}`}></span>
-              <span className={`block w-5 h-0.5 bg-gray-700 transition-all duration-300 ${navbarOpen ? '-rotate-45 -translate-y-1.5' : ''}`}></span>
+              <span className={`block w-5 h-0.5 bg-gray-700 transition-all duration-300 ${navbarOpen ? 'rotate-45 translate-y-1.5' : ''}`} aria-hidden="true"></span>
+              <span className={`block w-5 h-0.5 bg-gray-700 my-1 transition-all duration-300 ${navbarOpen ? 'opacity-0' : ''}`} aria-hidden="true"></span>
+              <span className={`block w-5 h-0.5 bg-gray-700 transition-all duration-300 ${navbarOpen ? '-rotate-45 -translate-y-1.5' : ''}`} aria-hidden="true"></span>
             </button>
           </div>
         </div>
@@ -244,6 +251,10 @@ const Header: React.FC = () => {
       {/* Mobile Menu Drawer */}
       <div
         ref={mobileMenuRef}
+        id="mobile-menu"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile navigation menu"
         className={`xl:hidden fixed top-0 right-0 bottom-0 h-screen w-full max-w-sm bg-white shadow-2xl transform transition-transform duration-300 ease-out z-[9999] ${
           navbarOpen ? "translate-x-0" : "translate-x-full"
         }`}
@@ -257,16 +268,18 @@ const Header: React.FC = () => {
           <Logo />
           <button
             onClick={() => setNavbarOpen(false)}
-            className="w-10 h-10 flex items-center justify-center rounded-lg text-gray-500 hover:text-gray-700 hover:bg-gray-100 transition-colors duration-200"
-            aria-label="Close mobile menu"
+            className="w-10 h-10 flex items-center justify-center rounded-lg text-gray-500 hover:text-gray-700 hover:bg-gray-100 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+            aria-label="Close navigation menu"
           >
-            <Icon icon="solar:close-circle-linear" className="w-6 h-6" />
+            <Icon icon="solar:close-circle-linear" className="w-6 h-6" aria-hidden="true" />
           </button>
         </div>
 
         {/* Mobile Navigation */}
         <nav 
           className="flex flex-col p-4 overflow-y-auto flex-1"
+          role="navigation"
+          aria-label="Mobile navigation"
           style={{ 
             maxHeight: 'calc(100vh - 160px)',
             overscrollBehavior: 'contain'

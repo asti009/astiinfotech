@@ -2,7 +2,6 @@
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useRef, useState } from "react";
 import Link from "next/link";
-import SectionLabel from "@/app/components/Common/SectionLabel";
 
 const practices = [
   {
@@ -58,7 +57,6 @@ const Practices = () => {
           transition={{ duration: 0.6 }}
           className="mb-16"
         >
-          <SectionLabel number="02" label="Practices" />
           <h2 className="font-semibold md:text-5xl sm:text-4xl text-3xl text-black leading-tight mb-4">
             Four Practices. One Engineering Standard.
           </h2>
