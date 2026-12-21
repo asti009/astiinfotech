@@ -5,66 +5,29 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Icon } from "@iconify/react";
 
-const stats = [
-  { value: "10x", label: "Faster Insights" },
-  { value: "85%", label: "Cost Reduction" },
-  { value: "99.9%", label: "Accuracy" },
-  { value: "24/7", label: "Availability" },
-];
-
 const AstiAIHero = () => {
   return (
-    <section className="relative bg-gradient-to-b from-gray-900 via-gray-900 to-black overflow-hidden min-h-screen flex items-center">
-      {/* Animated Background */}
-      <div className="absolute inset-0">
-        {/* Grid Pattern */}
-        <div className="absolute inset-0 opacity-[0.15]" style={{
-          backgroundImage: `linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)`,
-          backgroundSize: '60px 60px',
+    <section className="relative bg-white overflow-hidden">
+      {/* Subtle Background Pattern */}
+      <div className="absolute inset-0 opacity-[0.03]">
+        <div className="absolute inset-0" style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
         }} />
-        
-        {/* Gradient Orbs */}
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[128px] animate-pulse" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-[128px] animate-pulse" style={{ animationDelay: '1s' }} />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-500/10 rounded-full blur-[150px]" />
       </div>
 
-      {/* Floating Particles */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {[...Array(20)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-1 h-1 bg-white/20 rounded-full"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-            }}
-            animate={{
-              y: [-20, 20, -20],
-              opacity: [0.2, 0.5, 0.2],
-            }}
-            transition={{
-              duration: 3 + Math.random() * 2,
-              repeat: Infinity,
-              delay: Math.random() * 2,
-            }}
-          />
-        ))}
-      </div>
-
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 lg:pt-36 lg:pb-24 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 lg:pt-36 lg:pb-24 relative">
         {/* Breadcrumb */}
         <nav className="mb-8">
           <ol className="flex items-center gap-2 text-sm">
             <li>
-              <Link href="/" className="text-gray-400 hover:text-white transition-colors">Home</Link>
+              <Link href="/" className="text-gray-500 hover:text-gray-900 transition-colors">Home</Link>
             </li>
-            <li className="text-gray-600">/</li>
+            <li className="text-gray-400">/</li>
             <li>
-              <Link href="/solutions" className="text-gray-400 hover:text-white transition-colors">Solutions</Link>
+              <Link href="/solutions" className="text-gray-500 hover:text-gray-900 transition-colors">Solutions</Link>
             </li>
-            <li className="text-gray-600">/</li>
-            <li><span className="text-white font-medium">ASTI AI</span></li>
+            <li className="text-gray-400">/</li>
+            <li><span className="text-gray-900 font-medium">ASTI AI</span></li>
           </ol>
         </nav>
 
@@ -73,239 +36,139 @@ const AstiAIHero = () => {
           {/* Left Content */}
           <motion.div 
             className="max-w-xl"
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
           >
-            <motion.div 
-              className="inline-flex items-center rounded-full gap-2 bg-white/5 backdrop-blur-sm border border-white/10 px-4 py-2 mb-6"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.4, delay: 0.2 }}
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-              </span>
-              <span className="text-sm font-medium text-white/90">Powered by Advanced AI</span>
-            </motion.div>
+            <div className="inline-flex items-center rounded-md gap-2 bg-primary/5 border border-primary/10 px-4 py-2 mb-6">
+              <Icon icon="mdi:robot-happy-outline" className="w-4 h-4 text-primary" />
+              <span className="text-sm font-medium text-primary">AI-Powered Assistant</span>
+            </div>
 
-            <motion.h1 
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-            >
-              Intelligent Automation
-              <span className="block bg-gradient-to-r from-primary via-pink-500 to-purple-500 bg-clip-text text-transparent">
-                for Your Enterprise
-              </span>
-            </motion.h1>
+            <h1 className="text-4xl sm:text-5xl lg:text-5xl font-bold text-gray-900 leading-tight mb-6">
+              Meet ASTI AI
+              <span className="block text-primary">Your Smart Assistant</span>
+            </h1>
 
-            <motion.p 
-              className="text-lg lg:text-xl text-gray-400 mb-8 leading-relaxed"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-            >
-              Transform your business operations with ASTI AI — our cutting-edge artificial intelligence 
-              platform that automates complex workflows, delivers predictive insights, and drives 
-              intelligent decision-making across your enterprise.
-            </motion.p>
+            <p className="text-lg lg:text-xl text-gray-600 mb-8 leading-relaxed">
+              An intelligent chatbot that understands your questions and provides instant, 
+              accurate answers from your knowledge base. Simple, fast, and always available.
+            </p>
 
             {/* CTA Buttons */}
-            <motion.div 
-              className="flex flex-wrap gap-4 mb-12"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.5 }}
-            >
-              <Link href="/contact" className="group inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-sm select-none transition-all duration-300 ease-in-out bg-primary hover:bg-primary/90 text-white font-medium h-12 pl-5 pr-2 text-sm shadow-lg shadow-primary/25">
-                <span>Get Early Access</span>
-                <span className="bg-white/20 group-hover:bg-white/30 rounded-sm p-1.5 flex items-center justify-center transition-colors duration-300">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <div className="flex flex-wrap gap-4 mb-10">
+              <Link 
+                href="https://imprintai.astiinfotech.com/chat" 
+                target="_blank"
+                className="group inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-sm select-none transition-all duration-300 ease-in-out border border-black bg-black text-white hover:bg-white hover:text-black font-medium h-12 pl-5 pr-2 text-sm"
+              >
+                <span>Try ASTI AI Now</span>
+                <span className="bg-white group-hover:bg-black rounded-sm p-1.5 flex items-center justify-center transition-colors duration-300">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#df0a0a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M5 12h14M12 5l7 7-7 7"/>
                   </svg>
                 </span>
               </Link>
-              <Link href="#capabilities" className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm border border-white/20 bg-white/5 backdrop-blur-sm text-white hover:bg-white/10 font-medium h-12 px-6 text-sm transition-colors">
-                <Icon icon="mdi:play-circle-outline" className="w-5 h-5" />
-                <span>Watch Demo</span>
+              <Link href="/contact" className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm border border-gray-300 bg-white text-gray-900 hover:border-gray-900 font-medium h-12 px-6 text-sm transition-colors">
+                <Icon icon="mdi:calendar" className="w-5 h-5" />
+                <span>Book a Demo</span>
               </Link>
-            </motion.div>
+            </div>
 
-            {/* Trust Indicators */}
-            <motion.div 
-              className="flex flex-wrap items-center gap-6 text-sm text-gray-400"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.6 }}
-            >
+            {/* Simple Features */}
+            <div className="flex flex-wrap items-center gap-6 text-sm text-gray-600">
               <div className="flex items-center gap-2">
-                <Icon icon="mdi:shield-check" className="w-5 h-5 text-green-500" />
-                <span>Enterprise Security</span>
+                <Icon icon="mdi:check-circle" className="w-5 h-5 text-green-600" />
+                <span>Instant Responses</span>
               </div>
               <div className="flex items-center gap-2">
-                <Icon icon="mdi:lock" className="w-5 h-5 text-green-500" />
-                <span>GDPR Compliant</span>
+                <Icon icon="mdi:check-circle" className="w-5 h-5 text-green-600" />
+                <span>24/7 Available</span>
               </div>
               <div className="flex items-center gap-2">
-                <Icon icon="mdi:check-decagram" className="w-5 h-5 text-green-500" />
-                <span>SOC 2 Type II</span>
+                <Icon icon="mdi:check-circle" className="w-5 h-5 text-green-600" />
+                <span>Free to Try</span>
               </div>
-            </motion.div>
+            </div>
           </motion.div>
 
-          {/* Right Content - AI Visualization */}
+          {/* Right Content - Chat Preview */}
           <motion.div 
             className="relative"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
           >
-            {/* AI Brain Visualization */}
-            <div className="relative bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-xl rounded-2xl border border-white/10 p-8 overflow-hidden">
-              {/* Central AI Core */}
-              <div className="relative h-80 flex items-center justify-center">
-                {/* Orbiting Rings */}
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <motion.div 
-                    className="absolute w-64 h-64 rounded-full border border-white/10"
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                  />
-                  <motion.div 
-                    className="absolute w-48 h-48 rounded-full border border-primary/30"
-                    animate={{ rotate: -360 }}
-                    transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-                  />
-                  <motion.div 
-                    className="absolute w-32 h-32 rounded-full border border-purple-500/30"
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-                  />
+            <div className="relative bg-white rounded-2xl border border-gray-200 shadow-xl overflow-hidden">
+              {/* Chat Header */}
+              <div className="bg-gray-50 px-5 py-4 border-b border-gray-100 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-rose-500 flex items-center justify-center">
+                  <Icon icon="mdi:robot-happy-outline" className="w-5 h-5 text-white" />
                 </div>
-
-                {/* Central Icon */}
-                <motion.div 
-                  className="relative z-10 w-24 h-24 rounded-2xl bg-gradient-to-br from-primary to-purple-600 flex items-center justify-center shadow-2xl shadow-primary/30"
-                  animate={{ 
-                    boxShadow: [
-                      "0 25px 50px -12px rgba(223, 10, 10, 0.3)",
-                      "0 25px 50px -12px rgba(168, 85, 247, 0.3)",
-                      "0 25px 50px -12px rgba(223, 10, 10, 0.3)",
-                    ]
-                  }}
-                  transition={{ duration: 3, repeat: Infinity }}
-                >
-                  <Icon icon="mdi:brain" className="w-12 h-12 text-white" />
-                </motion.div>
-
-                {/* Floating Feature Cards */}
-                <motion.div 
-                  className="absolute top-4 left-4 bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/10"
-                  animate={{ y: [0, -10, 0] }}
-                  transition={{ duration: 3, repeat: Infinity }}
-                >
-                  <div className="flex items-center gap-2">
-                    <Icon icon="mdi:chart-line" className="w-5 h-5 text-primary" />
-                    <span className="text-xs text-white font-medium">Predictive Analytics</span>
+                <div>
+                  <div className="text-sm font-semibold text-gray-900">ASTI AI</div>
+                  <div className="flex items-center gap-1 text-xs text-green-600">
+                    <span className="w-2 h-2 rounded-full bg-green-500"></span>
+                    Online
                   </div>
-                </motion.div>
-
-                <motion.div 
-                  className="absolute top-4 right-4 bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/10"
-                  animate={{ y: [0, -10, 0] }}
-                  transition={{ duration: 3, repeat: Infinity, delay: 0.5 }}
-                >
-                  <div className="flex items-center gap-2">
-                    <Icon icon="mdi:robot" className="w-5 h-5 text-purple-500" />
-                    <span className="text-xs text-white font-medium">Auto Processing</span>
-                  </div>
-                </motion.div>
-
-                <motion.div 
-                  className="absolute bottom-4 left-4 bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/10"
-                  animate={{ y: [0, 10, 0] }}
-                  transition={{ duration: 3, repeat: Infinity, delay: 1 }}
-                >
-                  <div className="flex items-center gap-2">
-                    <Icon icon="mdi:shield-check" className="w-5 h-5 text-green-500" />
-                    <span className="text-xs text-white font-medium">Smart Security</span>
-                  </div>
-                </motion.div>
-
-                <motion.div 
-                  className="absolute bottom-4 right-4 bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/10"
-                  animate={{ y: [0, 10, 0] }}
-                  transition={{ duration: 3, repeat: Infinity, delay: 1.5 }}
-                >
-                  <div className="flex items-center gap-2">
-                    <Icon icon="mdi:cog-sync" className="w-5 h-5 text-blue-500" />
-                    <span className="text-xs text-white font-medium">Auto Optimization</span>
-                  </div>
-                </motion.div>
+                </div>
               </div>
 
-              {/* Status Bar */}
-              <div className="mt-6 pt-6 border-t border-white/10">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-                    </span>
-                    <span className="text-sm text-gray-400">AI Engine Active</span>
+              {/* Chat Messages */}
+              <div className="p-5 space-y-4 bg-gray-50/50 min-h-[300px]">
+                {/* User Message */}
+                <div className="flex justify-end">
+                  <div className="bg-primary text-white rounded-2xl rounded-br-sm px-4 py-3 max-w-[80%]">
+                    <p className="text-sm">How does employee transport management work?</p>
                   </div>
-                  <div className="text-xs text-gray-500">Processing 2.4M requests/day</div>
+                </div>
+
+                {/* AI Response */}
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-primary to-rose-500 flex items-center justify-center">
+                    <Icon icon="mdi:robot-happy-outline" className="w-4 h-4 text-white" />
+                  </div>
+                  <div className="bg-white rounded-2xl rounded-bl-sm px-4 py-3 shadow-sm border border-gray-100 max-w-[85%]">
+                    <p className="text-sm text-gray-700 leading-relaxed">
+                      Our AFM platform handles everything from roster creation and route optimization 
+                      to real-time tracking. Employees can book rides via the app, and admins get 
+                      complete visibility of all trips. Would you like to know more about specific features?
+                    </p>
+                  </div>
+                </div>
+
+                {/* Typing Indicator */}
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-primary to-rose-500 flex items-center justify-center">
+                    <Icon icon="mdi:robot-happy-outline" className="w-4 h-4 text-white" />
+                  </div>
+                  <div className="bg-white rounded-2xl px-4 py-3 shadow-sm border border-gray-100">
+                    <div className="flex gap-1">
+                      <span className="w-2 h-2 rounded-full bg-gray-300 animate-bounce" style={{ animationDelay: '0ms' }}></span>
+                      <span className="w-2 h-2 rounded-full bg-gray-300 animate-bounce" style={{ animationDelay: '150ms' }}></span>
+                      <span className="w-2 h-2 rounded-full bg-gray-300 animate-bounce" style={{ animationDelay: '300ms' }}></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Chat Input */}
+              <div className="p-4 border-t border-gray-100 bg-white">
+                <div className="flex items-center gap-3">
+                  <input 
+                    type="text" 
+                    placeholder="Ask anything..." 
+                    className="flex-1 bg-gray-100 rounded-lg px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-primary/20"
+                    disabled
+                  />
+                  <button className="w-10 h-10 rounded-lg bg-primary text-white flex items-center justify-center hover:bg-primary/90 transition-colors">
+                    <Icon icon="mdi:send" className="w-5 h-5" />
+                  </button>
                 </div>
               </div>
             </div>
-
-            {/* Floating Notification */}
-            <motion.div 
-              className="absolute -top-4 -right-4 bg-white rounded-xl shadow-2xl p-3 border border-gray-100"
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 1 }}
-            >
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-purple-600 flex items-center justify-center">
-                  <Icon icon="mdi:lightning-bolt" className="w-4 h-4 text-white" />
-                </div>
-                <div>
-                  <div className="text-xs font-semibold text-gray-900">AI Insight Ready</div>
-                  <div className="text-[10px] text-gray-500">New prediction available</div>
-                </div>
-              </div>
-            </motion.div>
           </motion.div>
         </div>
-
-        {/* Stats Bar */}
-        <motion.div 
-          className="mt-20 pt-12 border-t border-white/10"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
-        >
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat, index) => (
-              <motion.div 
-                key={index} 
-                className="text-center group"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.9 + index * 0.1 }}
-              >
-                <div className="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent group-hover:from-primary group-hover:to-purple-500 transition-all duration-300">
-                  {stat.value}
-                </div>
-                <div className="text-sm text-gray-500 mt-1">{stat.label}</div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
       </div>
     </section>
   );
