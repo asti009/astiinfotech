@@ -63,7 +63,7 @@ const IMPRINTHero = () => {
             {/* CTA Buttons */}
             <div className="flex flex-wrap gap-4 mb-12">
               <Link href="https://www.imprintai.us" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-sm select-none transition-all duration-300 ease-in-out border border-black bg-black text-white hover:bg-white hover:text-black font-medium h-12 pl-5 pr-2 text-sm">
-                <span>Visit IMPRINT AI</span>
+                <span>Visit IMPRINT</span>
                 <span className="bg-white group-hover:bg-black rounded-sm p-1.5 flex items-center justify-center transition-colors duration-300">
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#df0a0a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M5 12h14M12 5l7 7-7 7"/>

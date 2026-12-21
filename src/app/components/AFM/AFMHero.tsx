@@ -47,7 +47,7 @@ const AFMHero = () => {
               <span className="text-sm font-medium text-primary">Asti Fleet Management</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-6">
+            <h1 className="text-4xl sm:text-5xl lg:text-5xl font-bold text-gray-900 leading-tight mb-6">
               Employee Transport
               <span className="block text-primary">Operations — Redefined!</span>
             </h1>

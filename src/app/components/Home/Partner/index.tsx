@@ -41,12 +41,12 @@ const Partners = () => {
 
   return (
     <section ref={ref} className="bg-grey py-6 overflow-hidden border-y border-black/5 pb-8">
-      <div className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4 mb-4">
+      <div className="container mx-auto px-4 mb-4">
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
-          className="text-center text-black/70 text-md lg:text-lg font-medium"
+          className="text-center text-black/60 text-sm lg:text-base font-medium"
         >
           Trusted by industry leaders worldwide
         </motion.p>
@@ -69,14 +69,14 @@ const Partners = () => {
             {marqueeLogos.map((item, index) => (
               <div
                 key={index}
-                className="flex-shrink-0 mx-10 lg:mx-14 flex items-center justify-center py-3"
+                className="flex-shrink-0 mx-8 lg:mx-12 flex items-center justify-center w-[100px] lg:w-[120px] h-[40px] lg:h-[48px]"
               >
                 <Image
                   src={item.logo}
                   alt={item.name}
-                  width={180}
-                  height={70}
-                  className="h-12 lg:h-16 w-auto object-contain opacity-80 hover:opacity-100 transition-all duration-300"
+                  width={120}
+                  height={48}
+                  className="max-h-[40px] lg:max-h-[48px] max-w-[100px] lg:max-w-[120px] w-auto h-auto object-contain opacity-80 hover:opacity-100 transition-all duration-300"
                 />
               </div>
             ))}
@@ -85,14 +85,14 @@ const Partners = () => {
             {marqueeLogos.map((item, index) => (
               <div
                 key={`duplicate-${index}`}
-                className="flex-shrink-0 mx-10 lg:mx-14 flex items-center justify-center py-3"
+                className="flex-shrink-0 mx-8 lg:mx-12 flex items-center justify-center w-[100px] lg:w-[120px] h-[40px] lg:h-[48px]"
               >
                 <Image
                   src={item.logo}
                   alt={item.name}
-                  width={180}
-                  height={70}
-                  className="h-12 lg:h-16 w-auto object-contain opacity-80 hover:opacity-100 transition-all duration-300"
+                  width={120}
+                  height={48}
+                  className="max-h-[40px] lg:max-h-[48px] max-w-[100px] lg:max-w-[120px] w-auto h-auto object-contain opacity-80 hover:opacity-100 transition-all duration-300"
                 />
               </div>
             ))}
