@@ -3,9 +3,8 @@ import { HeaderItem } from "../../../../types/menu";
 export const headerData: HeaderItem[] = [
   {
     label: "Asti AI",
-    href: "https://imprintai.astiinfotech.com/chat",
+    href: "/solutions/asti-ai",
     highlight: true,
-    external: true,
   },
   {
     label: "Solutions",
@@ -14,7 +13,12 @@ export const headerData: HeaderItem[] = [
       layout: "simple",
       groups: [],
       simpleItems: [
-        
+        {
+          title: "ASTI AI",
+          description: "Intelligent enterprise automation platform",
+          href: "/solutions/asti-ai",
+          isNew: true,
+        },
          {
           title: "AFM - Employee Transportation",
           description: "Manage employee transport efficiently",
