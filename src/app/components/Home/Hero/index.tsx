@@ -1,9 +1,9 @@
 "use client";
 import React, { useRef } from "react";
 import { motion } from "framer-motion";
-import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@iconify/react";
+import { OrbitingCircles } from "@/app/components/ui/orbiting-circles";
 
 const Hero: React.FC = () => {
   const ref = useRef(null);
@@ -28,38 +28,8 @@ const Hero: React.FC = () => {
     <section className="relative overflow-hidden bg-gradient-to-br from-grey via-white to-grey min-h-[90vh] lg:min-h-screen flex items-center">
       {/* Animated Background Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {/* Gradient Orbs */}
-       
-        
         {/* Grid Pattern */}
         <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.02)_1px,transparent_1px)] bg-[size:60px_60px]" />
-        
-        {/* Decorative Corner Elements */}
-         
-
-        
-
-        
-
-        {/* Decorative Circle Rings */}
-        <div className="hidden lg:block absolute top-1/2 -left-24 -translate-y-1/2">
-          <motion.div
-            initial={{ opacity: 0, rotate: 0 }}
-            animate={{ opacity: 0.3, rotate: 360 }}
-            transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-            className="w-48 h-48 border border-dashed border-primary/10 rounded-full"
-          />
-        </div>
-        <div className="hidden lg:block absolute top-1/3 -right-20">
-          <motion.div
-            initial={{ opacity: 0, rotate: 0 }}
-            animate={{ opacity: 0.2, rotate: -360 }}
-            transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-            className="w-40 h-40 border border-dashed border-primary/10 rounded-full"
-          />
-        </div>
-
-         
       </div>
 
       <div className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4 pt-28 sm:pt-32 lg:pt-36 pb-16 lg:pb-20 relative z-10">
@@ -75,13 +45,6 @@ const Hero: React.FC = () => {
               Future-ready{" "}
               <span className="relative inline-block">
                 <span className="relative z-10">solutions</span>
-                {/* Underline accent */}
-                <motion.span
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ duration: 0.6, delay: 0.8 }}
-                  className="absolute -bottom-1 left-0 w-full h-1 bg-primary/20 origin-left"
-                />
               </span>
               {" "}for your business
             </motion.h1>
@@ -137,64 +100,69 @@ const Hero: React.FC = () => {
             </motion.div>
           </div>
           
-          {/* Hero Visual */}
+          {/* Hero Visual - Orbiting Circles */}
           <div className="col-span-12 lg:col-span-6 order-1 lg:order-2 relative">
             <motion.div
               {...scaleIn}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="relative"
+              className="relative flex items-center justify-center h-[350px] sm:h-[400px] lg:h-[500px] w-full"
             >
-              {/* Decorative frame behind image */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.4 }}
-                className="absolute -inset-4 "
-              />
-              
-             
-
-              {/* Main Image */}
-              <div className="relative rounded-lg overflow-hidden shadow-2xl shadow-black/10">
-                <Image
-                  src="/images/hero/htohero.webp"
-                  alt="Asti Infotech - AI-powered business solutions dashboard"
-                  width={700}
-                  height={500}
-                  className="w-full h-auto"
-                  priority
-                />
-                
-                {/* Subtle gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-tr from-primary/5 via-transparent to-transparent" />
+              {/* Center Logo/Icon */}
+              <div className="absolute z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-primary to-rose-600 flex items-center justify-center shadow-xl shadow-primary/30">
+                <Icon icon="mdi:rocket-launch" className="w-8 h-8 sm:w-10 sm:h-10 text-white" />
               </div>
 
-              {/* Floating badge */}
-              
+              {/* Inner Orbit - Business Icons */}
+              <OrbitingCircles radius={80} duration={25} speed={1}>
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white shadow-lg border border-gray-100 flex items-center justify-center">
+                  <Icon icon="mdi:bus" className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
+                </div>
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white shadow-lg border border-gray-100 flex items-center justify-center">
+                  <Icon icon="mdi:map-marker-path" className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600" />
+                </div>
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white shadow-lg border border-gray-100 flex items-center justify-center">
+                  <Icon icon="mdi:account-group" className="w-5 h-5 sm:w-6 sm:h-6 text-green-600" />
+                </div>
+              </OrbitingCircles>
 
-              {/* Floating tech badge */}
-              
+              {/* Outer Orbit - Tech Icons (reverse direction) */}
+              <OrbitingCircles radius={140} duration={30} reverse speed={1}>
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white shadow-lg border border-gray-100 flex items-center justify-center">
+                  <Icon icon="mdi:chart-line" className="w-5 h-5 sm:w-6 sm:h-6 text-purple-600" />
+                </div>
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white shadow-lg border border-gray-100 flex items-center justify-center">
+                  <Icon icon="mdi:shield-check" className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
+                </div>
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white shadow-lg border border-gray-100 flex items-center justify-center">
+                  <Icon icon="mdi:cog-sync" className="w-5 h-5 sm:w-6 sm:h-6 text-orange-500" />
+                </div>
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white shadow-lg border border-gray-100 flex items-center justify-center">
+                  <Icon icon="mdi:cellphone-link" className="w-5 h-5 sm:w-6 sm:h-6 text-teal-600" />
+                </div>
+              </OrbitingCircles>
+
+              {/* Outermost Orbit - Solution Icons */}
+              <OrbitingCircles radius={200} duration={40} speed={1} className="hidden lg:flex">
+                <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl bg-white shadow-lg border border-gray-100 flex items-center justify-center">
+                  <Icon icon="mdi:school-outline" className="w-6 h-6 sm:w-7 sm:h-7 text-indigo-600" />
+                </div>
+                <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl bg-white shadow-lg border border-gray-100 flex items-center justify-center">
+                  <Icon icon="mdi:office-building" className="w-6 h-6 sm:w-7 sm:h-7 text-gray-700" />
+                </div>
+                <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl bg-white shadow-lg border border-gray-100 flex items-center justify-center">
+                  <Icon icon="mdi:robot-happy-outline" className="w-6 h-6 sm:w-7 sm:h-7 text-primary" />
+                </div>
+                <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl bg-white shadow-lg border border-gray-100 flex items-center justify-center">
+                  <Icon icon="mdi:truck-delivery" className="w-6 h-6 sm:w-7 sm:h-7 text-cyan-600" />
+                </div>
+                <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl bg-white shadow-lg border border-gray-100 flex items-center justify-center">
+                  <Icon icon="mdi:hospital-building" className="w-6 h-6 sm:w-7 sm:h-7 text-rose-600" />
+                </div>
+              </OrbitingCircles>
             </motion.div>
           </div>
         </div>
       </div>
-
-      {/* Scroll Indicator - Desktop only */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        className="hidden lg:flex absolute bottom-8 left-1/2 -translate-x-1/2 flex-col items-center gap-2"
-      >
-        <span className="text-xs text-black/40 uppercase tracking-widest">Scroll</span>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-          className="w-6 h-10 border-2 border-black/20 rounded-full flex items-start justify-center p-1"
-        >
-          <motion.div className="w-1.5 h-2.5 bg-black/30 rounded-full" />
-        </motion.div>
-      </motion.div>
     </section>
   );
 };
