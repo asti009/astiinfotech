@@ -374,22 +374,6 @@ const ServicesPage = () => {
                     <p className="text-gray-600 text-sm lg:text-base leading-relaxed">
                       {service.description}
                     </p>
-
-                    {/* Hover Arrow */}
-                    <div className="mt-6 opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
-                      <span className="inline-flex items-center text-primary text-sm font-medium">
-                        Learn more
-                        <svg
-                          className="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                          strokeWidth={2}
-                        >
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                        </svg>
-                      </span>
-                    </div>
                   </div>
                 </motion.div>
               ))}
@@ -446,18 +430,8 @@ const ServicesPage = () => {
                       {study.description}
                     </p>
 
-                    {/* Stats */}
-                    <div className="flex flex-wrap gap-4 pt-4 border-t border-gray-100">
-                      {study.stats.map((stat, statIndex) => (
-                        <div key={statIndex}>
-                          <span className="block text-lg font-bold text-primary">{stat.value}</span>
-                          <span className="text-xs text-gray-500">{stat.label}</span>
-                        </div>
-                      ))}
-                    </div>
-
                     {/* Read More */}
-                    <div className="mt-4 flex items-center text-sm font-medium text-gray-900 group-hover:text-primary transition-colors">
+                    <div className="mt-4 pt-4 border-t border-gray-100 flex items-center text-sm font-medium text-gray-900 group-hover:text-primary transition-colors">
                       Read case study
                       <svg
                         className="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform"
@@ -537,8 +511,8 @@ const ServicesPage = () => {
                   transition={{ duration: 0.5, delay: 0.3 }}
                   className="bg-gray-50 rounded-2xl p-6 text-center"
                 >
-                  <span className="block text-4xl lg:text-5xl font-bold text-gray-900 mb-2">20+</span>
-                  <span className="text-sm text-gray-600">Years of Engineering</span>
+                  <span className="block text-4xl lg:text-5xl font-bold text-gray-900 mb-2">65+</span>
+                  <span className="text-sm text-gray-600">Enterprise Clients</span>
                 </motion.div>
 
                 <motion.div
@@ -547,8 +521,8 @@ const ServicesPage = () => {
                   transition={{ duration: 0.5, delay: 0.4 }}
                   className="bg-primary/5 rounded-2xl p-6 text-center"
                 >
-                  <span className="block text-4xl lg:text-5xl font-bold text-primary mb-2">350+</span>
-                  <span className="text-sm text-gray-600">Product Engineers</span>
+                  <span className="block text-4xl lg:text-5xl font-bold text-primary mb-2">40K+</span>
+                  <span className="text-sm text-gray-600">Active Users</span>
                 </motion.div>
 
                 <motion.div
@@ -557,8 +531,8 @@ const ServicesPage = () => {
                   transition={{ duration: 0.5, delay: 0.5 }}
                   className="bg-primary/5 rounded-2xl p-6 text-center"
                 >
-                  <span className="block text-4xl lg:text-5xl font-bold text-primary mb-2">600+</span>
-                  <span className="text-sm text-gray-600">Projects Delivered</span>
+                  <span className="block text-4xl lg:text-5xl font-bold text-primary mb-2">99.9%</span>
+                  <span className="text-sm text-gray-600">Uptime SLA</span>
                 </motion.div>
 
                 <motion.div
@@ -567,8 +541,8 @@ const ServicesPage = () => {
                   transition={{ duration: 0.5, delay: 0.6 }}
                   className="bg-gray-50 rounded-2xl p-6 text-center"
                 >
-                  <span className="block text-4xl lg:text-5xl font-bold text-gray-900 mb-2">1000+</span>
-                  <span className="text-sm text-gray-600">Products Shipped</span>
+                  <span className="block text-4xl lg:text-5xl font-bold text-gray-900 mb-2">16+</span>
+                  <span className="text-sm text-gray-600">Cities Covered</span>
                 </motion.div>
               </div>
 

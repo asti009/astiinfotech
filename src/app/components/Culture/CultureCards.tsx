@@ -26,24 +26,7 @@ const CultureCards = () => {
                     Explore our Teams, departments, expertise, and leadership.
                   </p>
                 </div>
-                <Link
-                  href="/about/team"
-                  className="flex-shrink-0 w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-primary hover:bg-primary hover:text-white hover:border-primary transition-all"
-                >
-                  <svg
-                    className="w-4 h-4"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M7 17L17 7M17 7H7M17 7V17"
-                    />
-                  </svg>
-                </Link>
+                
               </div>
             </div>
           </div>
@@ -71,24 +54,7 @@ const CultureCards = () => {
                       Dive into our workplace environment and values.
                     </p>
                   </div>
-                  <Link
-                    href="/about/culture"
-                    className="flex-shrink-0 w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-primary hover:bg-primary hover:text-white hover:border-primary transition-all"
-                  >
-                    <svg
-                      className="w-4 h-4"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      strokeWidth={2}
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M7 17L17 7M17 7H7M17 7V17"
-                      />
-                    </svg>
-                  </Link>
+                  
                 </div>
               </div>
             </div>
@@ -105,24 +71,7 @@ const CultureCards = () => {
                       Visit our <Link href="/careers" className="underline hover:text-primary">job page</Link> for open roles.
                     </p>
                   </div>
-                  <Link
-                    href="/careers"
-                    className="flex-shrink-0 w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-primary hover:bg-primary hover:text-white hover:border-primary transition-all"
-                  >
-                    <svg
-                      className="w-4 h-4"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      strokeWidth={2}
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M7 17L17 7M17 7H7M17 7V17"
-                      />
-                    </svg>
-                  </Link>
+                 
                 </div>
               </div>
             </div>

@@ -16,11 +16,6 @@ const leaders = [
     role: "Mentor",
     image: "/images/team/ny.png",
   },
-  {
-    name: "Leader Name",
-    role: "Chief Product Officer",
-    image: "/images/team/leader-4.jpg",
-  },
 ];
 
 const TeamLeadership = () => {
@@ -38,20 +33,20 @@ const TeamLeadership = () => {
         </div>
 
         {/* Leadership Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 max-w-4xl">
           {leaders.map((leader, index) => (
             <div key={index} className="group">
-              {/* Image */}
-              <div className="aspect-[3/4] rounded-xl overflow-hidden bg-gray-100 mb-4">
+              {/* Image Container - Fixed height */}
+              <div className="relative w-full h-[320px] sm:h-[350px] lg:h-[380px] rounded-xl overflow-hidden bg-gray-100 mb-4">
                 <img
                   src={leader.image}
                   alt={leader.name}
-                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                  className="absolute inset-0 w-full h-full object-cover object-top grayscale group-hover:grayscale-0 transition-all duration-500"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
                     target.style.display = 'none';
                     target.parentElement!.innerHTML = `
-                      <div class="w-full h-full flex items-center justify-center text-gray-300 bg-gray-100">
+                      <div class="absolute inset-0 w-full h-full flex items-center justify-center text-gray-300 bg-gray-100">
                         <svg class="w-20 h-20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                         </svg>

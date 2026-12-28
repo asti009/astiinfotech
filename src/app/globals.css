@@ -212,7 +212,7 @@
 
 /* Reserve space for images before they load */
 img {
-  height: auto;
+  /* height: auto; */
   max-width: 100%;
 }
 

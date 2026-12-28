@@ -99,7 +99,7 @@ const AstiAIHero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            <div className="relative bg-white rounded-2xl border border-gray-200 shadow-xl overflow-hidden">
+            <div className="relative bg-white rounded-md border border-gray-200 overflow-hidden">
               {/* Chat Header */}
               <div className="bg-gray-50 px-5 py-4 border-b border-gray-100 flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-rose-500 flex items-center justify-center">
