@@ -15,58 +15,81 @@ const ContactForm = () => {
   const [showThanks, setShowThanks] = useState(false);
   const [loader, setLoader] = useState(false);
   const [isFormValid, setIsFormValid] = useState(false);
+  const [error, setError] = useState("");
+
+  // Web3Forms Access Key - Replace with your actual key from https://web3forms.com
+  const WEB3FORMS_ACCESS_KEY = "d8827f6f-0a48-4e3a-9b79-b53c7c0c3dca";
 
   useEffect(() => {
     const isValid = Object.values(formData).every((value) => value.trim() !== "");
     setIsFormValid(isValid);
   }, [formData]);
-  const handleChange = (e: any) => {
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData((prevData) => ({
       ...prevData,
       [name]: value
     }));
   };
+
   const reset = () => {
-    formData.name = "";
-    formData.projectname = "";
-    formData.email = "";
-    formData.Project = "";
-    formData.Message = "";
+    setFormData({
+      name: "",
+      projectname: "",
+      email: "",
+      Project: "",
+      Message: ""
+    });
   };
-  const handleSubmit = async (e: any) => {
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoader(true);
+    setError("");
 
-    fetch("https://formsubmit.co/ajax/bhainirav772@gmail.com", {
-      method: "POST",
-      headers: { "Content-type": "application/json" },
-      body: JSON.stringify({
-        Name: formData.name,
-        ProjectName: formData.projectname,
-        Email: formData.email,
-        Project: formData.Project,
-        Message: formData.Message,
-      }),
-    })
-      .then((response) => response.json())
-      .then((data) => {
-        if (data.success) {
-          setSubmitted(true)
-          setShowThanks(true);
-          reset();
+    const data = {
+      access_key: WEB3FORMS_ACCESS_KEY,
+      subject: `New Contact Form Submission - ${formData.projectname}`,
+      from_name: "Asti Infotech Website",
+      name: formData.name,
+      email: formData.email,
+      project_name: formData.projectname,
+      project_type: formData.Project,
+      message: formData.Message,
+    };
 
-          setTimeout(() => {
-            setShowThanks(false);
-          }, 5000);
-        }
-
-        reset();
-      })
-      .catch((error) => {
-        console.log(error.message);
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(data),
       });
+
+      const result = await response.json();
+
+      if (result.success) {
+        setSubmitted(true);
+        setShowThanks(true);
+        reset();
+
+        setTimeout(() => {
+          setShowThanks(false);
+        }, 5000);
+      } else {
+        setError("Something went wrong. Please try again.");
+      }
+    } catch (err) {
+      console.error("Form submission error:", err);
+      setError("Failed to submit form. Please try again later.");
+    } finally {
+      setLoader(false);
+    }
   };
+
   return (
     <section className="bg-white pb-24 !pt-0">
       <div className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4">
@@ -74,6 +97,9 @@ const ContactForm = () => {
           <div className="col-span-6 md:pt-12 pt-0 relative">
             <h2 className="max-w-72 text-[40px] leading-[3rem] font-bold mb-9">Get A Quote</h2>
             <form onSubmit={handleSubmit} className="flex flex-wrap w-full m-auto justify-between">
+              {/* Honeypot field for spam protection */}
+              <input type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} />
+              
               <div className="sm:flex gap-3 w-full">
                 <div className="mx-0 my-2.5 flex-1">
                   <label
@@ -88,6 +114,7 @@ const ContactForm = () => {
                     name='name'
                     value={formData.name}
                     onChange={handleChange}
+                    required
                     className="w-full text-base px-4 rounded-md py-2.5 border-border border-solid border transition-all duration-500 focus:border-primary focus:outline-0"
                   />
                 </div>
@@ -104,6 +131,7 @@ const ContactForm = () => {
                     name='projectname'
                     value={formData.projectname}
                     onChange={handleChange}
+                    required
                     className="w-full text-base px-4 py-2.5 rounded-md border-border border-solid border transition-all duration-500 focus:border-primary focus:outline-0"
                   />
                 </div>
@@ -122,6 +150,7 @@ const ContactForm = () => {
                     name='email'
                     value={formData.email}
                     onChange={handleChange}
+                    required
                     className="w-full text-base px-4 py-2.5 rounded-md border-border border-solid border transition-all duration-500 focus:border-primary focus:outline-0"
                   />
                 </div>
@@ -132,59 +161,77 @@ const ContactForm = () => {
                   >
                     Project*
                   </label>
-                  <select name="Project"
+                  <select 
+                    name="Project"
                     id="Project"
                     value={formData.Project}
-                    onChange={handleChange} className="w-full text-base px-4 py-2.5 rounded-md border-border border-solid border transition-all duration-500 focus:border-primary focus:outline-0">
+                    onChange={handleChange}
+                    required
+                    className="w-full text-base px-4 py-2.5 rounded-md border-border border-solid border transition-all duration-500 focus:border-primary focus:outline-0"
+                  >
                     <option value="">Choose the type of app</option>
-                    <option value="EdTech App">
-                      EdTech App
-                    </option>
+                    <option value="Fleet Management">Fleet Management</option>
+                    <option value="Employee Transport">Employee Transport</option>
+                    <option value="School Bus Tracking">School Bus Tracking</option>
+                    <option value="Workspace Management">Workspace Management</option>
+                    <option value="EdTech App">EdTech App</option>
                     <option value="eCommerce Apps">eCommerce Apps</option>
                     <option value="CRM Apps">CRM Apps</option>
-                    <option value="Health Apps">
-                      Health Apps
-                    </option>
-                    <option value="Web Analytics Apps">
-                      Web Analytics Apps
-                    </option>
-                    <option value="Banking Apps">
-                      Banking Apps
-                    </option>
+                    <option value="Health Apps">Health Apps</option>
+                    <option value="Banking Apps">Banking Apps</option>
+                    <option value="Other">Other</option>
                   </select>
                 </div>
               </div>
               <div className="w-full">
                 <label
-                  htmlFor="password"
+                  htmlFor="Message"
                   className="text-base inline-block pb-4"
                 >
-                  Message
+                  Message*
                 </label>
                 <textarea
                   id='Message'
                   name='Message'
                   value={formData.Message}
                   onChange={handleChange}
-                  className='border border-border px-4 py-2 focus:outline-hidden bg-white rounded-md focus:border-primary'
-                  placeholder='Anything else you wanna communicate'>
+                  required
+                  rows={4}
+                  className='w-full border border-border px-4 py-2 focus:outline-hidden bg-white rounded-md focus:border-primary'
+                  placeholder='Tell us about your project requirements...'>
                 </textarea>
               </div>
+
+              {error && (
+                <div className="w-full my-2 text-red-500 text-sm">
+                  {error}
+                </div>
+              )}
+
               <div className="mx-0 my-2.5 w-full">
                 <button
                   type="submit"
                   disabled={!isFormValid || loader}
-                  className={`border leading-none px-6 text-lg font-medium py-4 rounded-md 
+                  className={`border leading-none px-6 text-lg font-medium py-4 rounded-md flex items-center gap-2
                     ${!isFormValid || loader ? 'bg-gray-300 text-gray-500 cursor-not-allowed' : 'bg-primary border-primary text-white hover:bg-transparent hover:text-primary cursor-pointer'}`}
                 >
-                  Submit
+                  {loader ? (
+                    <>
+                      Submitting...
+                      <div className="w-4 h-4 rounded-full animate-spin border-2 border-solid border-white border-t-transparent"></div>
+                    </>
+                  ) : (
+                    'Submit'
+                  )}
                 </button>
               </div>
             </form>
             {showThanks && (
-              <div className="text-white bg-green-400 rounded-full px-4 text-lg mb-4.5 mt-2 absolute flex items-center gap-2">
-                Request submitted successfully. Thank you.
-                <div className="w-3 h-3 rounded-full animate-spin border-2 border-solid border-white border-t-transparent"></div>
+              <div className="text-white bg-green-500 rounded-lg px-4 py-3 text-base mt-4 flex items-center gap-2">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
+                Thank you! Your request has been submitted successfully.
               </div>
             )}
           </div>

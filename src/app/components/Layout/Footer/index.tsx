@@ -238,6 +238,13 @@ const Footer: FC = () => {
                 >
                   Terms & Conditions
                 </Link>
+                <span className="text-black/20" aria-hidden="true">|</span>
+                <Link
+                  href="/afm-driver/privacy-policy"
+                  className="text-black/60 hover:text-black transition-colors focus:outline-none focus:text-primary"
+                >
+                  AFM Driver Privacy
+                </Link>
               </div>
             </nav>
           </div>
