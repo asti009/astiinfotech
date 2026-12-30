@@ -245,6 +245,13 @@ const Footer: FC = () => {
                 >
                   AFM Driver Privacy
                 </Link>
+                <span className="text-black/20" aria-hidden="true">|</span>
+                <Link
+                  href="/trakom/privacy-policy"
+                  className="text-black/60 hover:text-black transition-colors focus:outline-none focus:text-primary"
+                >
+                  Trakom Privacy
+                </Link>
               </div>
             </nav>
           </div>
