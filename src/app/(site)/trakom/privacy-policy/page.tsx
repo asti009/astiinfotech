@@ -252,10 +252,14 @@ const TrakomPrivacyPolicy = () => {
           <p>If you have questions about this Privacy Policy or our data practices, please contact us:</p>
           <div className="bg-gray-50 p-6 rounded-lg mt-4">
             <p className="text-gray-800 font-semibold mb-2">Asti Infotech Private Limited</p>
-            <p className="text-gray-600">Email: privacy@astiinfotech.com</p>
-            <p className="text-gray-600">Phone: +91-120-4567890</p>
+            <p className="text-gray-600">Email: info@astiinfotech.com</p>
+            <p className="text-gray-600">Phone: +91 789 991 9082</p>
             <p className="text-gray-600">Website: www.astiinfotech.com</p>
-            <p className="text-gray-600">Address: Noida, Uttar Pradesh, India</p>
+            <p className="text-gray-600">Ground Floor, Sri Varu Plaza,
+Hustle Hub 1905, 1779,
+19th Main Rd, 1st Sector,
+HSR Layout, Bengaluru,
+Karnataka 560102</p>
           </div>
         </div>
       </div>
