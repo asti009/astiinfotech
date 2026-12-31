@@ -37,7 +37,7 @@ const AFMDriverPrivacyPolicy = () => {
           </div>
 
           {/* Location Permissions */}
-          <h2 className="text-2xl font-semibold text-gray-900 mt-10 mb-4">Location Permissions (ACCESS_FINE_LOCATION)</h2>
+          <h2 className="text-2xl font-semibold text-gray-900 mt-10 mb-4">Location Permissions (ACCESS_FINE_LOCATION & ACCESS_BACKGROUND_LOCATION)</h2>
           
           <h3 className="text-xl font-medium text-gray-800 mb-3">Why We Need Precise Location</h3>
           <p>
@@ -109,6 +109,47 @@ const AFMDriverPrivacyPolicy = () => {
             <li><strong>Geofencing:</strong> Automatic notifications when vehicles enter/exit designated areas</li>
             <li><strong>Navigation:</strong> Turn-by-turn navigation for drivers to pickup points</li>
             <li><strong>Trip History:</strong> Complete route history with timestamps and locations</li>
+          </ul>
+
+          {/* Background Location Permission */}
+          <h3 className="text-xl font-medium text-gray-800 mb-3">Background Location Permission (ACCESS_BACKGROUND_LOCATION)</h3>
+          <p>
+            The AFM Driver app requires <strong>ACCESS_BACKGROUND_LOCATION</strong> permission to continue tracking 
+            the vehicle location even when the app is not actively on screen. This is essential because:
+          </p>
+          <ul className="list-disc pl-6 space-y-2 mb-6">
+            <li>
+              <strong>Continuous Trip Tracking:</strong> Drivers often minimize the app or switch to other apps 
+              (navigation, calls) during trips. Background location ensures uninterrupted tracking of the entire journey.
+            </li>
+            <li>
+              <strong>Accurate Trip Logs:</strong> Complete route recording requires location updates even when 
+              the screen is off or the app is in background, ensuring no gaps in trip data.
+            </li>
+            <li>
+              <strong>Real-time Fleet Visibility:</strong> Fleet managers need continuous visibility of all vehicles. 
+              If tracking stops when drivers switch apps, managers lose critical operational data.
+            </li>
+            <li>
+              <strong>Geofencing Alerts:</strong> Entry/exit notifications for pickup points, offices, and restricted 
+              areas must trigger regardless of whether the app is in foreground.
+            </li>
+            <li>
+              <strong>Employee Safety:</strong> Continuous tracking ensures driver safety can be monitored throughout 
+              the trip, enabling quick response in emergencies.
+            </li>
+            <li>
+              <strong>Distance and Mileage Accuracy:</strong> Accurate distance calculations for reimbursement and 
+              reporting require continuous location recording without interruption.
+            </li>
+          </ul>
+          
+          <h3 className="text-xl font-medium text-gray-800 mb-3">When Background Location Is Used</h3>
+          <ul className="list-disc pl-6 space-y-2 mb-6">
+            <li>Only during active trips when the driver is on duty</li>
+            <li>When the driver has started a trip in the app</li>
+            <li>Tracking automatically stops when the trip is completed or the driver goes off-duty</li>
+            <li>Users can disable background location in device settings at any time (note: this will affect tracking accuracy)</li>
           </ul>
 
           {/* Photo and Video Permissions */}
