@@ -22,8 +22,8 @@ const TrakomPrivacyPolicy = () => {
         <div className="prose prose-lg max-w-none text-gray-700 leading-relaxed space-y-6">
           <p>
             Your privacy is important to us. It is Asti Infotech&apos;s policy to respect your privacy regarding
-            any information we may collect from you through our Trakom school bus tracking application. 
-            This privacy policy explains how we collect, use, and protect your personal information when you 
+            any information we may collect from you through our Trakom school bus tracking application.
+            This privacy policy explains how we collect, use, and protect your personal information when you
             use our mobile application.
           </p>
 
@@ -31,54 +31,54 @@ const TrakomPrivacyPolicy = () => {
           <div className="bg-blue-50 border border-blue-200 rounded-lg p-6 my-8">
             <h2 className="text-2xl font-semibold text-gray-900 mb-4">App Permissions</h2>
             <p className="text-gray-700 mb-4">
-              The Trakom app requires certain permissions to provide its core school bus tracking functionality. 
+              The Trakom app requires certain permissions to provide its core school bus tracking functionality.
               Below is a detailed explanation of each permission and why it is necessary.
             </p>
           </div>
 
           {/* Location Permissions */}
           <h2 className="text-2xl font-semibold text-gray-900 mt-10 mb-4">Location Permissions (ACCESS_FINE_LOCATION)</h2>
-          
+
           <h3 className="text-xl font-medium text-gray-800 mb-3">Why We Need Precise Location</h3>
           <p>
-            Trakom is a school bus tracking application that requires <strong>ACCESS_FINE_LOCATION</strong> (precise location) 
-            permission to provide accurate, real-time tracking of school buses. This permission is essential for the 
+            Trakom is a school bus tracking application that requires <strong>ACCESS_FINE_LOCATION</strong> (precise location)
+            permission to provide accurate, real-time tracking of school buses. This permission is essential for the
             following core functionalities:
           </p>
-          
+
           <ul className="list-disc pl-6 space-y-2 mb-6">
             <li>
-              <strong>Live Bus Tracking:</strong> Parents can track their child&apos;s school bus in real-time on a map, 
+              <strong>Live Bus Tracking:</strong> Parents can track their child&apos;s school bus in real-time on a map,
               requiring precise GPS coordinates to show the exact location of the bus.
             </li>
             <li>
-              <strong>Accurate ETA Calculations:</strong> We calculate estimated arrival times based on the bus&apos;s 
-              precise location relative to each stop. Coarse location would result in inaccurate ETAs that could 
+              <strong>Accurate ETA Calculations:</strong> We calculate estimated arrival times based on the bus&apos;s
+              precise location relative to each stop. Coarse location would result in inaccurate ETAs that could
               cause parents and children to miss the bus.
             </li>
             <li>
-              <strong>Geofencing for Stop Notifications:</strong> Parents receive notifications when the bus is 
-              approaching their child&apos;s stop. This requires precise location to trigger alerts at the correct 
+              <strong>Geofencing for Stop Notifications:</strong> Parents receive notifications when the bus is
+              approaching their child&apos;s stop. This requires precise location to trigger alerts at the correct
               distance (typically 500 meters to 1 km), which is not possible with coarse location accuracy.
             </li>
             <li>
-              <strong>Route Deviation Alerts:</strong> Schools and administrators are alerted if a bus deviates 
-              from its designated route, ensuring child safety. Precise location is required to detect small 
+              <strong>Route Deviation Alerts:</strong> Schools and administrators are alerted if a bus deviates
+              from its designated route, ensuring child safety. Precise location is required to detect small
               deviations that could indicate a problem.
             </li>
             <li>
-              <strong>Pickup/Drop-off Verification:</strong> The app records precise pickup and drop-off locations 
+              <strong>Pickup/Drop-off Verification:</strong> The app records precise pickup and drop-off locations
               to verify that children are picked up and dropped off at authorized locations only.
             </li>
             <li>
-              <strong>Emergency Location Sharing:</strong> In case of emergencies, the precise location of the 
+              <strong>Emergency Location Sharing:</strong> In case of emergencies, the precise location of the
               bus can be shared with emergency services and school authorities.
             </li>
           </ul>
 
           <h3 className="text-xl font-medium text-gray-800 mb-3">Why Coarse Location Is Not Sufficient</h3>
           <p>
-            ACCESS_COARSE_LOCATION provides location accuracy of approximately 1-2 kilometers, which is inadequate 
+            ACCESS_COARSE_LOCATION provides location accuracy of approximately 1-2 kilometers, which is inadequate
             for our use case because:
           </p>
           <ul className="list-disc pl-6 space-y-2 mb-6">
@@ -90,7 +90,7 @@ const TrakomPrivacyPolicy = () => {
 
           <h3 className="text-xl font-medium text-gray-800 mb-3">Why Location Button Is Not Sufficient</h3>
           <p>
-            The Android location button provides one-time or session-based location access, which does not support 
+            The Android location button provides one-time or session-based location access, which does not support
             our continuous tracking requirements:
           </p>
           <ul className="list-disc pl-6 space-y-2 mb-6">
@@ -110,28 +110,28 @@ const TrakomPrivacyPolicy = () => {
 
           {/* Photo and Video Permissions */}
           <h2 className="text-2xl font-semibold text-gray-900 mt-10 mb-4">Photo and Video Permissions (READ_MEDIA_IMAGES)</h2>
-          
+
           <h3 className="text-xl font-medium text-gray-800 mb-3">Why We Need Photo Access</h3>
           <p>
-            The Trakom app requires <strong>READ_MEDIA_IMAGES</strong> permission to allow users to upload photos 
+            The Trakom app requires <strong>READ_MEDIA_IMAGES</strong> permission to allow users to upload photos
             from their device gallery. This is essential for the following features:
           </p>
-          
+
           <ul className="list-disc pl-6 space-y-2 mb-6">
             <li>
-              <strong>Student Profile Photos:</strong> Parents and administrators upload student photos for 
+              <strong>Student Profile Photos:</strong> Parents and administrators upload student photos for
               identification purposes. This helps drivers verify student identity during pickup and drop-off.
             </li>
             <li>
-              <strong>ID Document Uploads:</strong> Schools may require parents to upload student ID cards, 
+              <strong>ID Document Uploads:</strong> Schools may require parents to upload student ID cards,
               birth certificates, or other identification documents for verification.
             </li>
             <li>
-              <strong>Guardian Verification:</strong> Photos of authorized guardians are uploaded to ensure 
+              <strong>Guardian Verification:</strong> Photos of authorized guardians are uploaded to ensure
               only authorized persons can pick up students.
             </li>
             <li>
-              <strong>Incident Documentation:</strong> In case of incidents, photos can be uploaded as documentation 
+              <strong>Incident Documentation:</strong> In case of incidents, photos can be uploaded as documentation
               for school records and insurance purposes.
             </li>
           </ul>
@@ -149,7 +149,7 @@ const TrakomPrivacyPolicy = () => {
 
           {/* Data Collection */}
           <h2 className="text-2xl font-semibold text-gray-900 mt-10 mb-4">Information We Collect</h2>
-          
+
           <h3 className="text-xl font-medium text-gray-800 mb-3">Personal Information</h3>
           <ul className="list-disc pl-6 space-y-2 mb-6">
             <li>Parent/Guardian name, email, and phone number</li>
@@ -212,9 +212,9 @@ const TrakomPrivacyPolicy = () => {
           {/* Data Retention */}
           <h2 className="text-2xl font-semibold text-gray-900 mt-10 mb-4">Data Retention</h2>
           <p>
-            We retain your data for as long as your account is active or as needed to provide services. 
-            Location data and trip history are retained for the current academic year plus one additional 
-            year for record-keeping purposes. Upon request or account deletion, we will delete your 
+            We retain your data for as long as your account is active or as needed to provide services.
+            Location data and trip history are retained for the current academic year plus one additional
+            year for record-keeping purposes. Upon request or account deletion, we will delete your
             personal data within 30 days, except where retention is required by law.
           </p>
 
@@ -232,18 +232,18 @@ const TrakomPrivacyPolicy = () => {
           {/* Children's Privacy */}
           <h2 className="text-2xl font-semibold text-gray-900 mt-10 mb-4">Children&apos;s Privacy</h2>
           <p>
-            Trakom collects information about children only as necessary to provide school bus tracking 
-            services and only with the consent of parents/guardians or schools acting in loco parentis. 
-            We comply with applicable children&apos;s privacy laws including COPPA. Parents can review, 
-            delete, or refuse further collection of their child&apos;s information by contacting their school 
+            Trakom collects information about children only as necessary to provide school bus tracking
+            services and only with the consent of parents/guardians or schools acting in loco parentis.
+            We comply with applicable children&apos;s privacy laws including COPPA. Parents can review,
+            delete, or refuse further collection of their child&apos;s information by contacting their school
             or our support team.
           </p>
 
           {/* Changes to Policy */}
           <h2 className="text-2xl font-semibold text-gray-900 mt-10 mb-4">Changes to This Policy</h2>
           <p>
-            We may update this Privacy Policy from time to time. We will notify you of any changes by 
-            posting the new Privacy Policy in the app and updating the &quot;Last updated&quot; date. 
+            We may update this Privacy Policy from time to time. We will notify you of any changes by
+            posting the new Privacy Policy in the app and updating the &quot;Last updated&quot; date.
             Continued use of the app after changes constitutes acceptance of the updated policy.
           </p>
 
@@ -256,10 +256,10 @@ const TrakomPrivacyPolicy = () => {
             <p className="text-gray-600">Phone: +91 789 991 9082</p>
             <p className="text-gray-600">Website: www.astiinfotech.com</p>
             <p className="text-gray-600">Ground Floor, Sri Varu Plaza,
-Hustle Hub 1905, 1779,
-19th Main Rd, 1st Sector,
-HSR Layout, Bengaluru,
-Karnataka 560102</p>
+              Hustle Hub 1905, 1779,
+              19th Main Rd, 1st Sector,
+              HSR Layout, Bengaluru,
+              Karnataka 560102</p>
           </div>
         </div>
       </div>

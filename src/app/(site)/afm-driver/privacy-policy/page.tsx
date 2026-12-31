@@ -2,7 +2,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "AFM Driver App - Privacy Policy | Asti Infotech",
-  description: "Privacy Policy for AFM Driver mobile application by Asti Infotech.",
+  description: "Privacy Policy for AFM Driver mobile application by Asti Infotech. Learn about our data collection, location permissions, and photo permissions.",
 };
 
 const AFMDriverPrivacyPolicy = () => {
@@ -13,160 +13,244 @@ const AFMDriverPrivacyPolicy = () => {
         <div className="mb-8">
           <p className="text-sm text-gray-500 mb-2">Home / Privacy Policy</p>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-            Privacy Policy
+            AFM Driver App - Privacy Policy
           </h1>
-          <p className="text-gray-500">Last updated: 26 April 2024</p>
+          <p className="text-gray-500">Last updated: December 2024</p>
         </div>
 
         {/* Content */}
         <div className="prose prose-lg max-w-none text-gray-700 leading-relaxed space-y-6">
           <p>
             Your privacy is important to us. It is Asti Infotech&apos;s policy to respect your privacy regarding
-            any information we may collect from you across our website, https://astiinfotech.com,
-            and other sites we own and operate. This site i.e. www.astiinfotech.com is owned and operated by 
-            Asti Infotech Pvt. Ltd. Please read the terms and conditions related to this Site. Asti Infotech 
-            reserves the right, to modify, alter, or update these Terms of Use at any time. Users are deemed 
-            to be apprised of and bound by any changes to these Terms of Use from time to time. The user of 
-            this site automatically agrees to be legally bound by the Terms of Use.
+            any information we may collect from you through our AFM Driver fleet management application. 
+            This privacy policy explains how we collect, use, and protect your personal information when you 
+            use our mobile application.
           </p>
 
-          <p>
-            <strong>1.</strong> All content on this site, including the graphical design, the text, graphics, 
-            interfaces, logos, images, audio, video, and their arrangement and compilation, is the property of 
-            Asti Infotech and/or its content suppliers and is protected by Indian copyright laws. Any reproduction, 
-            modification, distribution, transmission, re-publication, display, or performance, of the content on 
-            this site is strictly prohibited. Except, as provided herein, no license or right, express or implied, 
-            is granted or created to any person/user under any Intellectual Property Right. All trademarks, trade 
-            names, and copyrights other than those belonging to Asti Infotech, belong to their respective owners 
-            and are their property. Any unauthorized use of the Content, appearing on this website may violate 
-            copyright, trademark and other applicable laws, and could attract strict legal action.
-          </p>
+          {/* App Permissions Section */}
+          <div className="bg-blue-50 border border-blue-200 rounded-lg p-6 my-8">
+            <h2 className="text-2xl font-semibold text-gray-900 mb-4">App Permissions</h2>
+            <p className="text-gray-700 mb-4">
+              The AFM Driver app requires certain permissions to provide its core fleet management and driver tracking functionality. 
+              Below is a detailed explanation of each permission and why it is necessary.
+            </p>
+          </div>
 
+          {/* Location Permissions */}
+          <h2 className="text-2xl font-semibold text-gray-900 mt-10 mb-4">Location Permissions (ACCESS_FINE_LOCATION)</h2>
+          
+          <h3 className="text-xl font-medium text-gray-800 mb-3">Why We Need Precise Location</h3>
           <p>
-            <strong>2.</strong> Asti Infotech uses cookies (small text files placed on your device) and similar 
-            technologies to provide its services and to help collect data. Cookies allow Asti Infotech, among 
-            other things, to store user preferences and settings; enable users to sign in and analyze the 
-            performance of services.
+            AFM Driver is a fleet management application that requires <strong>ACCESS_FINE_LOCATION</strong> (precise location) 
+            permission to provide accurate, real-time tracking of vehicles and drivers. This permission is essential for the 
+            following core functionalities:
           </p>
-
-          <p>
-            <strong>3.</strong> Asti Infotech does not share Information of Users with any third party unless for 
-            improvising purposes of services or as permitted or required by applicable laws. Although the highest 
-            possible technology & care has been adopted by Asti Infotech to secure user-sensitive personal details. 
-            However, internet technology is not fully safe and users should use the same at their own discretion. 
-            The choice of browser by the user can also impact the services.
-          </p>
-
-          <p>
-            <strong>4.</strong> There can be a number of links on the website that will connect the user to other 
-            organizations and agencies/websites. The user by connecting to such other websites will cease to be 
-            bound by this policy and will be bound by the privacy policy of the new site accessed by the user. 
-            Asti Infotech does not own any responsibility related to such linked sites and it is recommended that 
-            user should review the privacy policy on any such websites prior to using such websites.
-          </p>
-
-          <p>
-            <strong>5.</strong> User hereby undertakes and ensures that any content submitted, posted, or uploaded 
-            by User shall not contain any matter of a libelous nature, including but not limited to, any matter 
-            that upsets and instigates religious, political, caste, creed, social, ethical feelings and the 
-            contents should not an infringement of any one&apos;s copyright and do not otherwise create any kind of 
-            legal liability on Asti Infotech and user hereby indemnify & shall always keep indemnifies against 
-            all losses, expenses, consequences, legal action arising out of content posted or uploaded by user.
-          </p>
-
-          <p>
-            <strong>6.</strong> It is the responsibility of the User to evaluate the accuracy, completeness, or 
-            usefulness of any opinion, advice, or other content available on this website. All Content on this 
-            website are provided to the user on an &quot;as is&quot; and &quot;as available&quot; basis without warranty of any 
-            kind either express or implied including, but not limited to, the implied warranties of merchantability 
-            and fitness for a particular purpose, title, non-infringement, security or accuracy.
-          </p>
-
-          <p>
-            <strong>7.</strong> The user hereby agrees & confirms that Asti Infotech or its directors, 
-            representatives, officers, employees, etc., will not be liable for any damage or loss arising out of 
-            use of this website. The user will always exclude Asti Infotech from any liability whatsoever arising 
-            out of the use of this website.
-          </p>
-
-          <p>
-            <strong>8.</strong> The user hereby grants Asti Infotech perpetual, unrestricted, irrevocable & 
-            royalty-free rights over the content posted/uploaded by the user. User hereby also grants Asti 
-            Infotech license to use, reproduce, modify, publish, translate, or create derivative works from and 
-            distribute the posted content or incorporate the posted content into any form, medium, or technology 
-            either currently available or later developed for any purpose, including advertising and promotion, 
-            and the user automatically waive all &quot;moral rights&quot; with respect to the posted content.
-          </p>
-
-          <p>
-            <strong>9.</strong> Asti Infotech cannot and does not guarantee uninterrupted, continuous, or secure 
-            access to this website. The Content, software, products, and descriptions of services published or 
-            made available on this website may contain inaccuracies or typographical errors, and Asti Infotech 
-            specifically disclaims any liability for such inaccuracies or errors. Asti Infotech will not hold any 
-            liability including but not limited to, the transmission of any viruses that may infect a user&apos;s 
-            equipment, failure of mechanical or electronic equipment or communication lines, unauthorized access, 
-            theft, operator errors, or any force majeure event.
-          </p>
-
-          <p>
-            <strong>10.</strong> All the terms shall be governed by and construed according to the laws of India 
-            and all disputes shall be subject to Delhi jurisdiction only.
-          </p>
-
-          <p>
-            <strong>11.</strong> That, in case the user does not wish to be bound by these terms and conditions, 
-            the user may not access or use any content, or materials on this website. However, accessing the site 
-            will be deemed to be user consent for this privacy policy.
-          </p>
-
-          <h2 className="text-2xl font-semibold text-gray-900 mt-10 mb-4">Cancellation and Refund Policy</h2>
-          <p>
-            As of now we do not provide any option for cancellation of products and/or services you have purchased 
-            or subscribed. Once a product/service has been purchased by you, we cannot provide any refund, either 
-            totally or partially. We suggest that first you go through the demos and/or free to use 
-            contents/products/services before you subscribe to or purchase from www.astiinfotech.com
-          </p>
-
-          <h2 className="text-2xl font-semibold text-gray-900 mt-10 mb-4">Intellectual Property Clause</h2>
-          <p>
-            Unless otherwise stated, copyright and all intellectual property rights in all material presented on 
-            the site (including but not limited to text, audio, video or graphical images), trademarks and logos 
-            appearing on this site are the property of Asti Infotech, their affiliates and associates. This 
-            Agreement does not grant the customer any Intellectual Property Rights to the material and customer 
-            shall not have any right to duplicate or copy it.
-          </p>
-          <p>
-            The Customer shall not be permitted to use Asti Infotech trademarks, trade/names, copyrights, service 
-            marks, logos, devices, and other Intellectual Property Rights except expressly permitted herein. All 
-            rights not expressly granted are reserved by Asti Infotech group.
-          </p>
-          <p>
-            Any infringement shall make user liable for damages & other legal consequences.
-          </p>
-
-          <h2 className="text-2xl font-semibold text-gray-900 mt-10 mb-4">Limitation of Liability</h2>
-          <p>
-            Asti Infotech shall not be liable for any indirect or consequential losses, damage, expense or injury 
-            of any kind whatsoever including loss of production, loss of or corruption to data, loss of profits 
-            or of contracts.
-          </p>
-          <p>
-            Without limiting the effect of the Clause above, Asti Infotech maximum liability, if any, for damages, 
-            including but not limited to liability arising out of contract, negligence, unintentional 
-            misrepresentation, liability in tort or warranty of any kind, shall not exceed the payments received 
-            by the Asti Infotech from customer under this Agreement. All the terms of arrangement/agreement/policy 
-            shall be governed by and construed according to the laws of India and all disputes shall be subject to 
-            Bangalore jurisdiction only.
-          </p>
-
-          <h2 className="text-2xl font-semibold text-gray-900 mt-10 mb-4">Use Of Personal Information</h2>
-          <ul className="list-disc pl-6 space-y-2">
-            <li>To provide and maintain the Service.</li>
-            <li>To detect, prevent and address technical issues.</li>
-            <li>To register you as a user and to provide the services you require.</li>
-            <li>To notify you about changes to our Service.</li>
-            <li>To provide customer care and support.</li>
+          
+          <ul className="list-disc pl-6 space-y-2 mb-6">
+            <li>
+              <strong>Live Vehicle Tracking:</strong> Fleet managers can track vehicles in real-time on a map, 
+              requiring precise GPS coordinates to show the exact location of each vehicle.
+            </li>
+            <li>
+              <strong>Accurate ETA Calculations:</strong> We calculate estimated arrival times based on the vehicle&apos;s 
+              precise location relative to pickup/drop-off points. Coarse location would result in inaccurate ETAs.
+            </li>
+            <li>
+              <strong>Geofencing for Notifications:</strong> Managers receive notifications when vehicles enter or exit 
+              designated areas. This requires precise location to trigger alerts at the correct boundaries.
+            </li>
+            <li>
+              <strong>Route Optimization:</strong> The app tracks actual routes taken and suggests optimized routes 
+              based on real-time traffic and location data.
+            </li>
+            <li>
+              <strong>Trip Verification:</strong> The app records precise pickup and drop-off locations 
+              to verify that employees are picked up and dropped off at authorized locations.
+            </li>
+            <li>
+              <strong>Emergency Location Sharing:</strong> In case of emergencies or breakdowns, the precise location 
+              can be shared with fleet managers and emergency services.
+            </li>
+            <li>
+              <strong>Mileage and Distance Tracking:</strong> Accurate distance calculations for reimbursement and 
+              reporting require precise location data throughout the journey.
+            </li>
           </ul>
+
+          <h3 className="text-xl font-medium text-gray-800 mb-3">Why Coarse Location Is Not Sufficient</h3>
+          <p>
+            ACCESS_COARSE_LOCATION provides location accuracy of approximately 1-2 kilometers, which is inadequate 
+            for our use case because:
+          </p>
+          <ul className="list-disc pl-6 space-y-2 mb-6">
+            <li>Pickup points are often 100-500 meters apart in office complexes; coarse location cannot distinguish between them</li>
+            <li>Employees need to know when to come down for pickup, requiring accuracy within 100 meters</li>
+            <li>Route verification requires tracking along specific roads, not just general areas</li>
+            <li>Geofencing for office/residential areas would be inaccurate with 1-2km accuracy</li>
+            <li>Distance and mileage calculations would be significantly inaccurate</li>
+          </ul>
+
+          <h3 className="text-xl font-medium text-gray-800 mb-3">Why Location Button Is Not Sufficient</h3>
+          <p>
+            The Android location button provides one-time or session-based location access, which does not support 
+            our continuous tracking requirements:
+          </p>
+          <ul className="list-disc pl-6 space-y-2 mb-6">
+            <li>Fleet tracking requires continuous location updates throughout trips (often 1-2 hours)</li>
+            <li>Drivers cannot repeatedly tap a location button while driving safely</li>
+            <li>Fleet managers expect automatic, real-time updates without requiring driver action</li>
+            <li>Geofencing and ETA features require persistent location access to function properly</li>
+            <li>Trip logging requires continuous location recording for accurate distance calculations</li>
+          </ul>
+
+          <h3 className="text-xl font-medium text-gray-800 mb-3">User-Facing Location Features</h3>
+          <ul className="list-disc pl-6 space-y-2 mb-6">
+            <li><strong>Live Tracking:</strong> Real-time vehicle location displayed on map for fleet managers</li>
+            <li><strong>Geofencing:</strong> Automatic notifications when vehicles enter/exit designated areas</li>
+            <li><strong>Navigation:</strong> Turn-by-turn navigation for drivers to pickup points</li>
+            <li><strong>Trip History:</strong> Complete route history with timestamps and locations</li>
+          </ul>
+
+          {/* Photo and Video Permissions */}
+          <h2 className="text-2xl font-semibold text-gray-900 mt-10 mb-4">Photo and Video Permissions (READ_MEDIA_IMAGES)</h2>
+          
+          <h3 className="text-xl font-medium text-gray-800 mb-3">Why We Need Photo Access</h3>
+          <p>
+            The AFM Driver app requires <strong>READ_MEDIA_IMAGES</strong> permission to allow users to upload photos 
+            from their device gallery. This is essential for the following features:
+          </p>
+          
+          <ul className="list-disc pl-6 space-y-2 mb-6">
+            <li>
+              <strong>Driver Profile Photos:</strong> Drivers upload their profile photos for identification 
+              purposes. This helps employees and fleet managers verify driver identity.
+            </li>
+            <li>
+              <strong>Document Uploads:</strong> Drivers upload their driving license, vehicle registration (RC), 
+              insurance papers, and other required documents for compliance verification.
+            </li>
+            <li>
+              <strong>Vehicle Photos:</strong> Photos of vehicles are uploaded for fleet documentation and 
+              condition verification before/after trips.
+            </li>
+            <li>
+              <strong>Incident Documentation:</strong> In case of accidents or incidents, photos can be uploaded 
+              as documentation for insurance and company records.
+            </li>
+          </ul>
+
+          <h3 className="text-xl font-medium text-gray-800 mb-3">Why Android Photo Picker Is Not Sufficient</h3>
+          <p>
+            The Android photo picker does not fully support our use case because:
+          </p>
+          <ul className="list-disc pl-6 space-y-2 mb-6">
+            <li>Drivers need to upload multiple documents (license, RC, insurance, photos) stored in different folders</li>
+            <li>The photo picker&apos;s limited view does not allow easy navigation through document folders</li>
+            <li>Compliance requires specific documents that drivers have saved in organized folders</li>
+            <li>Batch uploads of vehicle inspection photos require broader gallery access</li>
+          </ul>
+
+          {/* Data Collection */}
+          <h2 className="text-2xl font-semibold text-gray-900 mt-10 mb-4">Information We Collect</h2>
+          
+          <h3 className="text-xl font-medium text-gray-800 mb-3">Personal Information</h3>
+          <ul className="list-disc pl-6 space-y-2 mb-6">
+            <li>Driver name, email, and phone number</li>
+            <li>Driving license details and validity</li>
+            <li>Vehicle registration and insurance information</li>
+            <li>Profile photographs</li>
+            <li>Emergency contact information</li>
+          </ul>
+
+          <h3 className="text-xl font-medium text-gray-800 mb-3">Location Data</h3>
+          <ul className="list-disc pl-6 space-y-2 mb-6">
+            <li>Real-time GPS location of vehicles during active trips</li>
+            <li>Historical route data for analysis and optimization</li>
+            <li>Pickup and drop-off location records</li>
+            <li>Geofence entry/exit timestamps</li>
+            <li>Distance traveled and trip duration</li>
+          </ul>
+
+          <h3 className="text-xl font-medium text-gray-800 mb-3">Device Information</h3>
+          <ul className="list-disc pl-6 space-y-2 mb-6">
+            <li>Device type and operating system version</li>
+            <li>Unique device identifiers for push notifications</li>
+            <li>App version and usage statistics</li>
+          </ul>
+
+          {/* How We Use Information */}
+          <h2 className="text-2xl font-semibold text-gray-900 mt-10 mb-4">How We Use Your Information</h2>
+          <ul className="list-disc pl-6 space-y-2 mb-6">
+            <li>To provide real-time fleet tracking services</li>
+            <li>To send notifications about trip assignments, route changes, and updates</li>
+            <li>To verify driver identity and document compliance</li>
+            <li>To maintain trip records and history</li>
+            <li>To optimize routes and improve service efficiency</li>
+            <li>To calculate accurate ETAs for employees</li>
+            <li>To ensure safety through geofencing and alerts</li>
+            <li>To generate reports for fleet managers</li>
+          </ul>
+
+          {/* Data Sharing */}
+          <h2 className="text-2xl font-semibold text-gray-900 mt-10 mb-4">Information Sharing</h2>
+          <p>We share your information only with:</p>
+          <ul className="list-disc pl-6 space-y-2 mb-6">
+            <li><strong>Fleet Operators:</strong> Your employer/fleet operator who manages the transportation service</li>
+            <li><strong>Employees:</strong> Limited information (driver name, photo, vehicle details) is shared with employees for identification</li>
+            <li><strong>Emergency Services:</strong> Location data may be shared in emergency situations</li>
+            <li><strong>Service Providers:</strong> Cloud hosting and infrastructure providers who process data on our behalf</li>
+          </ul>
+          <p>We do not sell your personal information to third parties.</p>
+
+          {/* Data Security */}
+          <h2 className="text-2xl font-semibold text-gray-900 mt-10 mb-4">Data Security</h2>
+          <p>We implement industry-standard security measures to protect your data:</p>
+          <ul className="list-disc pl-6 space-y-2 mb-6">
+            <li>All data is encrypted in transit using TLS/SSL</li>
+            <li>Data at rest is encrypted using AES-256 encryption</li>
+            <li>Access controls limit who can view sensitive information</li>
+            <li>Regular security audits and vulnerability assessments</li>
+            <li>Secure cloud infrastructure with ISO 27001 certification</li>
+          </ul>
+
+          {/* Data Retention */}
+          <h2 className="text-2xl font-semibold text-gray-900 mt-10 mb-4">Data Retention</h2>
+          <p>
+            We retain your data for as long as your account is active or as needed to provide services. 
+            Location data and trip history are retained as per your employer&apos;s data retention policy, 
+            typically for 1-3 years. Upon request or account deletion, we will delete your 
+            personal data within 30 days, except where retention is required by law.
+          </p>
+
+          {/* User Rights */}
+          <h2 className="text-2xl font-semibold text-gray-900 mt-10 mb-4">Your Rights</h2>
+          <p>You have the right to:</p>
+          <ul className="list-disc pl-6 space-y-2 mb-6">
+            <li><strong>Access:</strong> Request a copy of your personal data</li>
+            <li><strong>Correction:</strong> Request correction of inaccurate information</li>
+            <li><strong>Deletion:</strong> Request deletion of your personal data</li>
+            <li><strong>Portability:</strong> Request your data in a machine-readable format</li>
+            <li><strong>Withdraw Consent:</strong> Disable location permissions in device settings (note: this will limit app functionality)</li>
+          </ul>
+
+          {/* Changes to Policy */}
+          <h2 className="text-2xl font-semibold text-gray-900 mt-10 mb-4">Changes to This Policy</h2>
+          <p>
+            We may update this Privacy Policy from time to time. We will notify you of any changes by 
+            posting the new Privacy Policy in the app and updating the &quot;Last updated&quot; date. 
+            Continued use of the app after changes constitutes acceptance of the updated policy.
+          </p>
+
+          {/* Contact */}
+          <h2 className="text-2xl font-semibold text-gray-900 mt-10 mb-4">Contact Us</h2>
+          <p>If you have questions about this Privacy Policy or our data practices, please contact us:</p>
+          <div className="bg-gray-50 p-6 rounded-lg mt-4">
+            <p className="text-gray-800 font-semibold mb-2">Asti Infotech Private Limited</p>
+            <p className="text-gray-600">Email: info@astiinfotech.com</p>
+            <p className="text-gray-600">Phone: +91 789 991 9082</p>
+            <p className="text-gray-600">Website: www.astiinfotech.com</p>
+            <p className="text-gray-600">Address: Ground Floor, Sri Varu Plaza, Hustle Hub 1905, 1779, 19th Main Rd, 1st Sector, HSR Layout, Bengaluru, Karnataka 560102</p>
+          </div>
         </div>
       </div>
     </main>
